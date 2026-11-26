@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Promo</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --bg:#0b0b0d; --char:#17171b; --line:#2a2a30;
+  --orange:#F28C28; --gold:#D9AE5B; --text:#F4F1EA; --muted:#9a958c;
+  --red:#E5534B; --green:#4CC38A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:'Cairo',sans-serif;color:var(--text);position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%, rgba(242,140,40,.13), transparent 70%), linear-gradient(180deg,#0e0e11,#08080a)}
+#grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%)}
+#series{position:absolute;top:120px;left:0;right:0;text-align:center;font-size:30px;color:var(--muted);letter-spacing:1px}
+#series b{color:var(--orange);font-weight:700}
+#progress{position:absolute;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--gold),var(--orange))}
+.scene{position:absolute;inset:0;opacity:0}
+.i{position:absolute;left:80px;right:80px;text-align:center;opacity:0;will-change:transform,opacity}
+.num{white-space:nowrap;font-family:'Montserrat',sans-serif;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.big{font-size:150px;line-height:1}
+.h1{font-size:84px;font-weight:900;line-height:1.35}
+.h2{font-size:64px;font-weight:700;line-height:1.45}
+.h3{font-size:50px;font-weight:700;line-height:1.5}
+.p{font-size:44px;font-weight:400;line-height:1.6;color:#d8d3c9}
+.o{color:var(--orange)} .g{color:var(--gold)} .r{color:var(--red)} .gr{color:var(--green)} .m{color:var(--muted)}
+.da{font-size:.42em;color:var(--gold);margin-left:14px}
+.card{background:rgba(23,23,27,.88);border:1px solid var(--line);border-radius:28px;padding:40px 48px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:48px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row .num{font-size:50px}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:10px;background:var(--red);transform:scaleX(var(--s,0));transform-origin:left;border-radius:6px}
+.bar{height:84px;border-radius:16px;transform-origin:right}
+.lbl{display:flex;justify-content:space-between;font-size:44px;margin:0 0 14px}
+.q{display:flex;align-items:center;gap:28px;justify-content:flex-start;text-align:right;font-size:52px;font-weight:700}
+.q .dot{flex:0 0 22px;height:22px;border-radius:50%;background:var(--orange);box-shadow:0 0 24px var(--orange)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp div{border-radius:22px;padding:30px 20px;font-size:38px;font-weight:700;line-height:1.4}
+.yes{background:rgba(76,195,138,.12);border:2px solid var(--green)}
+.no{background:rgba(229,83,75,.08);border:2px solid rgba(229,83,75,.6);color:#b9b2a8;text-decoration:line-through;text-decoration-color:var(--red)}
+.tag{font-size:40px;color:var(--gold);font-weight:700;margin-bottom:18px;text-align:right}
+.logo{font-family:'Montserrat',sans-serif;font-weight:800;font-size:74px;letter-spacing:6px;white-space:nowrap;direction:ltr}
+.logo span{color:var(--orange)}
+.rule{height:4px;width:320px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+.small{font-family:'Montserrat',sans-serif;font-weight:600;font-size:30px;letter-spacing:8px;color:var(--gold);direction:ltr}
+</style>
+<style>
+#stage{position:absolute;inset:0}
+.board{position:absolute;left:270px;right:270px;top:300px;text-align:center;padding:26px 20px;border-radius:28px;background:rgba(23,23,27,.92);border:2px solid var(--line)}
+.board .lb{font-size:34px;color:var(--muted)}
+.board .v{font-family:'Montserrat';font-weight:800;font-size:120px;line-height:1.05;direction:ltr}
+.shopname{position:absolute;top:230px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;color:var(--gold)}
+.office{position:absolute;left:80px;right:80px;top:600px;height:200px;border:2px dashed #3a3a42;border-radius:24px}
+.office .t{position:absolute;top:14px;right:24px;font-size:30px;color:var(--muted)}
+.sellers{position:absolute;left:80px;right:80px;top:850px;display:flex;gap:20px}
+.sc{flex:1;border-radius:24px;background:rgba(23,23,27,.92);border:2px solid var(--line);padding:18px 8px 16px;text-align:center;transition:none}
+.sc .av{height:96px;display:flex;justify-content:center}
+.sc .n{font-family:'Montserrat';font-weight:800;font-size:66px;line-height:1.1;direction:ltr}
+.sc .u{font-size:26px;color:var(--muted);margin-top:-4px}
+.sc .nm{font-size:32px;font-weight:700;margin-top:6px}
+.sc.gold{border-color:var(--gold);box-shadow:0 0 30px rgba(217,174,91,.35)}
+.sc.gold .n{color:var(--gold)}
+.sc.red{border-color:var(--red)} .sc.red .n{color:var(--red)}
+.dec{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-family:'Montserrat';font-weight:800;font-size:32px;padding:2px 16px;border-radius:30px;opacity:0;direction:ltr}
+.badge{display:inline-block;padding:14px 34px;border-radius:40px;font-size:44px;font-weight:700}
+.b-red{background:rgba(229,83,75,.15);border:2px solid var(--red);color:#ffb3ad}
+.b-gold{background:rgba(217,174,91,.12);border:2px solid var(--gold);color:var(--gold)}
+.b-or{background:rgba(242,140,40,.14);border:2px solid var(--orange);color:var(--orange)}
+.b-gr{background:rgba(76,195,138,.12);border:2px solid var(--green);color:var(--green)}
+#mgr{position:absolute;width:96px;height:96px;opacity:0}
+#mgrTag{position:absolute;font-size:26px;font-weight:700;color:#111;background:var(--gold);padding:0 14px;border-radius:20px;opacity:0;white-space:nowrap}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(229,83,75,.55));opacity:0;pointer-events:none}
+.bigcard{position:absolute;left:90px;right:90px;border-radius:32px;background:rgba(23,23,27,.94);border:2px solid var(--line);padding:50px 50px}
+.chip{display:inline-block;border:2px solid var(--gold);border-radius:40px;padding:10px 36px;font-size:48px;font-weight:700}
+.chart{display:flex;justify-content:center;align-items:flex-end;gap:90px;height:620px;position:relative}
+.barw{width:230px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.barb{width:100%;border-radius:18px 18px 6px 6px;transform-origin:bottom}
+.bl{font-size:34px;color:#d8d3c9;margin-top:18px;text-align:center;line-height:1.35}
+.rung{height:96px;border-radius:20px;border:2px solid var(--line);background:#1b1b20;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;margin:22px 120px}
+.chk{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:700;margin:26px 0;justify-content:flex-start}
+.chk i{font-style:normal;width:50px;height:50px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 50px}
+.ok{background:rgba(76,195,138,.18);color:var(--green);border:2px solid var(--green)}
+.x{background:rgba(229,83,75,.15);color:var(--red);border:2px solid var(--red)}
+.col{flex:1;padding:0 18px}
+.colh{display:inline-block;padding:8px 28px;border-radius:30px;font-size:40px;font-weight:800;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- A: SHOP 0-42.6 -->
+<div class="scene" data-s="0" data-e="42.6" id="shop">
+  <div class="shopname i" style="left:0;right:0" data-in="0.1">📱 معرض هواتف</div>
+  <div class="board i" data-in="0.2"><div class="lb">مبيعات المعرض شهرياً</div><div class="v" id="tot">0</div></div>
+  <div class="office i" data-in="0.4"><div class="t">مكتب المدير</div></div>
+  <div class="sellers i" data-in="0.6" id="sellers">
+    <div class="sc" id="sc0" style="position:relative"><div class="dec" id="d0"></div><div class="av" id="av0"></div><div dir="ltr" class="n" id="n0">0</div><div class="u">جهاز</div><div class="nm" id="nm0">فهد</div></div>
+    <div class="sc" id="sc1" style="position:relative"><div class="dec" id="d1">−2</div><div class="av" id="av1"></div><div dir="ltr" class="n" id="n1">0</div><div class="u">جهاز</div><div class="nm">سالم</div></div>
+    <div class="sc" id="sc2" style="position:relative"><div class="dec" id="d2">−2</div><div class="av" id="av2"></div><div dir="ltr" class="n" id="n2">0</div><div class="u">جهاز</div><div class="nm">ناصر</div></div>
+    <div class="sc" id="sc3" style="position:relative"><div class="dec" id="d3">−3</div><div class="av" id="av3"></div><div dir="ltr" class="n" id="n3">0</div><div class="u">جهاز</div><div class="nm">بدر</div></div>
+  </div>
+  <div id="mgr"></div><div id="mgrTag">المدير</div>
+  <div class="i p m" style="top:1310px;font-size:30px" data-in="0.8" data-out="6">حالة افتراضية للتوضيح</div>
+
+  <div class="i" style="top:1310px" data-in="4.2" data-out="9.6"><span class="badge b-gold">⭐ فهد: ضعف زملائه</span></div>
+  <div class="i" style="top:1310px" data-in="11.8" data-out="14.2"><span class="badge b-or">يستحق الترقية؟</span></div>
+  <div class="i" style="top:1310px" data-in="15.2" data-out="19.4"><span class="badge b-gold">فهد ← مدير</span></div>
+  <div class="i" style="top:1310px" data-in="19.6" data-out="21.4"><span class="badge b-red">المدير يُدير... لا يبيع</span></div>
+  <div class="i" style="top:1310px" data-in="21.6" data-out="24.4"><span class="badge b-gr">بائع جديد مكانه</span></div>
+  <div class="i" style="top:1310px" data-in="24.6" data-out="28.2"><span class="badge b-or">ماهر في البيع ≠ ماهر في الإدارة</span></div>
+  <div class="i" style="top:1310px" data-in="29" data-out="34"><span class="badge b-red">يخطف البيعة</span></div>
+  <div class="i" style="top:1425px" data-in="30.4" data-out="34"><span class="badge b-red">يصحّح للبائع أمام الزبون</span></div>
+  <div class="i" style="top:1310px" data-in="36.6" data-out="38.2" data-a="stamp"><span class="badge b-red num" dir="ltr" style="font-size:60px">150 → 103</span></div>
+  <div class="i" style="top:1310px" data-in="38.4"><span class="badge b-red">خسر أفضل بائع...</span></div>
+  <div class="i" style="top:1425px" data-in="40.4"><span class="badge b-or">وكسب مديراً لا يُحسن الإدارة</span></div>
+</div>
+
+<!-- B: RESEARCH 42.6-52 -->
+<div class="scene" data-s="42.6" data-e="52.1">
+  <div class="i h3 m" style="top:380px" data-in="42.8">وهذه ليست حالة نادرة</div>
+  <div class="bigcard i" style="top:500px" data-in="43.2" data-a="scale">
+    <div class="p g" style="text-align:center">دراسة منشورة</div>
+    <div class="num" dir="ltr" style="font-size:150px;text-align:center;line-height:1.1">2019</div>
+    <div style="text-align:center;margin-top:30px;opacity:0" id="ch1"><span class="chip"><span class="num" dir="ltr">214</span> شركة</span></div>
+    <div style="text-align:center;margin-top:26px;opacity:0" id="ch2"><span class="chip" style="border-color:var(--orange);color:var(--orange)"><span class="num" dir="ltr">156</span> مليون عملية بيع</span></div>
+    <div style="text-align:center;margin-top:40px;font-family:Montserrat;font-size:24px;color:var(--muted);direction:ltr">Benson, Li &amp; Shue · Quarterly Journal of Economics</div>
+  </div>
+  <div class="i h3" style="top:1420px" data-in="51">الشركات تُرقّي أفضل البائعين...</div>
+</div>
+
+<!-- C: CHART 52-59.4 -->
+<div class="scene" data-s="52.1" data-e="59.4">
+  <div class="i h2" style="top:360px" data-in="52.3">مبيعات الفريق بعد الترقية</div>
+  <div class="i" style="top:520px" data-in="52.6">
+    <div class="chart">
+      <div id="refl" style="position:absolute;left:60px;right:60px;top:0;border-top:4px dashed #5a5a62;opacity:0"></div>
+      <div class="barw"><div id="pct" class="badge b-red num" dir="ltr" style="font-size:46px;opacity:0;margin-bottom:14px">−7.5%</div><div class="barb" id="bar2" style="height:92.5%;background:linear-gradient(180deg,#f06a60,#b8322a)"></div></div>
+      <div class="barw"><div class="barb" id="bar1" style="height:100%;background:linear-gradient(180deg,#8d8a84,#5c5a56)"></div></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:90px">
+      <div class="bl" style="width:230px" id="l2">مدير كان يبيع<br><b class="num" dir="ltr">60</b> (الضعف)</div>
+      <div class="bl" style="width:230px">مدير كان يبيع<br><b class="num" dir="ltr">30</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- D: PETER 59.4-64 -->
+<div class="scene" data-s="59.4" data-e="64.1">
+  <div class="i h1 o" style="top:330px" data-in="59.5">مبدأ بيتر</div>
+  <div class="i" style="top:520px" data-in="59.7">
+    <div class="rung" style="border-color:var(--red);color:#ffb3ad" id="rg3">مدير؟</div>
+    <div class="rung" id="rg2">أمهر بائع</div>
+    <div class="rung" id="rg1">بائع ماهر</div>
+    <div class="rung" id="rg0">بائع</div>
+  </div>
+  <div class="i h3" style="top:1150px" data-in="62.6">يترقّى الموظف... حتى يصل إلى منصب <span class="r">لا يُتقنه</span></div>
+</div>
+
+<!-- E: TWO PATHS 64-79 -->
+<div class="scene" data-s="64.1" data-e="79">
+  <div class="i h1 gr" style="top:330px" data-in="64.2">أفضل الطريقين</div>
+  <div class="bigcard i" style="top:520px;display:flex;padding:40px 20px" data-in="64.5">
+    <div class="col" style="border-left:2px solid var(--line)">
+      <div class="colh b-gold" id="h1" style="opacity:0">البائع الماهر</div>
+      <div class="chk" id="k1" style="opacity:0"><i class="ok">✓</i>عمولة أعلى</div>
+      <div class="chk" id="k2" style="opacity:0"><i class="ok">✓</i>لقب «كبير البائعين»</div>
+      <div class="chk" id="k3" style="opacity:0"><i class="ok">✓</i>يواصل البيع</div>
+    </div>
+    <div class="col">
+      <div class="colh" id="h2" style="opacity:0;background:rgba(120,150,200,.15);border:2px solid #7d9bd1;color:#a9c1ef">المدير</div>
+      <div class="chk" id="k4" style="opacity:0"><i class="ok">✓</i>يدرّب</div>
+      <div class="chk" id="k5" style="opacity:0"><i class="ok">✓</i>ينظّم</div>
+      <div class="chk" id="k6" style="opacity:0"><i class="ok">✓</i>يحلّ المشاكل</div>
+    </div>
+  </div>
+  <div class="i h3 g" style="top:1220px" data-in="73.2">لكلّ دورٍ مهارته... ولكلّ دورٍ مكافأته</div>
+</div>
+
+<!-- F: WARNING 79-87.8 -->
+<div class="scene" data-s="79" data-e="87.8">
+  <div class="bigcard i" style="top:520px;border-color:var(--red)" data-in="79.1" data-a="scale">
+    <div class="h2 r" style="text-align:center">⚠ لكن انتبه</div>
+    <div class="h3" style="text-align:center;margin-top:40px;opacity:0" id="w1">جرّبه شهراً... مديراً مؤقتاً</div>
+    <div class="chk" id="w2" style="opacity:0;justify-content:center"><i class="ok">✓</i>قِس مبيعات الفريق</div>
+    <div class="chk" id="w3" style="opacity:0;justify-content:center;color:var(--muted)"><i class="x">✕</i>لا مبيعاته هو</div>
+  </div>
+</div>
+
+<!-- G: QUESTION 87.8-94.6 -->
+<div class="scene" data-s="87.8" data-e="94.7">
+  <div class="i h2 m" style="top:520px" data-in="88">آخر مرة رقّيتَ فيها أحداً...</div>
+  <div class="i h1" style="top:700px" data-in="90" data-a="scale">لأنه الأفضل؟</div>
+  <div class="i h1 o" style="top:860px" data-in="92" data-a="scale">أم لأنه يعرف كيف يدير؟</div>
+</div>
+
+<!-- H: OUTRO 94.6-100.5 -->
+<div class="scene" data-s="94.6" data-e="101">
+  <div class="i h3 g" style="top:620px" data-in="94.8">الترقية قرار إداري... لا مكافأة.</div>
+  <div class="i" style="top:820px" data-in="95.4" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:950px" data-in="96"><div class="rule"></div></div>
+  <div class="i small" style="top:1000px" data-in="96.6">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const TOTAL = window.TOTAL = 101;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const person=(c)=>`<svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="30" r="20" fill="${c}"/><path d="M12 92c0-22 16-36 36-36s36 14 36 36z" fill="${c}"/></svg>`;
+const COLORS=['#D9AE5B','#5aa9e6','#4CC38A','#a78bfa'];
+for(let i=0;i<4;i++) $('av'+i).innerHTML=person(COLORS[i]);
+$('mgr').innerHTML=person('#D9AE5B');
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in, a=el.dataset.a||'up', tout=el.dataset.out?+el.dataset.out:null;
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));
+  let tr='';
+  if(a==='up') tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale') tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp') tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  const q=tout?1-E(t,tout-0.35,tout):1;
+  el.style.opacity=easeOut(p)*q; el.style.transform=tr;
+}
+const fade=(id,t,a,b)=>{const el=$(id);const o=easeOut(E(t,a,a+0.5))*(b?1-E(t,b-0.3,b):1);el.style.opacity=o;el.style.transform=`translateY(${(1-easeOut(E(t,a,a+0.5)))*24}px)`};
+const lerp=(a,b,p)=>a+(b-a)*p;
+function seq(t,keys){ // keys: [[time,value]] eased steps
+  let v=keys[0][1];
+  for(let i=1;i<keys.length;i++){const [ti,val]=keys[i];v=lerp(v,val,easeOut(E(t,ti,ti+0.7)));}
+  return v;
+}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){
+    const so=E(t,sc.s,sc.s+0.4)*(1-E(t,sc.e-0.45,sc.e));
+    sc.el.style.opacity=so; sc.el.style.display=so>0?'block':'none';
+    if(so>0) sc.items.forEach(el=>animItem(el,t));
+  }
+  // --- shop numbers
+  const f=t<18?seq(t,[[0,0],[4,0],[4.6,14],[5.6,33],[6.6,52],[7.4,60]]):seq(t,[[0,0],[21.8,7],[23,20]]);
+  const o=[0,1,2].map(k=>seq(t,[[0,0],[7.2,16],[8.2,26],[9,30],[30.6,29],[31.8,28],[32.8,[28,28,27][k]]]));
+  const vals=[f,...o];
+  vals.forEach((v,i)=>$('n'+i).textContent=fmt(v));
+  $('tot').textContent=fmt(vals.reduce((a,b)=>a+b,0));
+  const totEl=$('tot'); totEl.style.color=t>18&&t<24?'var(--red)':(t>=30?'#ffb3ad':(t>9.5&&t<18?'var(--green)':''));
+  // card states
+  $('sc0').className='sc'+(t>4.3&&t<14.6?' gold':'')+(t>=17.6&&t<21.6?' red':'');
+  for(let i=1;i<4;i++) $('sc'+i).className='sc'+(t>=29.2?' red':'');
+  $('nm0').textContent=t<21.6?(t<14.6?'فهد':'—'):'جديد';
+  $('av0').innerHTML=t<21.6?person('#D9AE5B'):person('#9a958c');
+  $('av0').style.opacity=t<14.6?1:(t<21.6?0:easeOut(E(t,21.6,22.2)));
+  // decrement badges
+  for(let i=1;i<4;i++){const d=$('d'+i);d.style.opacity=easeOut(E(t,33.4,33.8))*(1-E(t,36.6,37));}
+  // manager avatar: from card0 to office, later down to floor
+  const cardX=80+920-107.5-48, mp=easeIO(E(t,14.6,16.6)), down=easeIO(E(t,28.2,29.2))*(1-easeIO(E(t,36,37)));
+  const y=lerp(870,660,mp)+down*520;
+  const m=$('mgr'); m.style.left=cardX+'px'; m.style.top=y+'px'; m.style.opacity=t>=14.6?1:0;
+  const tg=$('mgrTag'); tg.style.left=(cardX-130)+'px'; tg.style.top=(y+30)+'px'; tg.style.opacity=t>=16?easeOut(E(t,16,16.5)):0;
+  // flash + shake
+  const fl=Math.max(Math.exp(-Math.max(0,t-18.2)*3)*(t>=18.2?1:0), Math.exp(-Math.max(0,t-36.7)*3)*(t>=36.7?1:0), Math.exp(-Math.max(0,t-58)*3)*(t>=58?0.6:0), Math.exp(-Math.max(0,t-63)*3)*(t>=63?0.6:0));
+  $('flash').style.opacity=fl;
+  const sh=(t>36.7&&t<37.4)?Math.sin(t*90)*10*(37.4-t):0;
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  // research chips
+  fade('ch1',t,47); fade('ch2',t,50);
+  // chart
+  $('bar1').style.transform=`scaleY(${easeOut(E(t,53.8,54.8))})`;
+  $('bar2').style.transform=`scaleY(${easeOut(E(t,56.8,57.8))})`;
+  $('l2').style.opacity=E(t,56.8,57.3);
+  $('pct').style.opacity=easeOut(E(t,58,58.4)); $('refl').style.opacity=E(t,58,58.4);
+  // peter ladder highlight
+  [60,61,62].forEach((ti,i)=>{const r=$('rg'+i);const on=t>=ti-1+ (i==0?0:0) && t<ti+ (i<2?1:99);});
+  const step=t<60?0:(t<61?1:(t<62?2:3));
+  for(let i=0;i<4;i++){const r=$('rg'+i);const act=(i===step);r.style.boxShadow=act?(i===3?'0 0 40px rgba(229,83,75,.7)':'0 0 34px rgba(242,140,40,.6)'):'none';r.style.borderColor=act?(i===3?'var(--red)':'var(--orange)'):(i===3?'var(--red)':'var(--line)');r.style.transform=act?'scale(1.05)':'none';}
+  // two paths
+  fade('h1',t,65); fade('k1',t,68); fade('k2',t,69); fade('k3',t,71);
+  fade('h2',t,73); fade('k4',t,76); fade('k5',t,77); fade('k6',t,78);
+  fade('w1',t,83); fade('w2',t,85); fade('w3',t,86);
+};
+render(0);
+</script>
+</body>
+</html>
