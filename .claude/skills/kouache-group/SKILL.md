@@ -15,7 +15,10 @@ logo appears only at the end.
 - Identity: background #0b0b0d / charcoal, accents orange #F28C28 and gold #D9AE5B,
   red #E5534B for losses, green #4CC38A for gains. Fonts: Cairo (Arabic), Montserrat (numbers/logo).
 - On-screen text in Modern Standard Arabic, short punchy lines, numbers animated
-  (count-ups, waterfalls, bars), Western digits, `DA` for dinars.
+  (count-ups, waterfalls, bars), Western digits.
+- Audience: the Arab world in general, including the Gulf. Use **US dollars ($)** for amounts in new
+  stories; episodes 1–2 used Algerian dinars (DA) and keep them. Hypothetical figures get an on-screen
+  «أرقام افتراضية للتوضيح». Prefer productive assets/partnerships over interest-based examples.
 - Series label at top; KOUACHE GROUP wordmark + «BUSINESS • STRATEGY • GROWTH» outro (~5 s after the voice ends).
 - Keep content between y≈250 and y≈1550 (TikTok UI covers the bottom and right edge).
 - Effects: red flash + screen shake + impact hit (boom) on the key shock moments; brief silence/dip before a reveal.
