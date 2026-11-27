@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Ep2</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+.chartbox{position:absolute;left:60px;right:60px;border-radius:28px;background:rgba(23,23,27,.94);border:2px solid var(--line);padding:20px 10px}
+.chartbox svg{display:block;width:100%;height:auto;direction:ltr}
+.ev{position:absolute;font-size:34px;font-weight:700;white-space:nowrap}
+.cal{width:300px;margin:0 auto;border-radius:24px;overflow:hidden;border:2px solid var(--line);background:#1b1b20;text-align:center}
+.cal .top{background:var(--red);color:#fff;font-size:34px;font-weight:700;padding:10px}
+.cal .d{font-family:Montserrat;font-weight:800;font-size:120px;padding:10px 0}
+.gap{height:90px;border-radius:16px;background:linear-gradient(270deg,#E5534B,#8f2a24);transform-origin:right}
+.tbl{width:100%;border-collapse:collapse;font-size:38px}
+.tbl th{color:var(--gold);font-weight:700;padding:14px;border-bottom:2px solid var(--line)}
+.tbl td{padding:16px 10px;border-bottom:1px solid var(--line);text-align:center}
+.vs{display:flex;gap:24px}
+.vs>div{flex:1;border-radius:24px;padding:36px 20px;text-align:center;background:rgba(23,23,27,.94)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- S1 0-8.2 -->
+<div class="scene" data-s="0" data-e="8.2">
+  <div class="i p m" style="top:420px" data-in="0.2">صفقة المركز الطبي · الربح الحقيقي</div>
+  <div class="i big num gr" style="top:510px" data-in="0.4" data-a="scale"><span id="c1">0</span><span class="da">DA</span></div>
+  <div class="i h3 m" style="top:720px" data-in="2.6">لا <span dir="ltr" class="strike num" id="st1">900,000</span></div>
+  <div class="i h2" style="top:860px" data-in="4.2">ظنّ أن المشكلة انتهت...</div>
+  <div class="i" style="top:1040px" data-in="6.3" data-a="stamp"><span class="badge b-red" style="font-size:64px">الخزينة: <span dir="ltr" class="num">0 DA</span></span></div>
+</div>
+
+<!-- S2 8.2-15.2 -->
+<div class="scene" data-s="8.2" data-e="15.2">
+  <div class="i" style="top:420px" data-in="8.4" data-a="scale"><div class="cal"><div class="top">آخر الشهر</div><div class="d num" dir="ltr">30</div></div></div>
+  <div class="i h3" style="top:800px" data-in="10">أجور العمال: <span dir="ltr" class="num o">200,000</span> ⏳</div>
+  <div class="i h2 r" style="top:930px" data-in="11.8">ولم يجد ما يدفع به</div>
+</div>
+
+<!-- S3 15.2-18.6 -->
+<div class="scene" data-s="15.2" data-e="18.6">
+  <div class="i h1" style="top:640px" data-in="15.3" data-a="scale">كيف يربح...</div>
+  <div class="i h1 o" style="top:800px" data-in="16.4" data-a="scale">ولا يملك المال؟</div>
+</div>
+
+<!-- S4 18.6-40.4 timeline -->
+<div class="scene" data-s="18.6" data-e="40.4">
+  <div class="i h3" style="top:250px" data-in="18.8">الزبون دفع <span class="num o" dir="ltr">30%</span> فقط... والباقي بعد <span class="num o" dir="ltr">90</span> يوماً</div>
+  <div class="i p m" style="top:430px" data-in="19.2">رصيد الخزينة</div>
+  <div class="i big num" style="top:490px;font-size:120px" data-in="19.2"><span id="bal1">0</span><span class="da">DA</span></div>
+  <div class="chartbox i" style="top:670px" data-in="19.4"><svg id="ch1" viewBox="0 0 960 560"></svg></div>
+  <div class="i" style="top:1290px" data-in="26"><span class="badge b-red" id="exp"></span></div>
+  <div class="i h3" style="top:1390px" data-in="25">المورّد لا ينتظر. العمال لا ينتظرون. الكهرباء لا تنتظر.</div>
+  <div class="i" style="top:1560px" data-in="33.6" data-a="stamp"><span class="badge b-red">خرج <span class="num" dir="ltr">1,100,000</span> قبل أن يدخل الباقي</span></div>
+</div>
+
+<!-- S5 40.4-55 growth trap -->
+<div class="scene" data-s="40.4" data-e="55">
+  <div class="i p g" style="top:330px" data-in="40.6">الحل؟ صفقة أكبر!</div>
+  <div class="i card" style="top:420px;left:120px;right:120px" data-in="41.2" data-a="scale">
+    <div class="row"><span>تجهيز فندق</span><span dir="ltr" class="num">3,000,000 <span class="da">DA</span></span></div>
+    <div class="row" id="t1" style="opacity:0"><span>تسبيق 20%</span><span dir="ltr" class="num gr">+ 600,000</span></div>
+    <div class="row" id="t2" style="opacity:0;border:0"><span>مواد قبل البدء</span><span dir="ltr" class="num r">− 1,200,000</span></div>
+  </div>
+  <div class="i" style="top:880px;left:120px;right:120px" data-in="44">
+    <div class="lbl"><span>فجوة السيولة</span><span dir="ltr" class="num r" id="gapv">−650,000</span></div>
+    <div style="background:#222228;border-radius:16px;height:90px;overflow:hidden"><div class="gap" id="gapbar"></div></div>
+  </div>
+  <div class="i h1 r" style="top:1180px" data-in="50.8" data-a="stamp">كلما باع أكثر... غرق أكثر.</div>
+</div>
+
+<!-- S6 55-63.2 profit vs cash -->
+<div class="scene" data-s="55" data-e="63.2">
+  <div class="i h3 m" style="top:360px" data-in="55.2">هنا فهم الفرق</div>
+  <div class="i vs" style="top:500px" data-in="56">
+    <div style="border:2px solid var(--line)"><div class="h2">الربح</div><div class="p m">رقم على الورق</div><div dir="ltr" class="num g" style="font-size:64px;margin-top:16px">400,000</div></div>
+    <div style="border:2px solid var(--orange)" id="vs2"><div class="h2 o">السيولة</div><div class="p m">المال حين تحتاجه</div><div dir="ltr" class="num r" style="font-size:64px;margin-top:16px">−650,000</div></div>
+  </div>
+  <div class="i h2" style="top:1000px" data-in="59.5">الربح ليس <span class="o">المال الذي في يدك</span></div>
+</div>
+
+<!-- S7 63.2-79 solutions -->
+<div class="scene" data-s="63.2" data-e="79">
+  <div class="i h2 gr" style="top:320px" data-in="63.4">فغيّر طريقته</div>
+  <div class="i card" style="top:470px;left:100px;right:100px" data-in="63.8">
+    <div class="chk" id="s1" style="opacity:0"><i class="ok">✓</i>تسبيق <span class="num" dir="ltr">50%</span> قبل بدء العمل</div>
+    <div class="chk" id="s2" style="opacity:0"><i class="ok">✓</i>الدفع على مراحل الإنجاز</div>
+    <div class="chk" id="s3" style="opacity:0"><i class="ok">✓</i>مهلة المورّد: <span class="num" dir="ltr">60</span> يوماً</div>
+    <div class="chk" id="s4" style="opacity:0"><i class="ok">✓</i>متابعة المستحقات كل أسبوع</div>
+    <div class="chk" id="s5" style="opacity:0"><i class="ok">✓</i>احتياطي <span class="num" dir="ltr">3</span> أشهر من المصاريف الثابتة</div>
+  </div>
+</div>
+
+<!-- S8 79-86.5 monday table -->
+<div class="scene" data-s="79" data-e="86.5">
+  <div class="i h2" style="top:340px" data-in="79.2">كل يوم اثنين... جدول بسيط</div>
+  <div class="i card" style="top:520px;left:90px;right:90px" data-in="79.8">
+    <table class="tbl"><tr><th>متى؟</th><th>يدخل</th><th>يخرج</th></tr>
+      <tr id="r1" style="opacity:0"><td>هذا الأسبوع</td><td dir="ltr" class="num gr">+375,000</td><td dir="ltr" class="num r">−100,000</td></tr>
+      <tr id="r2" style="opacity:0"><td>بعد أسبوعين</td><td dir="ltr" class="num m">0</td><td dir="ltr" class="num r">−200,000</td></tr>
+      <tr id="r3" style="opacity:0"><td>بعد شهر</td><td dir="ltr" class="num gr">+375,000</td><td dir="ltr" class="num r">−650,000</td></tr>
+    </table>
+  </div>
+  <div class="i p g" style="top:1100px" data-in="84">يرى المشكلة قبل أن تصل</div>
+</div>
+
+<!-- S9 86.5-95.5 before/after -->
+<div class="scene" data-s="86.5" data-e="95.5">
+  <div class="i h3" style="top:330px" data-in="86.7">الصفقة نفسها... بطريقة جديدة</div>
+  <div class="i big num" style="top:430px;font-size:110px" data-in="87"><span id="bal2">750,000</span><span class="da">DA</span></div>
+  <div class="chartbox i" style="top:620px" data-in="87.2"><svg id="ch2" viewBox="0 0 960 560"></svg></div>
+  <div class="i" style="top:1270px" data-in="93" data-a="stamp"><span class="badge b-gr">الخزينة لم تنزل تحت الصفر</span></div>
+</div>
+
+<!-- S10 95.5-105 message -->
+<div class="scene" data-s="95.5" data-e="105">
+  <div class="i h2 m" style="top:560px" data-in="95.7">الشركات لا تموت دائماً لأنها لا تربح...</div>
+  <div class="i h1" style="top:760px" data-in="98.6" data-a="scale">بل لأن المال <span class="r">نفد</span>... قبل أن يصل الربح.</div>
+</div>
+
+<!-- S11 105-113 outro -->
+<div class="scene" data-s="105" data-e="113.5">
+  <div class="i h1 g" style="top:480px" data-in="105.2" data-a="scale">الربح رأي... والسيولة حقيقة.</div>
+  <div class="i" style="top:820px" data-in="107.4" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:950px" data-in="107.9"><div class="rule"></div></div>
+  <div class="i small" style="top:1000px" data-in="108.4">BUSINESS • STRATEGY • GROWTH</div>
+  <div class="i card p" style="top:1150px;left:170px;right:170px;font-size:38px" data-in="109.4"><span class="m">الحلقة القادمة:</span> التسعير</div>
+</div>
+
+</div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b> · الحلقة 2</div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const TOTAL = window.TOTAL = 113.5;
+const FLASH_AT = [6.3, 33.6, 49.2];
+const SHAKE_AT = [6.3, 49.2];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+function seq(t,keys){let v=keys[0][1];for(let i=1;i<keys.length;i++){const [ti,val]=keys[i];v=lerp(v,val,easeOut(E(t,ti,ti+0.7)));}return v;}
+const fade=(id,t,a,b)=>{const el=$(id);const o=easeOut(E(t,a,a+0.5))*(b?1-E(t,b-0.3,b):1);el.style.opacity=o;el.style.transform=`translateY(${(1-easeOut(E(t,a,a+0.5)))*24}px)`};
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in,a=el.dataset.a||'up',tout=el.dataset.out?+el.dataset.out:null;
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p)*(tout?1-E(t,tout-0.35,tout):1);el.style.transform=tr;
+}
+// ---- cash timeline chart ----
+// events: [day, amount, appearTime, label]
+const X=d=>80+d/90*820, YMIN=-800000, YMAX=800000, Y=v=>40+(YMAX-v)/(YMAX-YMIN)*440;
+function setupChart(svg){
+  const z=Y(0);
+  svg.innerHTML=`
+  <defs><linearGradient id="g_${svg.id}" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="480">
+    <stop offset="0" stop-color="#4CC38A"/><stop offset="${(z-40)/440}" stop-color="#4CC38A"/>
+    <stop offset="${(z-40)/440}" stop-color="#E5534B"/><stop offset="1" stop-color="#E5534B"/></linearGradient></defs>
+  <rect x="80" y="${z}" width="820" height="${480-z}" fill="rgba(229,83,75,.07)"/>
+  <line x1="80" y1="${z}" x2="900" y2="${z}" stroke="#5a5a62" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="70" y="${z+10}" fill="#9a958c" font-size="26" text-anchor="end" font-family="Montserrat">0</text>
+  ${[0,30,60,90].map(d=>`<text x="${X(d)}" y="530" fill="#9a958c" font-size="26" text-anchor="middle" font-family="Cairo">يوم ${d}</text>`).join('')}
+  <path id="gh_${svg.id}" fill="none" stroke="#E5534B" stroke-opacity=".28" stroke-width="5"/>
+  <path id="p_${svg.id}" fill="none" stroke="url(#g_${svg.id})" stroke-width="7" stroke-linejoin="round"/>
+  <circle id="c_${svg.id}" r="12" fill="#F4F1EA"/>
+  <g id="lb_${svg.id}"></g>`;
+}
+function stepPath(events,upto,curDay){ // events sorted by day; include those with idx<upto
+  let v=0,d=0,pts=[[X(0),Y(0)]];
+  for(let i=0;i<upto;i++){const [day,amt]=events[i];pts.push([X(day),Y(v)]);v+=amt;pts.push([X(day),Y(v)]);d=day;}
+  pts.push([X(curDay),Y(v)]);
+  return {d:'M'+pts.map(p=>p.join(',')).join(' L'),v};
+}
+function drawChart(id,t,events,ghost){
+  const svg=$(id); if(!svg.dataset.ok){setupChart(svg);svg.dataset.ok=1;}
+  if(ghost) $('gh_'+id).setAttribute('d',stepPath(ghost,ghost.length,90).d);
+  let n=0; while(n<events.length && t>=events[n][2]) n++;
+  // cursor day moves from last event day toward next event day
+  let cur=n? events[n-1][0]:0;
+  if(n<events.length){const a=n?events[n-1][2]:events[0][2]-1, b=events[n][2]; cur=lerp(cur,events[n][0],E(t,a,b));} else cur=lerp(cur,90,E(t,events[n-1][2],events[n-1][2]+1));
+  // animate last jump
+  const r=stepPath(events,n,cur);
+  let shown=r.v; if(n){const [day,amt,ti]=events[n-1]; shown=r.v-amt*(1-easeOut(E(t,ti,ti+0.6)));}
+  const r2=n?stepPath(events.slice(0,n).map((e,i)=>i===n-1?[e[0],e[1]*easeOut(E(t,e[2],e[2]+0.6))]:e),n,cur):r;
+  $('p_'+id).setAttribute('d',r2.d);
+  const c=$('c_'+id); c.setAttribute('cx',X(cur)); c.setAttribute('cy',Y(shown)); c.setAttribute('fill',shown<0?'#E5534B':'#4CC38A');
+  $('lb_'+id).innerHTML=events.slice(0,n).map(e=>`<text x="${X(e[0])+(e[0]>80?-10:10)}" y="${Y(0)+(e[1]>0?-24:44)}" fill="${e[1]>0?'#4CC38A':'#ffb3ad'}" font-size="24" text-anchor="${e[0]>80?'end':'start'}" font-family="Cairo" font-weight="700" opacity="${E(t,e[2],e[2]+0.4)}">${e[3]}</text>`).filter((_,i)=>events[i][4]!==false).join('');
+  return shown;
+}
+const EV1=[[0,450000,20.2,'+450,000 تسبيق'],[2,-600000,26,'',false],[15,-150000,28.2,'',false],[30,-200000,29.6,'',false],[45,-100000,31,'',false],[60,-50000,32.2,'',false],[90,1050000,37.6,'+1,050,000']];
+const EV2=[[0,750000,87.6,'+750,000 تسبيق 50%'],[15,-150000,88.6,'',false],[30,-200000,89.4,'',false],[45,275000,90.2,'',false],[60,-650000,91,'',false],[90,375000,92.2,'+375,000']];
+const EV1labels=['مواد −600,000','إكسسوارات −150,000','أجور −200,000','نقل −100,000','مصاريف −50,000'];
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=E(t,sc.s,sc.s+0.4)*(1-E(t,sc.e-0.45,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  // S1
+  $('c1').textContent=fmt(seq(t,[[0,0],[0.5,400000]]));
+  $('st1').style.setProperty('--s',easeOut(E(t,3.2,3.8)));
+  // S4 chart
+  if(t>18&&t<41){const v=drawChart('ch1',t,EV1); const b=$('bal1'); b.textContent=fmt(v); b.style.color=v<0?'var(--red)':'var(--green)';
+    let k=-1;[26,28.2,29.6,31,32.2].forEach((ti,i)=>{if(t>=ti)k=i;}); $('exp').textContent=k<0?'':EV1labels[k]; $('exp').style.opacity=k<0?0:1;
+  }
+  // S5 trap
+  fade('t1',t,44); fade('t2',t,46);
+  const g=seq(t,[[0,-650000],[49.2,-1250000]]);
+  $('gapv').textContent=fmt(g); $('gapbar').style.width=(Math.abs(g)/1300000*100)+'%';
+  // S7
+  fade('s1',t,64.6); fade('s2',t,67.2); fade('s3',t,69.6); fade('s4',t,72.4); fade('s5',t,75.6);
+  // S8
+  fade('r1',t,80.6); fade('r2',t,81.8); fade('r3',t,83);
+  // S9
+  if(t>86&&t<96){const v=drawChart('ch2',t,EV2,EV1.map(e=>[e[0],e[1]])); const b=$('bal2'); b.textContent=fmt(v); b.style.color=v<0?'var(--red)':'var(--green)';}
+};
+render(0);
+</script>
+</body>
+</html>
