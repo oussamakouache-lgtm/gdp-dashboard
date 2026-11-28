@@ -23,6 +23,31 @@ logo appears only at the end.
 - Keep content between y≈250 and y≈1550 (TikTok UI covers the bottom and right edge).
 - Effects: red flash + screen shake + impact hit (boom) on the key shock moments; brief silence/dip before a reveal.
 
+
+## TikTok performance rules (from @kouache_group analytics, 2026-11-28)
+Data: the Kouache-style videos got For You 67–74 % (the account is NOT suppressed), but retention
+collapsed: ~50 % gone in the first 2 s, average watch 15–21 s of 1:41–1:54, full watch 1.5–3 %,
+0 comments. Audience: Egypt 33 %, Algeria 12 %, Saudi 9 %, Palestine/Yemen 7 %, then Turkey,
+Libya, Iraq, Sudan. Biggest past hits (1.1M, 530K, 46K) were bright cartoon explainers with big
+word captions. Several reposted videos are "Ineligible for recommendation" (unoriginal content).
+Therefore every new video must follow these rules:
+1. **Hook in frame 0.** The first sentence is the shocking result or a question, not an introduction
+   («عندك ستون ألف دولار... ومع ذلك تخسر كل يوم»), and its visual is fully on screen on frame 0
+   (`data-in="0"`, no fade). Never open on a dark empty frame or with "X and Y were friends".
+2. **45–60 s** (75 s max). Cut setup; one idea per video. Split longer stories into Part 1 / Part 2.
+3. **Word-by-word captions** for the whole voice: `scripts/align_voice.py` → `words.json` → `WORDS`
+   in the template (`CAP_OFF` to hide them under big titles). Many viewers watch muted.
+4. **Something changes every 1.5–2 s** (a number, a card, a caption); no static stretches.
+5. **End with a comment question** («وأنت... أمين أم رياض؟ اكتبها في التعليقات») before the logo,
+   ideally one that splits viewers into two camps.
+6. **Brighter frames:** keep the identity, but use bigger numbers/characters, more contrast and
+   colour (gold/orange/green blocks), not mostly-black screens. Text min ~50 px.
+7. **Original content only.** Never repost other creators' videos or clips with watermarks; when
+   the user sends a reference video, the result must be a genuinely new production (own visuals;
+   prefer re-recording the script in the user's ElevenLabs voice over reusing the reference audio).
+8. After posting, compare *Average watch time*, *Watched full video* and the retention curve
+   against the numbers above; aim for >50 % at 3 s and >25 % full watch.
+
 ## Workflow A — "regenerate this video, same voice" (user sends a reference .mp4)
 1. **Keep the reference audio as the voice** (user confirmed this is wanted). Same information,
    same story beats, same names/numbers the voice says; Kouache visuals instead of the original look.
@@ -46,17 +71,28 @@ logo appears only at the end.
    send with SendUserFile (display: render), commit & push. Tell the user which seconds to check.
 
 ## Workflow B — user sends a voiceover (e.g. ElevenLabs "Jessica") for a script
-- Ask which script text was read if unclear. Align text to audio with pause detection
-  (`silencedetect` -35 dB, 0.3 s) + proportional letter-count alignment (see examples/ep1-factory-voiceover.html
-  for the result). Then steps 3–7; if the voice has no music, add a quiet bed (make_sfx.sh notes), volume ≈0.22.
+- Ask which script text was read if unclear. Save the script as script.txt and run
+  `python3 scripts/align_voice.py <voice.mp3> <script.txt> <workdir>/al` → prints each spoken chunk with
+  its seconds (fit cost <2 = clean) and writes `sentences.json` + `words.json` (word timings for captions).
+  Place scenes on those seconds, paste words.json into `WORDS`, then steps 4–7; if the voice has no
+  music, add a quiet bed (make_sfx.sh notes), volume ≈0.22. A beat with no narration can get a short
+  music-only pause spliced into the voice (ffmpeg atrim/concat), as in episode 2.
 
 ## Workflow C — no voice yet
-- Write the script in MSA storytelling style (hook in the first 2 s, story, numbers, turning point,
-  lesson, one closing line). Ask the user to record it with the same ElevenLabs voice; then Workflow B.
+- Write the script in MSA: hook sentence first (result/question), story with numbers, turning point,
+  lesson, comment question. ~110–130 words ≈ 55–60 s with the Jessica voice (≈10 letters/s).
+  Give the script alone, ready to copy, when the user asks for it. Ask the user to record it with the
+  same ElevenLabs voice (Jessica; file names may say another voice), then Workflow B.
+- If an ElevenLabs key is configured (network secret for api.elevenlabs.io, header xi-api-key, in the
+  gdp-dashboard environment), generate the voice directly instead of waiting for a recording.
 
 ## Files
-- `assets/template.html` — engine (scene timeline, seq() number animation, fade(), flash/shake, outro).
+- `assets/template.html` — engine (scene timeline, frame-0 hook, word captions `WORDS`, seq() number animation, fade(), flash/shake, CTA + logo outro).
 - `assets/base.css`, `assets/components.css`, `assets/fonts.css` + `assets/fonts/` — identity, offline fonts.
 - `scripts/render.js` — Playwright frame-by-frame renderer (`preview` | `full`), reads `window.TOTAL`.
+- `scripts/align_voice.py` — voice ↔ script alignment without ASR → sentences.json, words.json.
+- `scripts/analyze_ref.sh`, `scripts/make_sfx.sh`, `scripts/mux.sh` — reference analysis, sound effects, final mix.
 - `examples/ep1-factory-voiceover.html` — episode 1 (factory that sells a lot but doesn't profit).
 - `examples/promotion-trap.html` — promoting the best salesman (Peter principle), synced to reference audio.
+- Also see `video-output/source-ep2/` (cash-flow timeline chart, time-warp to a voice) and
+  `video-output/source-savings-vs-investing/` (growth chart, purchasing-power bar) on the work branch.

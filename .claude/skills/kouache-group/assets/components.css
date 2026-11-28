@@ -36,3 +36,7 @@
 .x{background:rgba(229,83,75,.15);color:var(--red);border:2px solid var(--red)}
 .col{flex:1;padding:0 18px}
 .colh{display:inline-block;padding:8px 28px;border-radius:30px;font-size:40px;font-weight:800;margin-bottom:10px}
+
+/* word-by-word caption (TikTok style), sits above the TikTok UI zone */
+#cap{position:absolute;left:50%;top:1420px;transform:translateX(-50%);white-space:nowrap;font-family:'Cairo';font-weight:900;font-size:92px;color:#fff;
+  padding:0 34px;border-radius:22px;background:rgba(0,0,0,.55);text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9);opacity:0;z-index:5}

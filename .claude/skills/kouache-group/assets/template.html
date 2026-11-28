@@ -11,17 +11,20 @@
 <div id="bg"></div>
 <div id="stage">
 
-<!-- One .scene per beat. data-s / data-e = scene start / end (seconds, from the voice timeline).
+<!-- HOOK RULE: the first scene starts at data-s="0" and its key items use data-in="0" — they are fully
+     visible on frame 0 (no fade), because ~50% of viewers leave in the first 2 s (TikTok data, Nov 2026).
+     One .scene per beat. data-s / data-e = scene start / end (seconds, from the voice timeline).
      Each child with data-in appears at that second; data-out (optional) hides it;
      data-a = up (default) | scale | stamp (impact). Numbers: <span dir="ltr" class="num">…</span> -->
 <div class="scene" data-s="0" data-e="6">
-  <div class="i p m" style="top:520px" data-in="0.2">سطر تمهيدي</div>
-  <div class="i big num" style="top:620px" data-in="0.4" data-a="scale"><span id="c1">0</span><span class="da">DA</span></div>
+  <div class="i h2" style="top:420px" data-in="0">سؤال أو نتيجة صادمة</div>
+  <div class="i big num o" style="top:620px" data-in="0"><span id="c1">$60,000</span></div>
   <div class="i h1 o" style="top:900px" data-in="3.5" data-a="stamp">لحظة الصدمة.</div>
 </div>
 
-<!-- OUTRO: always end with the logo -->
+<!-- OUTRO: CTA question (drives comments), then the logo -->
 <div class="scene" data-s="6" data-e="12">
+  <div class="i h2 o" style="top:420px" data-in="6.0" data-out="6.9">وأنت؟ اكتبها في التعليقات 👇</div>
   <div class="i h3 g" style="top:620px" data-in="6.2">الجملة الختامية</div>
   <div class="i" style="top:820px" data-in="6.8" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
   <div class="i" style="top:950px" data-in="7.3"><div class="rule"></div></div>
@@ -29,13 +32,17 @@
 </div>
 
 </div>
+<div id="cap"></div>
 <div id="flash"></div>
 <div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
 <div id="grain"></div><div id="vignette"></div>
 <div id="progress"></div>
 
 <script>
-const TOTAL = window.TOTAL = 12;            // = voice length + ~5 s logo outro
+const TOTAL = window.TOTAL = 12;
+// Word-by-word captions: paste words.json from scripts/align_voice.py ([[t0,t1,"word"],...]); [] = off.
+const WORDS = [];
+const CAP_OFF = [];                         // [[from,to],...] seconds where captions would clash with a big title            // = voice length + ~5 s logo outro
 const FLASH_AT = [3.5];                     // red flash moments (same as impact hits)
 const SHAKE_AT = [3.5];                     // screen shake moments
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -53,6 +60,7 @@ const fade=(id,t,a,b)=>{const el=$(id);const o=easeOut(E(t,a,a+0.5))*(b?1-E(t,b-
 const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
 function animItem(el,t){
   const tin=+el.dataset.in,a=el.dataset.a||'up',tout=el.dataset.out?+el.dataset.out:null;
+  if(tin<=0){el.style.opacity=tout?1-E(t,tout-0.35,tout):1;el.style.transform='none';return;}
   const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
   if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;
   if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;
@@ -62,12 +70,16 @@ function animItem(el,t){
 window.render=function(t){
   $('progress').style.width=(t/TOTAL*100)+'%';
   $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
-  for(const sc of scenes){const so=E(t,sc.s,sc.s+0.4)*(1-E(t,sc.e-0.45,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  for(const sc of scenes){const so=(sc.s<=0?1:E(t,sc.s,sc.s+0.4))*(1-E(t,sc.e-0.45,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
   $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
   const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
   $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  // captions
+  const cap=$('cap'); const w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08); const off=CAP_OFF.some(r=>t>=r[0]&&t<r[1]);
+  if(w&&!off){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:]+$/,'');}
+    const p=E(t,w[0],w[0]+0.12); cap.style.opacity=1; cap.style.transform=`translateX(-50%) scale(${0.85+0.15*easeOut(p)})`; }
+  else cap.style.opacity=0;
   // ---- per-video animations below ----
-  $('c1').textContent=fmt(seq(t,[[0,0],[0.5,1500000]]));
 };
 render(0);
 </script>
