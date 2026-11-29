@@ -49,6 +49,11 @@ Therefore every new video must follow these rules:
    prefer re-recording the script in the user's ElevenLabs voice over reusing the reference audio).
 8. After posting, compare *Average watch time*, *Watched full video* and the retention curve
    against the numbers above; aim for >50 % at 3 s and >25 % full watch.
+9. **Test log.** 2026-11-28 «الماكينة التي أكلت الورشة» (frame-0 hook, word captions, 1:07, brighter):
+   205 views, avg 12.6 s (19 %), full 1.78 %, 12 likes, 2 comments, 3 saves; still ~50 % lost in the
+   first 3–5 s; most likes at 0:03; Saudi share rose to 15 %. Conclusion: graphics-only hooks are not
+   enough. Next test: open on **real footage from the user's factory** (machine running, with its
+   sound) + big hook text in the first 0.5 s, 35–45 s long; later test a dialect/human voice.
 
 ## Storytelling rules: suspense + something new (user feedback, 2026-11-29)
 The user found the stories predictable and without new information. Every script must pass this:
