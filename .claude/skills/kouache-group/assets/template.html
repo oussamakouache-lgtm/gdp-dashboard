@@ -53,6 +53,10 @@ const lerp=(a,b,p)=>a+(b-a)*p;
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const $=id=>document.getElementById(id);
 const person=c=>`<svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="30" r="20" fill="${c}"/><path d="M12 92c0-22 16-36 36-36s36 14 36 36z" fill="${c}"/></svg>`;
+// kenburns(id,t,t0,t1,{z0,z1,x0,x1,y0,y1}) -> slow zoom/pan on a .photo <img id=...> between t0 and t1
+function kenburns(id,t,t0,t1,o={}){const p=E(t,t0,t1),z=lerp(o.z0??1.0,o.z1??1.12,p),x=lerp(o.x0??0,o.x1??-2,p),y=lerp(o.y0??0,o.y1??-1,p);$(id).style.transform=`scale(${z}) translate(${x}%,${y}%)`;}
+// float(id,t) -> gentle up/down bob for a 3D icon
+function float(id,t,amp=10,speed=2){$(id).style.transform=`translateY(${Math.sin(t*speed)*amp}px)`;}
 // seq(t,[[time,value],...]) -> animated number that eases to each value at its time
 function seq(t,keys){let v=keys[0][1];for(let i=1;i<keys.length;i++){const [ti,val]=keys[i];v=lerp(v,val,easeOut(E(t,ti,ti+0.7)));}return v;}
 // fade(id,t,in,out?) -> show an element (opacity 0 initially) at a given second

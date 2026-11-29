@@ -40,3 +40,13 @@
 /* word-by-word caption (TikTok style), sits above the TikTok UI zone */
 #cap{position:absolute;left:50%;top:1420px;transform:translateX(-50%);white-space:nowrap;font-family:'Cairo';font-weight:900;font-size:92px;color:#fff;
   padding:0 34px;border-radius:22px;background:rgba(0,0,0,.55);text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9);opacity:0;z-index:5}
+
+/* real photo (full-bleed or framed) with Ken Burns motion; set by kenburns() in the template */
+.photo{position:absolute;left:60px;right:60px;height:760px;border-radius:30px;overflow:hidden;border:3px solid rgba(217,174,91,.6);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.photo.full{left:0;right:0;top:0;height:1920px;border-radius:0;border:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.75))}
+.photo .credit{position:absolute;left:18px;bottom:12px;z-index:2;font-family:Montserrat;font-size:20px;color:rgba(255,255,255,.7);direction:ltr}
+/* 3D icon (assets/img3d/*.png) with a gentle float */
+.icon3d{display:inline-block;width:220px;height:220px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.icon3d.sm{width:120px;height:120px} .icon3d.lg{width:360px;height:360px}

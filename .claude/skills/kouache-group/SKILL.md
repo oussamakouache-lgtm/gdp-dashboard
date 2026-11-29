@@ -50,6 +50,44 @@ Therefore every new video must follow these rules:
 8. After posting, compare *Average watch time*, *Watched full video* and the retention curve
    against the numbers above; aim for >50 % at 3 s and >25 % full watch.
 
+## Storytelling rules: suspense + something new (user feedback, 2026-11-29)
+The user found the stories predictable and without new information. Every script must pass this:
+1. **Open loop in the first line.** State a paradox or a result whose cause is hidden, and answer it
+   only near the end («اشترى ماكينة بـ80 ألف... وبعد سنة كانت مغطّاة بالغبار. السبب ليس ما تتوقعه.»).
+2. **Escalation with turns.** Every ~10 s a «لكن...» that makes things worse or surprising
+   (2–3 complications), not a straight line from problem to lesson.
+3. **A twist / non-obvious cause.** The real reason must be one most viewers would NOT guess.
+4. **At least one insider fact the viewer did not know**: a specific number, rule of thumb or
+   mechanism from real factory practice (e.g. how many sheets/day a CNC must cut to pay its
+   instalment, typical board waste %, why a quote is lost). Ask the user for one fact from their
+   own factory per episode; their experience is the channel's edge. Never invent statistics:
+   label assumptions as such.
+5. **A practical rule to take away** (a formula, a 3-question test), not a moral.
+6. **Self-check before sending a script:** "What will the viewer know after this that they did not
+   know before?" If the answer is vague or generic, rewrite.
+7. Cliffhanger option: split strong stories into Part 1 / Part 2 and end Part 1 on the open question.
+
+## Images: real photos + 3D icons (user request, 2026-11-29)
+Crude hand-drawn shapes (e.g. the SVG "CNC") look cheap. Use, in this order:
+1. **The user's own photos/videos from their factory** (CNC, panels, kitchens, workers): most
+   original and credible. Ask the user to send them; put them in `.photo` frames.
+2. **Real photos from Wikimedia Commons** (free licences only):
+   `python3 scripts/fetch_photo.py "<english terms>" <workdir>/photos [count]` → jpgs + credits.json.
+   Rate-limited from the cloud IP (the script waits on 429; a run can take minutes, run it in the
+   background). Look at a contact sheet and keep only clear, on-subject, unbranded images; add the
+   credit line to the video description; never use photos of identifiable people as "characters".
+   Photo hosts allowed in the gdp-dashboard environment: commons.wikimedia.org, upload.wikimedia.org.
+3. **3D icons** — `assets/img3d/*.png` (Microsoft Fluent Emoji 3D, MIT): coin, moneybag, dollar,
+   money-wings, factory, bank, gear, saw, wrench, tools, chart-up, chart-down, bar-chart,
+   businessperson, factory-worker, shop, office, cart, receipt, package, wood, truck, handshake,
+   hourglass, fire, gem, trophy, house, car, brain, cross, check, warning, bulb, calendar, lock,
+   brick, chair, bed, door, hospital, thinking, money-mouth, scream, sleeping, rocket, target, key,
+   clock, crane. Use `<img class="icon3d" src="img3d/coin.png">` (+ `float(id,t)`), e.g. gold → coin,
+   cash → dollar/moneybag, losses → money-wings, people → businessperson/factory-worker.
+   Copy the folder into the workdir next to index.html.
+Template helpers: `.photo` (+ `.full` for full-bleed) with `kenburns(imgId,t,t0,t1)` for slow
+zoom/pan; `.icon3d` (`.sm`/`.lg`). Keep vector shapes only for charts, bars and diagrams.
+
 ## Workflow A — "regenerate this video, same voice" (user sends a reference .mp4)
 1. **Keep the reference audio as the voice** (user confirmed this is wanted). Same information,
    same story beats, same names/numbers the voice says; Kouache visuals instead of the original look.
