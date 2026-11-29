@@ -73,8 +73,9 @@ Crude hand-drawn shapes (e.g. the SVG "CNC") look cheap. Use, in this order:
    original and credible. Ask the user to send them; put them in `.photo` frames.
 2. **Real photos from Wikimedia Commons** (free licences only):
    `python3 scripts/fetch_photo.py "<english terms>" <workdir>/photos [count]` → jpgs + credits.json.
-   Rate-limited from the cloud IP (the script waits on 429; a run can take minutes, run it in the
-   background). Look at a contact sheet and keep only clear, on-subject, unbranded images; add the
+   UNRELIABLE from the cloud: Wikimedia rate-limits the shared egress IP hard (on 2026-11-29 one
+   photo came through in 30 min, and it was off-subject). Try it only with a short background run
+   (count 2–3) and never block a video on it; prefer options 1 and 3. Look at a contact sheet and keep only clear, on-subject, unbranded images; add the
    credit line to the video description; never use photos of identifiable people as "characters".
    Photo hosts allowed in the gdp-dashboard environment: commons.wikimedia.org, upload.wikimedia.org.
 3. **3D icons** — `assets/img3d/*.png` (Microsoft Fluent Emoji 3D, MIT): coin, moneybag, dollar,
