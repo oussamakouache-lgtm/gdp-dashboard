@@ -132,6 +132,14 @@ zoom/pan; `.icon3d` (`.sm`/`.lg`). Keep vector shapes only for charts, bars and 
 - If an ElevenLabs key is configured (network secret for api.elevenlabs.io, header xi-api-key, in the
   gdp-dashboard environment), generate the voice directly instead of waiting for a recording.
 
+## Workflow D — image carousel (TikTok photo mode), user request 2026-12-01
+- A series of swipeable slides, 1080×1920, 6–8 slides: 1 cover hook (paradox + 3D icon), 3–4 story
+  / insider-fact slides, 1 «قاعدتنا» rule card (gold), 1 checklist, 1 CTA («احفظ المنشور»، «اكتب "مصنع"»).
+  Same storytelling rules (open loop on the cover, insider fact, practical rule). Text ≥46 px.
+- Start from `examples/carousel/feasibility-carousel.html` (copy fonts/, fonts.css, img3d/ next to it),
+  one `<section class="slide">` per slide, then `node scripts/render_slides.js <dir> <dir>/out`
+  → slide_01.png… Save to `video-output/carousel-NN-<slug>/`, send all slides, commit & push.
+
 ## Files
 - `assets/template.html` — engine (scene timeline, frame-0 hook, word captions `WORDS`, seq() number animation, fade(), flash/shake, CTA + logo outro).
 - `assets/base.css`, `assets/components.css`, `assets/fonts.css` + `assets/fonts/` — identity, offline fonts.
