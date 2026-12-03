@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Ep1</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --bg:#0b0b0d; --char:#17171b; --line:#2a2a30;
+  --orange:#F28C28; --gold:#D9AE5B; --text:#F4F1EA; --muted:#9a958c;
+  --red:#E5534B; --green:#4CC38A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:'Cairo',sans-serif;color:var(--text);position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%, rgba(242,140,40,.13), transparent 70%), linear-gradient(180deg,#0e0e11,#08080a)}
+#grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%)}
+#series{position:absolute;top:120px;left:0;right:0;text-align:center;font-size:30px;color:var(--muted);letter-spacing:1px}
+#series b{color:var(--orange);font-weight:700}
+#progress{position:absolute;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--gold),var(--orange))}
+.scene{position:absolute;inset:0;opacity:0}
+.i{position:absolute;left:80px;right:80px;text-align:center;opacity:0;will-change:transform,opacity}
+.num{white-space:nowrap;font-family:'Montserrat',sans-serif;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.big{font-size:150px;line-height:1}
+.h1{font-size:84px;font-weight:900;line-height:1.35}
+.h2{font-size:64px;font-weight:700;line-height:1.45}
+.h3{font-size:50px;font-weight:700;line-height:1.5}
+.p{font-size:44px;font-weight:400;line-height:1.6;color:#d8d3c9}
+.o{color:var(--orange)} .g{color:var(--gold)} .r{color:var(--red)} .gr{color:var(--green)} .m{color:var(--muted)}
+.da{font-size:.42em;color:var(--gold);margin-left:14px}
+.card{background:rgba(23,23,27,.88);border:1px solid var(--line);border-radius:28px;padding:40px 48px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:48px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row .num{font-size:50px}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:10px;background:var(--red);transform:scaleX(var(--s,0));transform-origin:left;border-radius:6px}
+.bar{height:84px;border-radius:16px;transform-origin:right}
+.lbl{display:flex;justify-content:space-between;font-size:44px;margin:0 0 14px}
+.q{display:flex;align-items:center;gap:28px;justify-content:flex-start;text-align:right;font-size:52px;font-weight:700}
+.q .dot{flex:0 0 22px;height:22px;border-radius:50%;background:var(--orange);box-shadow:0 0 24px var(--orange)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp div{border-radius:22px;padding:30px 20px;font-size:38px;font-weight:700;line-height:1.4}
+.yes{background:rgba(76,195,138,.12);border:2px solid var(--green)}
+.no{background:rgba(229,83,75,.08);border:2px solid rgba(229,83,75,.6);color:#b9b2a8;text-decoration:line-through;text-decoration-color:var(--red)}
+.tag{font-size:40px;color:var(--gold);font-weight:700;margin-bottom:18px;text-align:right}
+.logo{font-family:'Montserrat',sans-serif;font-weight:800;font-size:74px;letter-spacing:6px;white-space:nowrap;direction:ltr}
+.logo span{color:var(--orange)}
+.rule{height:4px;width:320px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+.small{font-family:'Montserrat',sans-serif;font-weight:600;font-size:30px;letter-spacing:8px;color:var(--gold);direction:ltr}
+</style>
+<style>
+.cmp2{display:flex;gap:24px;align-items:stretch}
+.cmp2>div{flex:1;border-radius:24px;padding:30px 20px;text-align:center}
+.neq{font-family:'Montserrat',sans-serif;font-weight:800;font-size:90px;color:var(--orange);align-self:center;flex:0 0 auto!important;padding:0!important}
+.word{font-family:'Montserrat',sans-serif;font-weight:800;font-size:100px;letter-spacing:8px;direction:ltr}
+.fac{display:flex;gap:24px}
+.fac>div{flex:1;border-radius:24px;padding:28px 18px;text-align:center;border:1px solid var(--line);background:rgba(23,23,27,.88)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<!-- S1 0-13.9 factory -->
+<div class="scene" data-s="0" data-e="13.9">
+  <svg class="i" style="top:300px;left:140px;right:140px;height:420px" data-in="0.1" viewBox="0 0 800 420">
+    <g fill="none" stroke="#D9AE5B" stroke-width="5" stroke-linejoin="round">
+      <path d="M120 360 V200 L220 140 V200 L320 140 V200 L420 140 V200 L520 140 V360 Z"/>
+      <path d="M560 360 V90 H610 V360"/>
+      <rect x="180" y="260" width="60" height="100"/><rect x="300" y="240" width="160" height="60"/>
+      <line x1="40" y1="362" x2="760" y2="362" stroke="#2a2a30"/>
+    </g>
+    <g id="smoke" fill="#9a958c" opacity=".35"><circle cx="585" cy="70" r="18"/><circle cx="600" cy="40" r="24"/><circle cx="590" cy="5" r="30"/></g>
+    <g id="truck" fill="#F28C28"><rect x="0" y="300" width="130" height="50" rx="6"/><rect x="130" y="315" width="45" height="35" rx="6"/><circle cx="30" cy="356" r="12" fill="#0b0b0d" stroke="#F28C28" stroke-width="5"/><circle cx="150" cy="356" r="12" fill="#0b0b0d" stroke="#F28C28" stroke-width="5"/></g>
+  </svg>
+  <div class="i h2" style="top:790px" data-in="0.4">مصنع للأثاث</div>
+  <div class="i h3" style="top:900px" data-in="2.2">عشرات الطلبات · <span dir="ltr" class="num o" id="c2">0</span> طلبية</div>
+  <div class="i h3" style="top:1000px" data-in="4.4">عمال لا يتوقفون عن الإنتاج</div>
+  <div class="i h3 m" style="top:1100px" data-in="7.1">شاحنات تخرج محمّلة كل أسبوع</div>
+  <div class="i h2" style="top:1250px" data-in="9.7">الجميع كان يراه رجل أعمال ناجحاً...</div>
+  <div class="i h1 g" style="top:1450px" data-in="12" data-a="stamp">حتى هو نفسه.</div>
+</div>
+
+<!-- S2 13.9-28.6 where did the money go -->
+<div class="scene" data-s="13.9" data-e="28.6">
+  <div class="i p m" style="top:400px" data-in="14">نهاية كل شهر</div>
+  <div class="i h1" style="top:490px" data-in="17.4" data-a="scale">أين ذهبت الأموال؟</div>
+  <div class="i card" style="top:740px;left:140px;right:140px" data-in="18.2">
+    <div class="lbl"><span>الخزينة</span><span dir="ltr" class="num" id="c3">0</span></div>
+    <div style="background:#222228;border-radius:16px;height:84px;overflow:hidden"><div class="bar" id="cashbar" style="background:linear-gradient(270deg,var(--orange),var(--red));width:100%"></div></div>
+  </div>
+  <div class="i h3" style="top:1060px" data-in="20.2">مبيعات بكميات كبيرة <span class="gr">↑</span></div>
+  <div class="i h3" style="top:1170px" data-in="23.9">أجور العمال <span class="r">⏳ صعوبة في الدفع</span></div>
+  <div class="i h3" style="top:1270px" data-in="26">مستحقات الموردين <span class="r">⏳ متأخرة</span></div>
+</div>
+
+<!-- S3 28.6-34.7 numbers he sees -->
+<div class="scene" data-s="28.6" data-e="34.7">
+  <div class="i h2" style="top:600px" data-in="28.8">كان يدير مصنعه</div>
+  <div class="i h2 m" style="top:740px" data-in="30.4">بالأرقام التي <span class="strike" id="st0">يراها</span>،</div>
+  <div class="i h1 o" style="top:900px" data-in="32.3" data-a="scale">لا بالأرقام التي يجب أن يعرفها.</div>
+</div>
+
+<!-- S4 34.7-55.6 the deal -->
+<div class="scene" data-s="34.7" data-e="55.6">
+  <div class="i p g" style="top:380px" data-in="34.9">في أحد الأيام... صفقة كبيرة</div>
+  <div class="i h2" style="top:460px" data-in="37">تجهيز مركز طبي</div>
+  <div class="i card" style="top:650px;left:110px;right:110px" data-in="38.4">
+    <div class="row"><span>قيمة الصفقة</span><span dir="ltr" class="num"><span id="c4">0</span> <span class="da">DA</span></span></div>
+    <div class="row" id="r40" style="opacity:0"><span>المواد الأولية</span><span dir="ltr" class="num r">− 600,000</span></div>
+    <div class="row" id="r41" style="opacity:0;border:0"><span class="g">لقد ربحت!</span><span dir="ltr" class="num g" style="font-size:66px">900,000</span></div>
+  </div>
+  <div class="i h2" style="top:1140px" data-in="44.8">ابتسم وقال لنفسه...</div>
+  <div class="i p m" style="top:1300px" data-in="51.4">لكن الحقيقة</div>
+  <div class="i h1 o" style="top:1380px" data-in="52.8" data-a="stamp">كانت مختلفة تماماً.</div>
+</div>
+
+<!-- S5 55.6-78.5 truth -->
+<div class="scene" data-s="55.6" data-e="78.5">
+  <div class="i p m" style="top:300px" data-in="55.8">الحساب الحقيقي للصفقة</div>
+  <div class="i big num" style="top:380px" data-in="56" data-a="scale"><span id="c5">1,500,000</span><span class="da">DA</span></div>
+  <div class="i card" style="top:620px;left:110px;right:110px" data-in="56.6">
+    <div class="row" data-r="59.3"><span>المواد الأولية (الخشب)</span><span dir="ltr" class="num r">− 600,000</span></div>
+    <div class="row" data-r="63.4"><span>أجور الإنتاج</span><span dir="ltr" class="num r">− 200,000</span></div>
+    <div class="row" data-r="66"><span>الإكسسوارات</span><span dir="ltr" class="num r">− 150,000</span></div>
+    <div class="row" data-r="67.9"><span>النقل والتركيب</span><span dir="ltr" class="num r">− 100,000</span></div>
+    <div class="row" data-r="71.3" style="border:0"><span>الكهرباء، الاهتلاك، المصنع</span><span dir="ltr" class="num r">− 50,000</span></div>
+  </div>
+  <div class="i" style="top:1420px" data-in="76"><span class="h3 m">ما توقّعه: </span><span dir="ltr" class="strike num h2 m" id="st">900,000</span></div>
+  <div class="i h3 o" style="top:1540px" data-in="77">الربح الحقيقي: أقل من النصف</div>
+</div>
+
+<!-- S6 78.5-86.9 confusion -->
+<div class="scene" data-s="78.5" data-e="86.9">
+  <div class="i h3 m" style="top:380px" data-in="78.7">لقد كان يخلط بين...</div>
+  <div class="i cmp2" style="top:500px" data-in="79.6">
+    <div class="card"><div class="p m">رقم الأعمال</div><div dir="ltr" class="num" style="font-size:58px">1,500,000</div></div>
+    <div class="neq">≠</div>
+    <div class="card" style="border-color:var(--orange)"><div class="p m">الربح</div><div dir="ltr" class="num o" style="font-size:58px">400,000</div></div>
+  </div>
+  <div class="i cmp2" style="top:900px" data-in="82.6">
+    <div class="card"><div class="p m">ما في الخزينة</div><div class="h3">أموال تمرّ</div></div>
+    <div class="neq">≠</div>
+    <div class="card" style="border-color:var(--orange)"><div class="p m">ما يملكه فعلاً</div><div class="h3 o">أموال تبقى</div></div>
+  </div>
+</div>
+
+<!-- S7 86.9-107 discovery -->
+<div class="scene" data-s="86.9" data-e="107">
+  <div class="i h3 m" style="top:360px" data-in="87">في تلك اللحظة، اكتشف...</div>
+  <div class="i" style="top:480px" data-in="89.2" data-a="scale"><div class="word o">ACCOUNTING</div></div>
+  <div class="i h2 g" style="top:620px" data-in="89.8">المحاسبة</div>
+  <div class="i h3" style="top:820px" data-in="92">ليست مجرد <span class="strike" id="st2">فواتير وضرائب</span></div>
+  <div class="i h2" style="top:1000px" data-in="99.2">بل نظام يخبره</div>
+  <div class="i h2 o" style="top:1110px" data-in="102.7" data-a="scale">بما يحدث داخل مؤسسته</div>
+</div>
+
+<!-- S8 107-117.5 questions -->
+<div class="scene" data-s="107" data-e="117.5">
+  <div class="i q" style="top:520px" data-in="107.2"><span class="dot"></span>أي المنتجات أكثر ربحية؟</div>
+  <div class="i q" style="top:660px" data-in="109.6"><span class="dot"></span>أي المشاريع تستنزف أمواله؟</div>
+  <div class="i q" style="top:800px" data-in="112.5"><span class="dot"></span>كم يكلّفه الإنتاج فعلياً؟</div>
+  <div class="i q" style="top:940px" data-in="115.2"><span class="dot"></span>كم يحتاج من السيولة ليستمر؟</div>
+</div>
+
+<!-- S9 117.5-134.7 transformation -->
+<div class="scene" data-s="117.5" data-e="134.7">
+  <div class="i h3 m" style="top:340px" data-in="117.7">منذ ذلك اليوم...</div>
+  <div class="i h2" style="top:430px" data-in="119.8">تغيّرت طريقة إدارته بالكامل</div>
+  <div class="i" style="top:650px" data-in="122.5"><div class="tag">التسعير</div>
+    <div class="cmp"><div class="yes">على أساس التكلفة ✓</div><div class="no" id="no1" style="opacity:0">أسعار المنافسين فقط</div></div></div>
+  <div class="i" style="top:960px" data-in="130.7"><div class="tag">اختيار المشاريع</div>
+    <div class="cmp"><div class="yes">حسب الربحية ✓</div><div class="no" id="no2" style="opacity:0">حسب الحجم</div></div></div>
+</div>
+
+<!-- S10 134.7-142.6 understand -->
+<div class="scene" data-s="134.7" data-e="142.6">
+  <div class="i h2 m" style="top:640px" data-in="134.9">لم يكن بحاجة إلى البيع أكثر فحسب...</div>
+  <div class="i h1 o" style="top:820px" data-in="138.6" data-a="stamp">بل إلى فهم ما يبيعه.</div>
+</div>
+
+<!-- S11 142.6-153.8 message -->
+<div class="scene" data-s="142.6" data-e="153.8">
+  <div class="i h2" style="top:440px" data-in="142.7">المبيعات تخبرك بحجم نشاطك،</div>
+  <div class="i h2" style="top:600px" data-in="146.4">ولكن المحاسبة تخبرك <span class="o">إن كنت ناجحاً فعلاً.</span></div>
+  <div class="i" style="top:900px" data-in="150.6"><div class="rule"></div></div>
+  <div class="i h1 g" style="top:950px" data-in="150.9" data-a="scale">ما لا تقيسه، لا يمكنك إدارته.</div>
+</div>
+
+<!-- S12 153.8-164.6 two factories -->
+<div class="scene" data-s="153.8" data-e="164.6">
+  <div class="i h2 m" style="top:400px" data-in="154">تذكّر دائماً...</div>
+  <div class="i fac" style="top:600px" data-in="156.3">
+    <div><div class="h3">مصنع صغير</div><div class="p m">إدارة دقيقة</div><div class="h3 gr" style="margin-top:20px">أرباح كبيرة ↑</div></div>
+    <div id="fac2" style="opacity:0"><div class="h3">مصنع ضخم</div><div class="p m">أرقام مجهولة</div><div class="h3 r" style="margin-top:20px" id="fac2b">نحو الإفلاس ↓</div></div>
+  </div>
+</div>
+
+<!-- S13 164.6-178 close -->
+<div class="scene" data-s="164.6" data-e="178.5">
+  <div class="i h2 m" style="top:420px" data-in="164.8">الفرق ليس دائماً في حجم رأس المال...</div>
+  <div class="i h1" style="top:650px" data-in="169.5" data-a="scale">بل في <span class="o">جودة الإدارة</span> وفهم الأرقام.</div>
+  <div class="i" style="top:1010px" data-in="172.7" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:1130px" data-in="173.2"><div class="rule"></div></div>
+  <div class="i small" style="top:1180px" data-in="173.8">BUSINESS • STRATEGY • GROWTH</div>
+  <div class="i card p" style="top:1320px;left:150px;right:150px;font-size:38px" data-in="175"><span class="m">الحلقة القادمة:</span> السيولة</div>
+</div>
+
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b> · الحلقة 1</div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const TOTAL = window.TOTAL = 178.5;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in, a=el.dataset.a||'up';
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.7));
+  let tr='';
+  if(a==='up') tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale') tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp') tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p); el.style.transform=tr;
+}
+function stepVal(t,start,steps){let v=start;for(const [ti,d] of steps){v+=d*easeOut(E(t,ti+0.2,ti+1.0));}return v;}
+const fadeIn=(id,t,a)=>{$(id).style.opacity=easeOut(E(t,a,a+0.6))};
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){
+    const so=E(t,sc.s,sc.s+0.4)*(1-E(t,sc.e-0.45,sc.e));
+    sc.el.style.opacity=so; sc.el.style.display=so>0?'block':'none';
+    if(so>0) sc.items.forEach(el=>animItem(el,t));
+  }
+  $('truck').setAttribute('transform',`translate(${800-(t*110)%1000},0)`);
+  $('smoke').setAttribute('transform',`translate(0,${-((t*20)%30)})`);
+  $('c2').textContent=fmt(47*easeOut(E(t,2.4,4.5)));
+  const cash=1-easeOut(E(t,18.6,27))*0.93;
+  $('cashbar').style.width=(cash*100)+'%'; $('c3').textContent=fmt(cash*1500000)+' DA';
+  $('st0').style.setProperty('--s',easeOut(E(t,32.3,32.9)));
+  $('c4').textContent=fmt(1500000*easeOut(E(t,38.6,40.2)));
+  fadeIn('r40',t,40.9); fadeIn('r41',t,48);
+  document.querySelectorAll('[data-r]').forEach(r=>{const p=E(t,+r.dataset.r,+r.dataset.r+0.5);r.style.opacity=p;r.style.transform=`translateX(${(1-easeOut(p))*-40}px)`});
+  const v=stepVal(t,1500000,[[59.3,-600000],[63.4,-200000],[66,-150000],[67.9,-100000],[71.3,-50000]]);
+  const c5=$('c5'); c5.textContent=fmt(v);
+  const glow=E(t,75.4,76.2); c5.style.color=glow>0?`rgb(${244-2*glow},${241-101*glow},${234-194*glow})`:'';
+  c5.parentElement.style.textShadow=glow>0?`0 0 ${60*glow}px rgba(242,140,40,.6)`:'';
+  $('st').style.setProperty('--s',easeOut(E(t,76.4,77)));
+  $('st2').style.setProperty('--s',easeOut(E(t,96.2,96.8)));
+  fadeIn('no1',t,126.6); fadeIn('no2',t,133.3);
+  fadeIn('fac2',t,159.1); $('fac2b').style.opacity=easeOut(E(t,162,162.6));
+};
+render(0);
+</script>
+</body>
+</html>

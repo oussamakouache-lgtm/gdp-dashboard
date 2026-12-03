@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Machine</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+#bg{background:radial-gradient(1000px 900px at 50% 38%, rgba(242,140,40,.22), transparent 70%), linear-gradient(180deg,#141418,#0b0b0d)!important}
+.mach{position:absolute;left:140px;right:140px}
+.mach svg{width:100%;height:auto;display:block}
+.chip{display:inline-block;border-radius:40px;padding:12px 36px;font-size:46px;font-weight:800}
+.c-or{background:var(--orange);color:#111} .c-gold{background:var(--gold);color:#111} .c-red{background:var(--red);color:#fff} .c-gr{background:var(--green);color:#111}
+.workers{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.workers>div{opacity:0}
+.cap40{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;direction:ltr}
+.cap40>div{height:56px;border-radius:10px;background:#2a2a30}
+.xrow{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.xc{opacity:0;background:rgba(229,83,75,.16);border:2px solid var(--red);color:#ffb3ad;border-radius:40px;padding:12px 28px;font-size:40px;font-weight:800}
+.vault{width:420px;height:300px;margin:0 auto;border-radius:30px;background:linear-gradient(180deg,#26262c,#1a1a1f);border:4px solid var(--gold);position:relative;overflow:visible}
+.coin{position:absolute;left:50%;top:-80px;transform:translateX(-50%);background:var(--red);color:#fff;font-family:Montserrat;font-weight:800;font-size:44px;padding:10px 30px;border-radius:40px;direction:ltr;opacity:0}
+.sys{position:relative;width:820px;height:820px;margin:0 auto}
+.node{position:absolute;width:300px;height:150px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#111;opacity:0}
+.hub{position:absolute;left:260px;top:310px;width:300px;height:200px;border-radius:50%;background:#1b1b20;border:4px dashed var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--orange);text-align:center;line-height:1.3}
+.bubble{display:inline-block;background:#fff;color:#111;border-radius:40px 40px 40px 8px;padding:24px 50px;font-size:64px;font-weight:900}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- S1 hook 0-6.8 -->
+<div class="scene" data-s="0" data-e="6.8">
+  <div class="i big num o" style="top:300px;font-size:170px" data-in="0">$80,000</div>
+  <div class="i p" style="top:500px;font-size:46px" data-in="0">ماكينة CNC جديدة</div>
+  <div class="mach i" style="top:640px" data-in="0" id="m1">
+    <svg viewBox="0 0 800 460"><g id="m1g">
+      <rect x="40" y="300" width="720" height="110" rx="18" fill="#3a3a42"/>
+      <rect x="60" y="270" width="680" height="40" rx="8" fill="#D9AE5B"/>
+      <rect x="90" y="80" width="40" height="230" rx="8" fill="#F28C28"/><rect x="670" y="80" width="40" height="230" rx="8" fill="#F28C28"/>
+      <rect x="70" y="60" width="660" height="60" rx="14" fill="#F28C28"/>
+      <rect id="head" x="360" y="110" width="80" height="120" rx="10" fill="#F4F1EA"/><rect x="392" y="230" width="16" height="36" fill="#9a958c"/>
+      <rect x="80" y="410" width="60" height="40" fill="#2a2a30"/><rect x="660" y="410" width="60" height="40" fill="#2a2a30"/>
+    </g><g id="dust" opacity="0"></g></svg>
+  </div>
+  <div class="i" style="top:1060px" data-in="3.4"><span class="chip c-gold">بعد سنة...</span></div>
+  <div class="i h1" style="top:1180px;color:#cfcac0" data-in="4.6" data-a="stamp">مغطّاة بالغبار</div>
+</div>
+
+<!-- S2 Khalid 6.8-11.7 -->
+<div class="scene" data-s="6.8" data-e="11.7">
+  <div class="i" style="top:330px" data-in="6.9"><div style="display:flex;justify-content:center" id="avK"></div></div>
+  <div class="i h1" style="top:540px" data-in="7.1">خالد</div>
+  <div class="i" style="top:680px" data-in="7.6"><span class="chip c-or">🪚 ورشة نجارة</span></div>
+  <div class="i" style="top:860px" data-in="9.3"><div class="workers" id="wk"></div></div>
+  <div class="i h2" style="top:1080px" data-in="10.2"><span class="num o" dir="ltr">6</span> عمال</div>
+</div>
+
+<!-- S3 competitor 11.7-18.1 -->
+<div class="scene" data-s="11.7" data-e="18.1">
+  <div class="i h3 m" style="top:320px" data-in="11.8">رأى منافسه يشتري ماكينة...</div>
+  <div class="i" style="top:450px" data-in="12.4">
+    <div style="display:flex;justify-content:center;align-items:flex-end;gap:40px">
+      <div style="text-align:center;opacity:0" id="mk2"><svg width="460" height="300" viewBox="0 0 800 460"><rect x="40" y="300" width="720" height="110" rx="18" fill="#3a3a42"/><rect x="60" y="270" width="680" height="40" rx="8" fill="#D9AE5B"/><rect x="90" y="80" width="40" height="230" rx="8" fill="#F28C28"/><rect x="670" y="80" width="40" height="230" rx="8" fill="#F28C28"/><rect x="70" y="60" width="660" height="60" rx="14" fill="#F28C28"/><rect x="360" y="110" width="80" height="120" rx="10" fill="#F4F1EA"/></svg><div class="h3 g">خالد: أكبر!</div></div>
+      <div style="text-align:center"><svg width="260" height="170" viewBox="0 0 800 460"><rect x="40" y="300" width="720" height="110" rx="18" fill="#3a3a42"/><rect x="60" y="270" width="680" height="40" rx="8" fill="#8cc6f0"/><rect x="90" y="80" width="40" height="230" rx="8" fill="#5aa9e6"/><rect x="670" y="80" width="40" height="230" rx="8" fill="#5aa9e6"/><rect x="70" y="60" width="660" height="60" rx="14" fill="#5aa9e6"/></svg><div class="h3" style="color:#8cc6f0">المنافس</div></div>
+    </div>
+  </div>
+  <div class="i" style="top:1000px" data-in="16.8" data-a="stamp"><span class="chip c-red">بالتقسيط</span></div>
+</div>
+
+<!-- S4 capacity 18.1-30.9 -->
+<div class="scene" data-s="18.1" data-e="30.9">
+  <div class="i h3 m" style="top:300px" data-in="18.2">ألواح مقطوعة في اليوم</div>
+  <div class="i big num" style="top:390px" data-in="18.3"><span id="lv">0</span> <span style="font-size:60px" class="m">/ 40</span></div>
+  <div class="i" style="top:610px;left:120px;right:120px" data-in="18.4"><div class="cap40" id="c40"></div></div>
+  <div class="i" style="top:820px" data-in="23.4" data-a="stamp"><span class="chip c-red">تعمل بـ <span class="num" dir="ltr">15%</span> فقط</span></div>
+  <div class="i" style="top:960px" data-in="25.1"><div class="xrow"><span class="xc" id="x1">✗ لا برنامج تصميم</span><span class="xc" id="x2">✗ لا عامل مدرّب</span><span class="xc" id="x3">✗ الطلبيات لم تتغير</span></div></div>
+</div>
+
+<!-- S5 installment 30.9-36.5 -->
+<div class="scene" data-s="30.9" data-e="36.5">
+  <div class="i h2" style="top:300px" data-in="31">كل شهر...</div>
+  <div class="i" style="top:520px" data-in="31.2"><div class="vault"><div class="coin" id="coin">−$2,500</div>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="p m">الخزينة</div><div class="num r" dir="ltr" style="font-size:72px" id="paid">$0</div><div class="p m" id="mon">شهر 0</div></div></div></div>
+  <div class="i h3 r" style="top:900px" data-in="33.4">قسط يخرج... والماكينة لا تُنتج</div>
+</div>
+
+<!-- S6 truth 36.5-42.8 -->
+<div class="scene" data-s="36.5" data-e="42.8">
+  <div class="i h2 m" style="top:420px" data-in="36.6">المشكلة لم تكن في الماكينة...</div>
+  <div class="i h1 o" style="top:600px" data-in="39.2" data-a="stamp">الماكينة لا تصنع مصنعاً</div>
+</div>
+
+<!-- S7 system 42.8-49.9 -->
+<div class="scene" data-s="42.8" data-e="49.9">
+  <div class="i h2 g" style="top:270px" data-in="42.9">المصنع = نظام</div>
+  <div class="i" style="top:400px;left:0;right:0" data-in="43">
+    <div class="sys">
+      <div class="hub">نظام<br>متكامل</div>
+      <div class="node" id="n1" style="right:0;top:0;background:var(--orange)">تصميم</div>
+      <div class="node" id="n2" style="right:0;bottom:40px;background:var(--gold)">تقطيع</div>
+      <div class="node" id="n3" style="left:0;bottom:40px;background:var(--green)">تشغيل</div>
+      <div class="node" id="n4" style="left:0;top:0;background:#8cc6f0">طلبيات</div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 question 49.9-54.8 -->
+<div class="scene" data-s="49.9" data-e="54.8">
+  <div class="i h2 m" style="top:440px" data-in="50">قبل أن تشتري ماكينة...</div>
+  <div class="i h1 o" style="top:600px" data-in="52.5" data-a="scale">هل ورشتي جاهزة لها؟</div>
+</div>
+
+<!-- S9 CTA 54.8-61.6 -->
+<div class="scene" data-s="54.8" data-e="61.6">
+  <div class="i h1" style="top:380px" data-in="54.9">وأنت؟</div>
+  <div class="i h2" style="top:540px" data-in="55.7">هل تفكّر في تحويل ورشتك <span class="o">إلى مصنع؟</span></div>
+  <div class="i" style="top:820px" data-in="58.8" data-a="stamp"><span class="bubble">اكتب «مصنع» 👇</span></div>
+</div>
+
+<!-- S10 logo 61.6-66.5 -->
+<div class="scene" data-s="61.6" data-e="66.5">
+  <div class="i h3 g" style="top:640px" data-in="61.7">الماكينة أداة... المصنع نظام.</div>
+  <div class="i" style="top:820px" data-in="62.1" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:950px" data-in="62.5"><div class="rule"></div></div>
+  <div class="i small" style="top:1000px" data-in="62.9">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const TOTAL = window.TOTAL = 66.5;
+const WORDS = [[0.0, 0.57, "اشترى"], [0.57, 1.23, "ماكينة"], [1.23, 1.99, "بثمانين"], [1.99, 2.37, "ألف"], [2.37, 2.94, "دولار..."], [3.39, 3.76, "وبعد"], [3.76, 4.12, "سنة،"], [4.51, 4.94, "كانت"], [4.94, 5.54, "مغطّاة"], [5.54, 6.23, "بالغبار."], [6.88, 7.38, "خالد"], [7.38, 7.88, "صاحب"], [7.88, 8.37, "ورشة"], [8.37, 9.07, "نجارة،"], [9.42, 9.96, "يعمل"], [9.96, 10.39, "معه"], [10.39, 10.82, "ستة"], [10.82, 11.36, "عمال."], [11.82, 12.25, "رأى"], [12.25, 13.01, "منافسه"], [13.01, 13.65, "يشتري"], [13.65, 14.41, "ماكينة"], [14.41, 14.84, "CNC..."], [15.17, 15.85, "فاشترى"], [15.85, 16.33, "أكبر"], [16.33, 16.91, "منها،"], [16.91, 17.78, "بالتقسيط."], [18.19, 18.95, "الماكينة"], [18.95, 19.54, "تستطيع"], [19.54, 20.04, "تقطيع"], [20.04, 20.63, "أربعين"], [20.63, 21.13, "لوحاً"], [21.13, 21.39, "في"], [21.39, 21.89, "اليوم..."], [22.31, 22.94, "لكنها"], [22.94, 23.47, "كانت"], [23.47, 24.0, "تقطع"], [24.0, 24.43, "ستة"], [24.43, 24.85, "فقط."], [25.21, 25.46, "لا"], [25.46, 26.05, "برنامج"], [26.05, 26.64, "تصميم،"], [26.64, 26.98, "ولا"], [26.98, 27.4, "عامل"], [27.4, 27.99, "مدرّب،"], [28.31, 29.22, "والطلبيات"], [29.22, 29.76, "نفسها"], [29.76, 30.04, "لم"], [30.04, 30.58, "تتغير."], [30.99, 31.4, "وكل"], [31.4, 31.81, "شهر..."], [32.19, 32.64, "قسطٌ"], [32.64, 33.27, "بألفين"], [33.27, 34.08, "وخمسمائة"], [34.08, 34.62, "دولار"], [34.62, 35.07, "يخرج"], [35.07, 35.34, "من"], [35.34, 36.06, "الخزينة."], [36.58, 37.21, "المشكلة"], [37.21, 37.45, "لم"], [37.45, 37.77, "تكن"], [37.77, 38.01, "في"], [38.01, 38.73, "الماكينة."], [39.16, 39.9, "المشكلة"], [39.9, 40.19, "أن"], [40.19, 41.03, "الماكينة"], [41.03, 41.31, "لا"], [41.31, 41.78, "تصنع"], [41.78, 42.43, "مصنعاً."], [42.84, 43.57, "المصنع"], [43.57, 44.09, "نظام:"], [44.43, 45.12, "تصميم،"], [45.12, 45.91, "وتقطيع،"], [45.91, 46.7, "وتشغيل،"], [46.7, 47.48, "وطلبيات"], [47.48, 47.98, "تكفي"], [47.98, 48.67, "لتشغيل"], [48.67, 49.55, "الماكينة."], [49.96, 50.25, "قبل"], [50.25, 50.47, "أن"], [50.47, 50.9, "تشتري"], [50.9, 51.41, "ماكينة..."], [51.73, 52.15, "اسأل:"], [52.57, 52.83, "هل"], [52.83, 53.35, "ورشتي"], [53.35, 53.87, "جاهزة"], [53.87, 54.31, "لها؟"], [54.89, 55.39, "وأنت..."], [55.72, 55.96, "هل"], [55.96, 56.43, "تفكّر"], [56.43, 56.66, "في"], [56.66, 57.13, "تحويل"], [57.13, 57.6, "ورشتك"], [57.6, 57.92, "إلى"], [57.92, 58.38, "مصنع؟"], [58.85, 59.4, "اكتب"], [59.4, 59.95, "«مصنع»"], [59.95, 60.28, "في"], [60.28, 61.39, "التعليقات."]];
+const CAP_OFF = [[61.5,99]];
+const FLASH_AT = [4.6, 23.4, 32.2];
+const SHAKE_AT = [4.6, 39.2];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const person=(c,s=96)=>`<svg width="${s}" height="${s}" viewBox="0 0 96 96"><circle cx="48" cy="30" r="20" fill="${c}"/><path d="M12 92c0-22 16-36 36-36s36 14 36 36z" fill="${c}"/></svg>`;
+$('avK').innerHTML=person('#D9AE5B',190);
+$('wk').innerHTML=[...Array(6)].map(()=>`<div>${person('#8cc6f0',110)}</div>`).join('');
+$('c40').innerHTML=[...Array(40)].map(()=>'<div></div>').join('');
+// dust particles
+let dust='';for(let i=0;i<70;i++){const x=40+((i*137)%720),y=50+((i*89)%380),r=4+(i%5)*2;dust+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#bdb6aa"/>`;}
+document.getElementById('dust').innerHTML=dust+'<rect x="30" y="40" width="740" height="400" rx="20" fill="#8a847a" opacity=".45"/>';
+const fade=(id,t,a,b)=>{const el=$(id);const o=easeOut(E(t,a,a+0.5))*(b?1-E(t,b-0.3,b):1);el.style.opacity=o;el.style.transform=`translateY(${(1-easeOut(E(t,a,a+0.5)))*24}px)`};
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in,a=el.dataset.a||'up',tout=el.dataset.out?+el.dataset.out:null;
+  if(tin<=0){el.style.opacity=tout?1-E(t,tout-0.35,tout):1;el.style.transform='none';return;}
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p)*(tout?1-E(t,tout-0.35,tout):1);el.style.transform=tr;
+}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=(sc.s<=0?1:E(t,sc.s,sc.s+0.4))*(1-E(t,sc.e-0.45,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  const cap=$('cap'); const w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08); const off=CAP_OFF.some(r=>t>=r[0]&&t<r[1]);
+  if(w&&!off){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.12); cap.style.opacity=1; cap.style.transform=`translateX(-50%) scale(${0.85+0.15*easeOut(p)})`; }
+  else cap.style.opacity=0;
+  // S1 machine head moving, then dust
+  $('head').setAttribute('x',360+Math.sin(t*3)*200*(1-E(t,3.4,4.2)));
+  const d=E(t,4.4,5.4); $('dust').setAttribute('opacity',d); $('m1g').style.filter=`grayscale(${d}) brightness(${1-0.35*d})`;
+  // S2 workers
+  [...$('wk').children].forEach((el,i)=>{el.style.opacity=easeOut(E(t,9.4+i*0.25,9.8+i*0.25));});
+  // S3 bigger machine
+  fade('mk2',t,15.2);
+  // S4 capacity grid
+  const lv=t<22.3?40*easeOut(E(t,18.8,21.5)):lerp(40,6,easeOut(E(t,22.4,23.3)));
+  $('lv').textContent=fmt(lv); $('lv').style.color=t>22.4?'var(--red)':'var(--green)';
+  [...$('c40').children].forEach((el,i)=>{el.style.background=i<Math.round(lv)?(t>22.4?'var(--red)':'var(--green)'):'#2a2a30';});
+  fade('x1',t,25.2); fade('x2',t,26.6); fade('x3',t,28.3);
+  // S5 installments
+  const m=Math.min(12,Math.max(0,Math.floor((t-32.2)/0.32)+1)); const cp=((t-32.2)%0.32)/0.32;
+  $('coin').style.opacity=t>32.2&&t<36.2?1-cp:0; $('coin').style.top=(-150+cp*110)+'px';
+  $('paid').textContent=t>32.2?'−$'+fmt(m*2500):'$0'; $('mon').textContent='شهر '+(t>32.2?m:0);
+  // S7 system nodes
+  fade('n1',t,44.4); fade('n2',t,45.6); fade('n3',t,46.8); fade('n4',t,47.9);
+};
+render(0);
+</script>
+</body>
+</html>

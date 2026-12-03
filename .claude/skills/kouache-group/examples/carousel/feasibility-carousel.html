@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Carousel</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;color:#F4F1EA;background:#0e0e11}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:240px 90px 360px;text-align:center;
+  background:radial-gradient(1000px 900px at 50% 38%,rgba(242,140,40,.28),transparent 70%),linear-gradient(180deg,#17171c,#0b0b0d)}
+.slide.on{display:flex}
+.top{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 80px;direction:rtl}
+.brand{font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:4px;direction:ltr}.brand span{color:#F28C28}
+.series{font-size:28px;color:#D9AE5B;font-weight:700}
+.dots{position:absolute;bottom:250px;left:0;right:0;display:flex;justify-content:center;gap:14px;direction:ltr}
+.dots i{width:16px;height:16px;border-radius:50%;background:#3a3a42}.dots i.a{background:#F28C28;width:44px;border-radius:10px}
+.swipe{position:absolute;bottom:170px;left:0;right:0;font-size:34px;color:#9a958c;font-weight:700}
+.ic{width:300px;height:300px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6));margin-bottom:30px}
+.ic.sm{width:200px;height:200px}
+h1{font-size:96px;font-weight:900;line-height:1.3}
+h2{font-size:70px;font-weight:900;line-height:1.35}
+p{font-size:48px;line-height:1.6;color:#d8d3c9;font-weight:600}
+.o{color:#F28C28}.g{color:#D9AE5B}.r{color:#ff8a80}.gr{color:#4CC38A}.m{color:#9a958c}
+.num{font-family:Montserrat;font-weight:800;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tag{display:inline-block;background:#F28C28;color:#111;font-weight:900;font-size:40px;padding:10px 34px;border-radius:40px;margin-bottom:34px}
+.tag.red{background:#E5534B;color:#fff}.tag.gold{background:#D9AE5B}
+.card{background:rgba(28,28,34,.92);border:3px solid #2e2e36;border-radius:36px;padding:44px 46px;margin-top:30px;width:100%}
+.card.gold{border-color:#D9AE5B;background:linear-gradient(180deg,rgba(217,174,91,.16),rgba(28,28,34,.92))}
+.row{display:flex;align-items:center;gap:26px;text-align:right;font-size:46px;font-weight:800;padding:18px 0}
+.row img{width:110px;height:110px;flex:0 0 110px}
+.q{display:flex;gap:22px;align-items:flex-start;text-align:right;font-size:46px;font-weight:800;padding:20px 0;border-bottom:2px solid #2a2a30}
+.q:last-child{border:0}
+.q b{flex:0 0 70px;height:70px;border-radius:50%;background:#F28C28;color:#111;font-family:Montserrat;display:flex;align-items:center;justify-content:center;font-size:40px}
+.bar{height:70px;border-radius:16px;background:#2a2a30;overflow:hidden;display:flex;direction:ltr;margin-top:26px}
+.small{font-size:30px;color:#9a958c;margin-top:24px}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide">
+  <span class="tag red">قصة حقيقية تتكرر</span>
+  <img class="ic" src="img3d/factory.png">
+  <h1>مصنع رابح<br><span class="o">على الورق...</span></h1>
+  <h2 style="margin-top:20px">كاد يُغلق في<br>سنته الأولى</h2>
+  <p style="margin-top:30px">والدراسة لم تكن كاذبة.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <img class="ic" src="img3d/chart-up.png">
+  <span class="tag gold">دراسة الجدوى قالت</span>
+  <h1>ربح من<br><span class="gr">الشهر الرابع</span></h1>
+  <p style="margin-top:30px">السوق موجود، والماكينات ممتازة،<br>والأرقام كلها خضراء.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <img class="ic" src="img3d/hourglass.png">
+  <span class="tag red">الواقع</span>
+  <h1><span class="r num">6</span> أشهر</h1>
+  <h2>بلا دخل يغطي التكاليف</h2>
+  <p style="margin-top:24px">وأحياناً... <b class="r">بلا مبيعات أصلاً</b></p>
+  <div class="bar" style="width:100%"><div style="width:50%;background:repeating-linear-gradient(45deg,#E5534B 0 18px,#b8322a 18px 36px)"></div><div style="width:50%;background:#4CC38A"></div></div>
+  <div style="display:flex;justify-content:space-between;width:100%;font-size:30px;color:#9a958c;margin-top:10px;direction:ltr"><span>الشهر 1</span><span>الشهر 12</span></div>
+  <p class="small">من تجربتنا في تأسيس المصانع</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <img class="ic" src="img3d/money-wings.png">
+  <span class="tag red">المفاجأة الثانية</span>
+  <h2>الزبائن الكبار لا يدفعون<br>عند التسليم...</h2>
+  <h1 style="margin-top:16px">بل بعد <span class="o num">90</span> يوماً</h1>
+  <p style="margin-top:30px">المال يخرج اليوم...<br>ويدخل بعد ثلاثة أشهر.</p>
+</section>
+
+<!-- 5 RULE -->
+<section class="slide">
+  <span class="tag">قاعدتنا قبل تشغيل أي مصنع</span>
+  <div class="card gold">
+    <div class="row"><img src="img3d/coin.png"><div>احتياطي يكفي <span class="g num">12</span> شهراً<br><span class="m" style="font-size:36px">يغطي أجور العمال على الأقل</span></div></div>
+    <div class="row"><img src="img3d/wood.png"><div>مواد أولية تكفي <span class="g num">6</span> أشهر</div></div>
+  </div>
+  <h2 style="margin-top:50px;font-size:58px">المصنع لا يموت لأنه لا يربح...</h2>
+  <h2 class="o" style="font-size:58px">بل لأن المال نفد<br>قبل أن يصل الربح.</h2>
+</section>
+
+<!-- 6 CHECKLIST -->
+<section class="slide">
+  <img class="ic sm" src="img3d/thinking.png">
+  <h2>قبل أن تثق بأي<br><span class="o">دراسة جدوى</span> اسأل:</h2>
+  <div class="card">
+    <div class="q"><b>1</b><div>من سيشتري؟ وهل تحدثتَ مع عشرة منهم؟</div></div>
+    <div class="q"><b>2</b><div>متى ستقبض... لا كم ستبيع؟</div></div>
+    <div class="q"><b>3</b><div>هل تصمد سنة كاملة قبل أن يغطي الدخل التكاليف؟</div></div>
+  </div>
+</section>
+
+<!-- 7 CTA -->
+<section class="slide">
+  <img class="ic" src="img3d/handshake.png">
+  <h1>تفكّر في<br><span class="o">تأسيس مصنع؟</span></h1>
+  <p style="margin-top:30px">🔖 احفظ المنشور<br>وأرسله لشريكك قبل أن توقّع أي شيء</p>
+  <div style="margin-top:50px;background:#fff;color:#111;border-radius:40px 40px 40px 8px;padding:24px 50px;font-size:56px;font-weight:900">اكتب «مصنع» 👇</div>
+</section>
+
+<div class="top"><div class="series">ما لا يخبرونك به عن إدارة الأعمال</div><div class="brand">KOUACHE <span>GROUP</span></div></div>
+<div class="dots" id="dots"></div>
+<div class="swipe" id="swipe">اسحب ←</div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];
+window.show=function(n){S.forEach((s,i)=>s.classList.toggle('on',i===n));
+  document.getElementById('dots').innerHTML=S.map((_,i)=>`<i class="${i===n?'a':''}"></i>`).join('');
+  document.getElementById('swipe').style.display=n===S.length-1?'none':'block';}
+window.COUNT=S.length; show(0);
+</script>
+</body>
+</html>
