@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المقدّم الناطق</title>
+<meta name="claude:search" content="تطبيق عربي يحوّل النص المكتوب إلى فيديو لشخص يتكلم بالعربية الفصحى. تكتب النص، تختار الشخصية والصوت، فيولّد الصوت ثم يحرّك وجه الشخص ليتكلم به. واجهة داكنة بالبرتقالي والذهبي تعمل من الهاتف، مثل مولّد أفاتار أو مقدّم افتراضي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm production console; one task per step, Arabic first.
+   IDEA: a studio cue sheet: the script card on top, the stages (voice → face → video) as a lit strip.
+   PICTURE: the presenter "screen" card with a live status lamp and the script running inside it.
+   COLOUR and TYPE: Kouache charcoal #0b0b0d / #17171b, orange #F28C28 accent, gold #D9AE5B support; Cairo + Montserrat numbers.
+   LAYOUT: one column on phones, script + screen side by side above 900px. */
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#17171b;--line:#2c2c33;--ink:#f4f1ea;--mut:#a39d93;--or:#F28C28;--gold:#D9AE5B;--red:#E5534B;--gr:#4CC38A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,rgba(242,140,40,.16),transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 60px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h1 b{color:var(--or)}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.grid{display:grid;gap:18px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.card h2 i{font-style:normal;font-family:Montserrat;font-size:14px;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--or);color:#160b00}
+label{display:block;font-weight:600;margin:12px 0 6px}
+textarea,input,select{width:100%;font:16px Cairo,sans-serif;color:var(--ink);background:#0f0f12;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:190px;resize:vertical;line-height:1.8}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 200px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:14px;margin-top:8px}
+.meta b{color:var(--gold);font-family:Montserrat}
+.warn{margin-top:10px;font-size:14px;color:#ffc6c2;background:rgba(229,83,75,.1);border:1px solid rgba(229,83,75,.4);border-radius:12px;padding:8px 12px;display:none}
+.warn.on{display:block}
+.tabs{display:flex;gap:8px;margin-bottom:6px}
+.tabs button{flex:1;background:#0f0f12;color:var(--mut);border:1px solid var(--line)}
+.tabs button[aria-selected=true]{background:rgba(217,174,91,.14);color:var(--gold);border-color:var(--gold)}
+button{min-height:46px;font:700 16px Cairo,sans-serif;border-radius:14px;border:0;padding:10px 18px;cursor:pointer;background:var(--or);color:#160b00}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.screen{position:relative;aspect-ratio:9/12;border-radius:22px;background:linear-gradient(160deg,#1f1f25,#0d0d10);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.screen .face{position:absolute;inset:14% 22% auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#e9c9a8 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#2b3a5a 0 58%,transparent 59%);opacity:.9}
+.screen .lamp{position:absolute;top:14px;inset-inline-start:14px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.lamp span{width:11px;height:11px;border-radius:50%;background:#555}
+.lamp.busy span{background:var(--or);box-shadow:0 0 14px var(--or);animation:p 1s infinite alternate}
+.lamp.ok span{background:var(--gr);box-shadow:0 0 12px var(--gr)}
+.lamp.err span{background:var(--red)}
+@keyframes p{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.lamp.busy span{animation:none}}
+.screen .say{position:relative;background:rgba(0,0,0,.6);border-radius:14px;padding:10px 14px;font-weight:600;max-height:40%;overflow:hidden;font-size:15px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;background:#0f0f12;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.steps li .dot{grid-row:span 2;width:14px;height:14px;border-radius:50%;margin-top:6px;background:#3a3a42}
+.steps li.busy .dot{background:var(--or);box-shadow:0 0 12px var(--or)}
+.steps li.done .dot{background:var(--gr)}
+.steps li.fail .dot{background:var(--red)}
+.steps li b{font-size:16px}
+.steps li small{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.steps a{color:var(--gold);font-weight:700}
+.cost{margin-top:14px;padding:14px;border-radius:16px;border:1px solid var(--gold);background:rgba(217,174,91,.08);display:none}
+.cost.on{display:block}
+.cost .n{font-family:Montserrat;font-size:28px;color:var(--gold)}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.assets{display:grid;gap:8px;margin-top:8px;max-height:220px;overflow:auto}
+.assets button{background:#0f0f12;color:var(--ink);border:1px solid var(--line);text-align:start;font-weight:600}
+.assets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>المقدّم <b>الناطق</b></h1>
+  <p class="sub">اكتب النص بالعربية الفصحى، واختر الشخصية والصوت، وسيتحوّل إلى فيديو لشخص يقول كلامك. يعمل بحساب ElevenLabs المتصل بـ Claude، ويعرض لك التكلفة قبل كل خطوة مدفوعة.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2><i>1</i> النص</h2>
+      <textarea id="txt" aria-label="النص الذي سيقوله المقدّم">مرحبًا، أنا المساعد الرقمي لمجموعة كواش. اكتب لي أي نص... وسأقوله لك بصوتٍ واضح يفهمه كل العرب.</textarea>
+      <div class="meta"><span>الحروف: <b id="nChars">0</b></span><span>المدة التقريبية: <b id="nSecs">0</b> ث</span></div>
+      <div class="warn" id="warn"></div>
+
+      <h2 style="margin-top:22px"><i>2</i> الشخصية</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabGen" aria-selected="true">أنشئ شخصية بالوصف</button>
+        <button role="tab" id="tabLib" aria-selected="false">صورة من مكتبتي</button>
+      </div>
+      <div id="paneGen">
+        <label for="desc">وصف الشخص (يُرسم بالذكاء الاصطناعي)</label>
+        <textarea id="desc" style="min-height:96px">رجل أعمال عربي في أواخر الثلاثينيات، لحية قصيرة داكنة، بدلة كحلية وقميص أبيض، ينظر إلى الكاميرا بثقة وابتسامة خفيفة، خلفه ورشة أثاث حديثة بإضاءة دافئة.</textarea>
+      </div>
+      <div id="paneLib" hidden>
+        <p class="note" style="margin-top:6px">ارفع صورتك مرة واحدة في ElevenLabs (Assets)، ثم اخترها هنا. الأفضل: وجه أمامي واضح، الكتفان ظاهران.</p>
+        <button class="ghost" id="loadLib">عرض صوري في ElevenLabs</button>
+        <div class="assets" id="assets"></div>
+      </div>
+
+      <h2 style="margin-top:22px"><i>3</i> الصوت والجودة</h2>
+      <div class="row">
+        <div><label for="voice">الصوت (فصحى)</label>
+          <select id="voice">
+            <option value="6rg2cIGMpQkamFnMbSFU">فارس: دافئ ومعبّر</option>
+            <option value="dRiIeMFZ75ih5ms4vu3j">حازم: هادئ</option>
+            <option value="G8JlAkRqultLZRw96K8h">سامي: عميق وجادّ</option>
+          </select></div>
+        <div><label for="model">نموذج تحريك الوجه</label>
+          <select id="model">
+            <option value="heygen-avatar6-turbo">HeyGen Avatar 6 Turbo: الأرخص</option>
+            <option value="creatify-aurora-2">Aurora 2: جودة عالية (حتى 60 ث)</option>
+            <option value="bytedance-omnihuman-v1.5">OmniHuman 1.5: حركة طبيعية</option>
+          </select></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="screen" aria-live="polite">
+        <div class="face"></div>
+        <div class="lamp" id="lamp"><span></span><em id="lampT" style="font-style:normal">جاهز</em></div>
+        <div class="say" id="say"></div>
+      </div>
+      <ol class="steps">
+        <li id="sFace"><span class="dot"></span><b>الشخصية</b><small id="sFaceT">لم تبدأ</small></li>
+        <li id="sVoice"><span class="dot"></span><b>الصوت</b><small id="sVoiceT">لم يبدأ</small></li>
+        <li id="sVideo"><span class="dot"></span><b>الفيديو</b><small id="sVideoT">لم يبدأ</small></li>
+      </ol>
+      <div class="row" style="margin-top:14px">
+        <button id="prep">جهّز الصوت والشخصية</button>
+        <button class="ghost" id="reset">بداية جديدة</button>
+      </div>
+      <div class="cost" id="cost">
+        <div>تكلفة الفيديو المتوقّعة:</div>
+        <div><span class="n" id="costN">0</span> رصيد <span class="note" id="costD"></span></div>
+        <div class="row" style="margin-top:10px">
+          <button id="go">أنشئ الفيديو</button>
+          <button class="ghost" id="cancel">لا الآن</button>
+        </div>
+      </div>
+      <p class="note" id="conn">جارٍ الاتصال بحساب ElevenLabs…</p>
+      <p class="note">تكلفة تجهيز الصوت والشخصية صغيرة (حوالي 100–150 رصيدًا). الفيديو أغلى بكثير، ولذلك تظهر تكلفته وتنتظر موافقتك. الصورة المرسومة شخصية خيالية، فلا تصف شخصًا حقيقيًا باسمه.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const S='Elevenlabs MCP';
+const $=id=>document.getElementById(id);
+const DIALECT={'هالسنة':'هذه السنة','هالشهر':'هذا الشهر','شوف':'انظر','مو':'ليس','مش':'ليس','ليش':'لماذا','ليه':'لماذا','علاش':'لماذا','اللي':'الذي/التي','بس':'لكن','الحين':'الآن','دلوقتي':'الآن','دحين':'الآن','بزاف':'كثيرًا','وايد':'كثيرًا','كتير':'كثيرًا','عشان':'لأن','علشان':'لأن','بدك':'تريد','تبي':'تريد','عايز':'تريد','واش':'هل','وش':'ماذا','ايش':'ماذا','إيش':'ماذا','هيك':'هكذا','فلوس':'المال'};
+const KEY='presenter.v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let mcp=null,mode=st.mode||'gen',pickAsset=st.asset||null;
+
+function check(){
+  const t=$('txt').value, n=t.replace(/[^ء-ي]/g,'').length;
+  $('nChars').textContent=n; $('nSecs').textContent=Math.round(n/9.5);
+  const hits=[];for(const w of t.match(/[ء-يً-ْ]+/g)||[]){const b=w.replace(/[ً-ْ]/g,'');const c=DIALECT[b]||DIALECT[b.replace(/^[وف]/,'')];if(c&&!hits.some(h=>h[0]===w))hits.push([w,c]);}
+  const msgs=hits.map(h=>`«${h[0]}» ← ${h[1]}`);
+  if(/[0-9٠-٩]/.test(t))msgs.push('الأرقام: اكتبها بالحروف ليُنطق بها بوضوح');
+  if(n/9.5>58&&$('model').value==='creatify-aurora-2')msgs.push('Aurora 2 يقبل حتى 60 ثانية: اختصر النص أو اختر نموذجًا آخر');
+  $('warn').textContent=msgs.length?'للفصحى المفهومة في كل البلدان: '+msgs.join(' · '):'';
+  $('warn').classList.toggle('on',msgs.length>0);
+  $('say').textContent=t.slice(0,180)+(t.length>180?'…':'');
+  st.txt=t;save();
+}
+function lamp(cls,txt){$('lamp').className='lamp '+cls;$('lampT').textContent=txt;}
+function step(id,cls,txt,link){const li=$(id);li.className=cls;const s=$(id+'T');s.textContent=txt;if(link&&/^https:\/\//.test(link)){s.append(' — ');const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='افتح';s.append(a);}}
+function body(r){let p=r&&r.payload!==undefined?r.payload:r;
+  if(p&&p.content&&Array.isArray(p.content)){const t=p.content.find(c=>c.type==='text');if(t)p=t.text;}
+  if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
+  if(p&&p.structuredContent)p=p.structuredContent;return p||{};}
+async function call(tool,input){if(!mcp)throw new Error('لا يوجد اتصال بـ ElevenLabs');return body(await mcp.callTool(S,tool,input));}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function poll(flow,sessions,label,id){
+  for(let i=0;i<240;i++){const r=await call('creative_get_flow_run_status',{flow_id:flow,session_ids:sessions});
+    if(r.has_failures)throw new Error(label+': فشل التوليد');
+    if(r.all_completed)return r;
+    step(id,'busy',label+'… '+(i?Math.round(i*(r.poll_after_seconds||5))+' ث':''));
+    await sleep(Math.max(3,Math.min(20,r.poll_after_seconds||5))*1000);}
+  throw new Error(label+': استغرق وقتًا طويلًا، افتح ElevenLabs لمتابعته');}
+function mediaUrl(r){const m=(r.media||[])[0]||{};return m.url||((r.generations||[])[0]||{}).content_url||'';}
+function errText(e){const c=e&&e.code?` (${e.code})`:'';return (e&&e.message||String(e))+c;}
+
+async function prep(){
+  const t=$('txt').value.trim();if(!t){lamp('err','اكتب النص أولًا');return;}
+  if(mode==='lib'&&!pickAsset){lamp('err','اختر صورة من المكتبة');return;}
+  $('prep').disabled=true;$('cost').classList.remove('on');lamp('busy','يجهّز…');
+  try{
+    const f=await call('creative_create_flow',{name:'المقدّم الناطق '+new Date().toLocaleString('ar')});
+    st={...st,flow:f.flow_id,flowUrl:f.url,face:null,voice:null,video:null};save();
+    let faceNode,faceSess=null;
+    if(mode==='gen'){
+      const g=await call('creative_generate_image',{flow_id:st.flow,model_id:'gpt-image-2.5-sunburst',generations_count:1,
+        prompt:'Photorealistic vertical 9:16 portrait of a fictional person, facing the camera, mouth closed, shoulders-up framing centered, soft studio light, sharp face. '+$('desc').value});
+      faceNode=g.node_id;faceSess=g.session_ids;step('sFace','busy','تُرسم الشخصية…');
+    }else{
+      const a=await call('creative_add_flow_asset_node',{flow_id:st.flow,modality:'image',content_asset_id:pickAsset.id,label:'presenter'});
+      faceNode=a.node_id||a.id;step('sFace','done','صورتك: '+pickAsset.name);
+    }
+    const v=await call('creative_generate_speech',{flow_id:st.flow,model_id:'eleven_v4',voice_id:$('voice').value,generations_count:1,prompt:'[confident] '+t});
+    step('sVoice','busy','يُسجَّل الصوت…');
+    st.face=faceNode;st.voice=v.node_id;save();
+    const vr=await poll(st.flow,v.session_ids,'الصوت','sVoice');
+    const dur=((vr.generations||[])[0]||{}).duration_secs;st.dur=dur;
+    step('sVoice','done','جاهز'+(dur?` (${dur.toFixed(1)} ث)`:''),mediaUrl(vr));
+    if(faceSess){const fr=await poll(st.flow,faceSess,'الشخصية','sFace');step('sFace','done','جاهزة',mediaUrl(fr));}
+    save();await estimate();
+  }catch(e){lamp('err','توقّف: '+errText(e));}
+  $('prep').disabled=false;
+}
+const prompts={'heygen-avatar6-turbo':'The presenter speaks to the camera, confident and warm, natural small head movements.',
+ 'creatify-aurora-2':'Vertical studio interview, medium close-up, shoulders-up. Presenter faces lens, steady eye contact, confident and warm, body still. Warm soft key light, no lighting change. Ultra-sharp.',
+ 'bytedance-omnihuman-v1.5':'The presenter speaks to the camera, confident and warm, natural small head and hand movements.'};
+async function estimate(){
+  if(!st.face||!st.voice)return;
+  lamp('busy','يحسب التكلفة…');
+  const m=$('model').value;
+  const r=await call('creative_generate_video',{flow_id:st.flow,model_id:m,connect_from:[st.face,st.voice],estimate_only:true,prompt:prompts[m]});
+  const c=(r.estimate||{}).credits;
+  $('costN').textContent=c?Math.round(c).toLocaleString('en-US'):'؟';
+  $('costD').textContent=r.estimate&&r.estimate.price_cents?`(≈ $${(r.estimate.price_cents/100).toFixed(2)}، حوالي ${Math.round((r.estimate.estimated_runtime_seconds||120)/60)} دقائق)`:'';
+  $('cost').classList.add('on');lamp('','بانتظار موافقتك');
+}
+async function go(){
+  $('go').disabled=true;$('cost').classList.remove('on');lamp('busy','يُنتج الفيديو…');
+  try{
+    const m=$('model').value;
+    const r=await call('creative_generate_video',{flow_id:st.flow,model_id:m,connect_from:[st.face,st.voice],generations_count:1,prompt:prompts[m]});
+    st.video={sessions:r.session_ids,model:m};save();
+    await waitVideo();
+  }catch(e){lamp('err','توقّف: '+errText(e));}
+  $('go').disabled=false;
+}
+async function waitVideo(){
+  step('sVideo','busy','يُنتَج الآن (2–6 دقائق). يمكنك إغلاق الصفحة والعودة.');
+  const r=await poll(st.flow,st.video.sessions,'الفيديو','sVideo');
+  const u=mediaUrl(r);st.video.url=u;save();
+  step('sVideo','done','الفيديو جاهز',u||st.flowUrl);lamp('ok','تم');
+}
+function setMode(m){mode=m;st.mode=m;save();$('tabGen').setAttribute('aria-selected',m==='gen');$('tabLib').setAttribute('aria-selected',m==='lib');$('paneGen').hidden=m!=='gen';$('paneLib').hidden=m!=='lib';}
+async function loadLib(){
+  const box=$('assets');box.textContent='جارٍ التحميل…';
+  try{const r=await call('creative_get_available_assets',{modality:'image',limit:30});
+    const list=r.assets||r.results||r.items||[];box.textContent='';
+    if(!list.length){box.textContent='لا توجد صور في مكتبتك بعد.';return;}
+    for(const a of list){const id=a.asset_id||a.id;const b=document.createElement('button');b.textContent=a.name||id;b.setAttribute('aria-pressed',pickAsset&&pickAsset.id===id);
+      b.onclick=()=>{pickAsset={id,name:a.name||id};st.asset=pickAsset;save();box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));};box.append(b);}
+  }catch(e){box.textContent='تعذّر: '+errText(e);}
+}
+function reset(){st={mode,txt:$('txt').value,asset:pickAsset};save();['sFace','sVoice','sVideo'].forEach(i=>step(i,'','لم يبدأ'));$('cost').classList.remove('on');lamp('','جاهز');}
+
+if(st.txt)$('txt').value=st.txt;
+$('txt').addEventListener('input',check);$('model').addEventListener('change',()=>{check();if(st.face&&st.voice&&!st.video)estimate().catch(e=>lamp('err',errText(e)));});
+$('tabGen').onclick=()=>setMode('gen');$('tabLib').onclick=()=>setMode('lib');
+$('loadLib').onclick=loadLib;$('prep').onclick=prep;$('go').onclick=go;$('cancel').onclick=()=>{$('cost').classList.remove('on');lamp('','جاهز');};$('reset').onclick=reset;
+setMode(mode);check();
+$('prep').disabled=true;
+claude.use('mcp').then(n=>{mcp=n;
+  if(!n){$('conn').textContent='لا يمكن الوصول إلى ElevenLabs من هذا العرض. افتح التطبيق من Claude بحسابك المتصل بـ ElevenLabs.';return;}
+  $('conn').textContent='متصل بحساب ElevenLabs.';$('prep').disabled=false;
+  if(st.flow&&st.voice)step('sVoice','done','جاهز من الجلسة السابقة');
+  if(st.flow&&st.face)step('sFace','done','جاهزة من الجلسة السابقة');
+  if(st.video&&st.video.url){step('sVideo','done','الفيديو جاهز',st.video.url);lamp('ok','تم');}
+  else if(st.video&&st.video.sessions){lamp('busy','يتابع الفيديو…');waitVideo().catch(e=>lamp('err',errText(e)));}
+});
+}
+</script>
+</body>
+</html>
