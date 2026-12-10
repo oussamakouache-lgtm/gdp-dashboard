@@ -1,0 +1,52 @@
+#stage{position:absolute;inset:0}
+.board{position:absolute;left:270px;right:270px;top:300px;text-align:center;padding:26px 20px;border-radius:28px;background:rgba(23,23,27,.92);border:2px solid var(--line)}
+.board .lb{font-size:34px;color:var(--muted)}
+.board .v{font-family:'Montserrat';font-weight:800;font-size:120px;line-height:1.05;direction:ltr}
+.shopname{position:absolute;top:230px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;color:var(--gold)}
+.office{position:absolute;left:80px;right:80px;top:600px;height:200px;border:2px dashed #3a3a42;border-radius:24px}
+.office .t{position:absolute;top:14px;right:24px;font-size:30px;color:var(--muted)}
+.sellers{position:absolute;left:80px;right:80px;top:850px;display:flex;gap:20px}
+.sc{flex:1;border-radius:24px;background:rgba(23,23,27,.92);border:2px solid var(--line);padding:18px 8px 16px;text-align:center;transition:none}
+.sc .av{height:96px;display:flex;justify-content:center}
+.sc .n{font-family:'Montserrat';font-weight:800;font-size:66px;line-height:1.1;direction:ltr}
+.sc .u{font-size:26px;color:var(--muted);margin-top:-4px}
+.sc .nm{font-size:32px;font-weight:700;margin-top:6px}
+.sc.gold{border-color:var(--gold);box-shadow:0 0 30px rgba(217,174,91,.35)}
+.sc.gold .n{color:var(--gold)}
+.sc.red{border-color:var(--red)} .sc.red .n{color:var(--red)}
+.dec{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-family:'Montserrat';font-weight:800;font-size:32px;padding:2px 16px;border-radius:30px;opacity:0;direction:ltr}
+.badge{display:inline-block;padding:14px 34px;border-radius:40px;font-size:44px;font-weight:700}
+.b-red{background:rgba(229,83,75,.15);border:2px solid var(--red);color:#ffb3ad}
+.b-gold{background:rgba(217,174,91,.12);border:2px solid var(--gold);color:var(--gold)}
+.b-or{background:rgba(242,140,40,.14);border:2px solid var(--orange);color:var(--orange)}
+.b-gr{background:rgba(76,195,138,.12);border:2px solid var(--green);color:var(--green)}
+#mgr{position:absolute;width:96px;height:96px;opacity:0}
+#mgrTag{position:absolute;font-size:26px;font-weight:700;color:#111;background:var(--gold);padding:0 14px;border-radius:20px;opacity:0;white-space:nowrap}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(229,83,75,.55));opacity:0;pointer-events:none}
+.bigcard{position:absolute;left:90px;right:90px;border-radius:32px;background:rgba(23,23,27,.94);border:2px solid var(--line);padding:50px 50px}
+.chip{display:inline-block;border:2px solid var(--gold);border-radius:40px;padding:10px 36px;font-size:48px;font-weight:700}
+.chart{display:flex;justify-content:center;align-items:flex-end;gap:90px;height:620px;position:relative}
+.barw{width:230px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.barb{width:100%;border-radius:18px 18px 6px 6px;transform-origin:bottom}
+.bl{font-size:34px;color:#d8d3c9;margin-top:18px;text-align:center;line-height:1.35}
+.rung{height:96px;border-radius:20px;border:2px solid var(--line);background:#1b1b20;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;margin:22px 120px}
+.chk{display:flex;align-items:center;gap:18px;font-size:42px;font-weight:700;margin:26px 0;justify-content:flex-start}
+.chk i{font-style:normal;width:50px;height:50px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 50px}
+.ok{background:rgba(76,195,138,.18);color:var(--green);border:2px solid var(--green)}
+.x{background:rgba(229,83,75,.15);color:var(--red);border:2px solid var(--red)}
+.col{flex:1;padding:0 18px}
+.colh{display:inline-block;padding:8px 28px;border-radius:30px;font-size:40px;font-weight:800;margin-bottom:10px}
+
+/* word-by-word caption (TikTok style), sits above the TikTok UI zone */
+#cap{position:absolute;left:50%;top:1420px;transform:translateX(-50%);white-space:nowrap;font-family:'Cairo';font-weight:900;font-size:92px;color:#fff;
+  padding:0 34px;border-radius:22px;background:rgba(0,0,0,.55);text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9);opacity:0;z-index:5}
+
+/* real photo (full-bleed or framed) with Ken Burns motion; set by kenburns() in the template */
+.photo{position:absolute;left:60px;right:60px;height:760px;border-radius:30px;overflow:hidden;border:3px solid rgba(217,174,91,.6);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.photo.full{left:0;right:0;top:0;height:1920px;border-radius:0;border:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.75))}
+.photo .credit{position:absolute;left:18px;bottom:12px;z-index:2;font-family:Montserrat;font-size:20px;color:rgba(255,255,255,.7);direction:ltr}
+/* 3D icon (assets/img3d/*.png) with a gentle float */
+.icon3d{display:inline-block;width:220px;height:220px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.icon3d.sm{width:120px;height:120px} .icon3d.lg{width:360px;height:360px}

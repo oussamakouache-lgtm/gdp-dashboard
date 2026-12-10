@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache — الرقم الذي لا ينظر إليه أحد</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+#world{position:absolute;inset:0}
+.chiptop{position:absolute;top:250px;left:0;right:0;text-align:center}
+.chiptop span{display:inline-block;background:var(--gold);color:#111;font-weight:800;font-size:38px;padding:4px 34px;border-radius:30px}
+.boards{position:absolute;top:320px;left:70px;right:70px;display:flex;gap:30px}
+.kb{flex:1;border-radius:28px;background:#141418;border:3px solid var(--line);padding:16px 10px 18px;text-align:center}
+.kb .lb{font-size:36px;font-weight:700;color:#cfc9bd}
+.kb .v{font-family:Montserrat;font-weight:800;font-size:88px;line-height:1.1;direction:ltr;white-space:nowrap}
+.kb .v i{font-style:normal;font-size:.6em;margin-left:10px}
+.kb.up{border-color:var(--green);box-shadow:0 0 40px rgba(76,195,138,.25)} .kb.up .v{color:var(--green)}
+.kb.dn{border-color:var(--red);box-shadow:0 0 40px rgba(229,83,75,.3)} .kb.dn .v{color:var(--red)}
+.kb.nt{border-color:#4a6fa5} .kb.nt .v{color:#e8e4da}
+.slot{position:absolute;top:545px;left:40px;right:40px;text-align:center;opacity:0}
+.pill{display:inline-block;padding:8px 36px;border-radius:44px;font-size:52px;font-weight:800}
+.p-gr{background:var(--green);color:#06140d} .p-red{background:var(--red);color:#fff} .p-w{background:#f4f1ea;color:#111} .p-or{background:var(--orange);color:#160b00}
+.shop{position:absolute;left:80px;right:80px;top:690px;height:620px;border-radius:26px;background:#1a1a1f;border:3px solid #33333b;overflow:hidden}
+.awn{height:70px;background:repeating-linear-gradient(90deg,var(--orange) 0 60px,#2b2b31 60px 120px);border-bottom:6px solid #0f0f12}
+.sign{position:absolute;top:676px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;font-weight:900;font-size:40px;padding:0 40px;border-radius:14px;z-index:2}
+.shelf{position:absolute;right:40px;width:520px;height:90px;border-bottom:8px solid #5a4632;display:flex;align-items:flex-end;gap:8px;padding:0 10px}
+.shelf b{display:block;width:38px;border-radius:6px 6px 2px 2px}
+.price{position:absolute;left:60px;top:120px;width:250px;height:120px;background:#f4f1ea;color:#111;border-radius:16px;font-family:Montserrat;font-weight:800;font-size:76px;display:flex;align-items:center;justify-content:center;direction:ltr;clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.pbadge{position:absolute;left:90px;top:80px;opacity:0;font-family:Montserrat;font-weight:800;font-size:36px;background:var(--red);color:#fff;padding:0 16px;border-radius:24px;direction:ltr}
+.counter{position:absolute;left:50px;top:340px;width:300px;height:110px;background:#26262c;border-top:8px solid var(--gold);border-radius:8px}
+.reg{position:absolute;left:150px;top:300px;width:90px;height:50px;background:#4CC38A;border-radius:10px;border:5px solid #0b0b0d}
+.queue{position:absolute;left:20px;right:20px;bottom:6px;height:130px}
+.queue div{position:absolute;bottom:0;width:86px;height:118px}
+.fineprint{position:absolute;top:1325px;left:0;right:0;text-align:center;font-size:28px;color:var(--muted)}
+.gauge{position:absolute;left:110px;right:110px;top:820px;height:90px;border-radius:45px;background:#1d1d22;border:3px solid var(--line);overflow:hidden}
+.gfill{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(270deg,var(--gold),var(--orange))}
+.glim{position:absolute;top:790px;width:8px;height:150px;background:var(--red);border-radius:4px}
+.gl{position:absolute;font-size:40px;font-weight:800;white-space:nowrap}
+.dcard{position:absolute;left:70px;right:70px;top:290px;border-radius:30px;background:#f4f1ea;color:#15151a;padding:34px 46px 40px}
+.dcard .tt{font-size:48px;font-weight:900;text-align:center}
+.dcard .st{font-size:30px;color:#6b665e;text-align:center;margin-bottom:18px}
+.drow{display:flex;justify-content:space-between;align-items:center;font-size:50px;font-weight:800;padding:22px 6px;border-top:2px solid #ddd6c8;opacity:0}
+.drow .num{font-size:64px}
+.mini{position:absolute;top:470px;width:290px;height:300px;border-radius:24px;background:#141418;border:3px solid var(--line);text-align:center;padding-top:16px;opacity:0}
+.mini .lb{font-size:36px;font-weight:800}
+.mini svg{margin-top:30px}
+.wrow{position:absolute;left:80px;right:80px;height:190px;border-radius:28px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:52px;font-weight:800;opacity:0}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- ===== WORLD: boards + shop (hook, story, back-to-old-price) ===== -->
+<div id="world">
+  <div class="chiptop"><span id="period">هذه السنة</span></div>
+  <div class="boards">
+    <div class="kb up" id="kbS"><div class="lb">المبيعات / شهر</div><div class="v" id="vS">$102,300<i>▲</i></div></div>
+    <div class="kb dn" id="kbI" style="opacity:0"><div class="lb">عدد الفواتير / شهر</div><div class="v" id="vI">1,860<i>▼</i></div></div>
+  </div>
+  <div class="slot" id="s_hook" style="opacity:1"><span class="pill p-gr">مبيعاتك ارتفعت ✓</span></div>
+  <div class="slot" id="s_die"><span class="pill p-red">ومحلّك قد يكون يموت</span></div>
+  <div class="slot" id="s_nobody"><span class="pill p-w">السبب: الرقم الأحمر ←</span></div>
+  <div class="slot" id="s_calc1"><span class="pill p-w num">2,000 × $50 = $100,000</span></div>
+  <div class="slot" id="s_up"><span class="pill p-gr num">+2.3%</span> <img class="icon3d sm" id="happy" src="img3d/money-mouth.png" style="vertical-align:middle;opacity:0"></div>
+  <div class="slot" id="s_140"><span class="pill p-red">−140 فاتورة كل شهر</span></div>
+  <div class="slot" id="s_cant"><span class="pill p-or">لا تستطيع رفع السعر كل سنة</span></div>
+  <div class="slot" id="s_calc2"><span class="pill p-red num">1,860 × $50 = $93,000</span></div>
+  <div class="slot" id="s_fall"><span class="pill p-red">تسقط  <span class="num">−7%</span></span></div>
+  <div class="sign">محلّك</div>
+  <div class="shop" id="shop">
+    <div class="awn"></div>
+    <div class="shelf" style="top:110px" id="sh1"></div>
+    <div class="shelf" style="top:220px" id="sh2"></div>
+    <div class="shelf" style="top:330px" id="sh3"></div>
+    <div class="price" id="price">$50</div>
+    <div class="pbadge" id="pbadge">+10%</div>
+    <div class="counter"></div><div class="reg"></div>
+    <div class="queue" id="queue"></div>
+  </div>
+  <div class="fineprint">أرقام افتراضية للتوضيح</div>
+</div>
+
+<!-- ===== INSIDER FACT: the 9% rule ===== -->
+<div class="scene" data-s="{{وهذه معلومة}}" data-e="{{وتلك الفواتير}}">
+  <div class="i" style="top:270px" data-in="{{وهذه معلومة|0.05}}"><span class="pill p-or">💡 معلومة لا يحسبها أحد</span></div>
+  <div class="i h1" style="top:400px" data-in="{{إذا رفعت السعر}}">رفعت السعر <span class="num o">10%</span>؟</div>
+  <div class="i h2" style="top:560px" data-in="{{فأقصى ما}}">أقصى خسارة تتحمّلها:<br><span class="num g" style="font-size:90px">9%</span> من الفواتير</div>
+  <div class="i" style="top:0;left:0;right:0" data-in="{{فأقصى ما|0.4}}">
+    <div class="gauge"><div class="gfill" id="gfill"></div></div>
+    <div class="glim" id="glim"></div>
+    <div class="gl g" id="glimL" style="top:950px">الحد <span class="num">9%</span></div>
+    <div class="gl o" id="gyouL" style="top:950px;opacity:0">أنت <span class="num" id="gyou">0%</span></div>
+  </div>
+  <div class="i h1 r" style="top:1080px" data-in="{{على الحافة}}" data-a="stamp">⚠ على الحافة</div>
+  <div class="i p m" style="top:1235px;font-size:32px" data-in="{{فأقصى ما|0.8}}"><span class="num" style="font-weight:600">1 − 1 ÷ 1.10 ≈ 9%</span></div>
+</div>
+
+<!-- ===== LOST MONEY ===== -->
+<div class="scene" data-s="{{وتلك الفواتير}}" data-e="{{ولا تستطيع}}">
+  <div class="i" style="top:280px" data-in="{{وتلك الفواتير|0.05}}" data-a="scale"><img class="icon3d lg" id="wings" src="img3d/money-wings.png"></div>
+  <div class="i big num r" style="top:700px;font-size:170px" data-in="{{أكثر من تسعين}}" data-a="stamp"><span id="lost">$0</span></div>
+  <div class="i h2" style="top:900px" data-in="{{في السنة}}">كل سنة... <span class="g">خرجت من الباب بصمت</span></div>
+  <div class="i" style="top:1100px" data-in="{{خرجت من}}"><span class="pill p-w num" style="font-size:46px">140 × $55 × 12 = $92,400</span></div>
+</div>
+
+<!-- ===== DATA ===== -->
+<div class="scene" data-s="{{وهذا يحدث}}" data-e="{{الخطأ؟}}">
+  <div class="dcard i" style="left:70px;right:70px" data-in="{{وهذا يحدث|0.05}}" data-a="scale">
+    <div class="tt">📊 بيانات مليوني مشروع صغير</div>
+    <div class="st">مقارنةً بالسنة التي قبلها</div>
+    <div class="drow" id="dr1"><span>المبيعات</span><span class="num" style="color:#1f9d63">▲ +1.6%</span></div>
+    <div class="drow" id="dr2"><span>متوسط الفاتورة</span><span class="num" style="color:#1f9d63">▲ +3.3%</span></div>
+    <div class="drow" id="dr3"><span>عدد العمليات</span><span class="num" style="color:#d23f36">▼ −1.7%</span></div>
+  </div>
+  <div class="i" style="top:1060px" data-in="{{النمو من}}" data-a="stamp"><span class="pill p-red">النمو من الأسعار... لا من الناس</span></div>
+</div>
+
+<!-- ===== THE MISTAKE ===== -->
+<div class="scene" data-s="{{الخطأ؟}}" data-e="{{كل أسبوع}}">
+  <div class="i h1 o" style="top:300px;font-size:110px" data-in="{{الخطأ؟|0.05}}" data-a="stamp">الخطأ؟</div>
+  <div class="i" style="top:520px;left:250px;right:250px" data-in="{{أن تنظر}}"><div class="kb up" style="position:relative"><div class="lb">المبيعات</div><div class="v">$102,300<i>▲</i></div></div></div>
+  <div class="i" style="top:780px" data-in="{{وتنام}}" data-a="scale"><img class="icon3d" id="zz" src="img3d/sleeping.png"></div>
+  <div class="i h2" style="top:1050px" data-in="{{رقم واحد}}">رقم واحد... <span class="r">وتنام</span></div>
+</div>
+
+<!-- ===== 3 NUMBERS EVERY WEEK ===== -->
+<div class="scene" data-s="{{كل أسبوع}}" data-e="{{وانتبه}}">
+  <div class="i h2" style="top:290px" data-in="{{كل أسبوع|0.05}}">كل أسبوع... <span class="g">3 أرقام</span></div>
+  <div class="mini" id="m1" style="right:70px"><div class="lb gr">المبيعات</div><svg width="230" height="150"><polyline points="10,120 60,105 110,95 160,70 220,50" fill="none" stroke="#4CC38A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mini" id="m2" style="right:395px"><div class="lb r">عدد الفواتير</div><svg width="230" height="150"><polyline points="10,40 60,52 110,70 160,95 220,120" fill="none" stroke="#E5534B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mini" id="m3" style="right:720px"><div class="lb g">متوسط الفاتورة</div><svg width="230" height="150"><polyline points="10,125 60,110 110,90 160,62 220,35" fill="none" stroke="#D9AE5B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="i" style="top:830px" data-in="{{متوسط الفاتورة|0.8}}"><span class="pill p-w" style="font-size:40px">المبيعات = عدد الفواتير × متوسط الفاتورة</span></div>
+  <div class="i" style="top:970px" data-in="{{نزل عدد}}" data-a="stamp"><span class="pill p-red">نزل شهرين؟ اسأل: لماذا؟</span></div>
+  <div class="i h2" style="top:1110px" data-in="{{قبل أن ترفع}}">...قبل أن <span class="o">ترفع السعر</span> مرة أخرى</div>
+</div>
+
+<!-- ===== WARNING: bigger invoice ===== -->
+<div class="scene" data-s="{{وانتبه}}" data-e="{{عدد فواتيرك هذا}}">
+  <div class="i" style="top:270px" data-in="{{وانتبه|0.05}}" data-a="scale"><img class="icon3d sm" src="img3d/receipt.png" style="vertical-align:middle"> <span class="h1" style="vertical-align:middle">فاتورة أكبر؟</span></div>
+  <div class="wrow" id="w1" style="top:560px;background:rgba(76,195,138,.12);border:3px solid var(--green)"><span>الزبون يشتري أكثر</span><span class="pill p-gr" id="ok" style="opacity:0;font-size:44px">ممتاز ✓</span></div>
+  <div class="wrow" id="w2" style="top:820px;background:rgba(229,83,75,.12);border:3px solid var(--red)"><span>السعر أغلى... والناس أقل</span><span class="pill p-red" id="al" style="opacity:0;font-size:44px">إنذار ⚠</span></div>
+</div>
+
+<!-- ===== CTA + OUTRO ===== -->
+<div class="scene" data-s="{{عدد فواتيرك هذا}}" data-e="__VEND_PLUS__">
+  <div class="i h2" style="top:330px" data-in="{{عدد فواتيرك هذا|0.05}}">عدد فواتيرك هذا الشهر...</div>
+  <div class="i h1 o" style="top:500px;font-size:120px" data-in="{{أكثر أم}}" data-a="stamp">أكثر أم أقل؟</div>
+  <div class="i h2 m" style="top:720px" data-in="{{من السنة}}">من السنة الماضية</div>
+  <div class="i" style="top:900px" data-in="{{اكتبها}}"><span class="pill p-or">اكتبها في التعليقات 👇</span></div>
+</div>
+<div class="scene" data-s="__VEND_PLUS__" data-e="__TOTAL__">
+  <div class="i" style="top:760px" data-in="__VEND_PLUS1__" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:890px" data-in="__VEND_PLUS2__"><div class="rule"></div></div>
+  <div class="i small" style="top:940px" data-in="__VEND_PLUS3__">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const VEND=__VEND__;
+const TOTAL = window.TOTAL = +(VEND+5.5).toFixed(2);
+// replace the placeholder scene times that depend on the voice end
+document.querySelectorAll('[data-s],[data-e],[data-in]').forEach(el=>{for(const k of ['s','e','in']){const v=el.dataset[k];if(v&&v.startsWith('__')){
+  const m={'__VEND_PLUS__':VEND+0.4,'__VEND_PLUS1__':VEND+0.6,'__VEND_PLUS2__':VEND+1.1,'__VEND_PLUS3__':VEND+1.5,'__TOTAL__':TOTAL+1}[v];el.dataset[k]=m;}}});
+const WORDS = __WORDS__;
+const CAP_OFF = [[VEND,TOTAL+1]];
+const T={more:{{ومع ذلك}},die:{{يموت}},nobody:{{والسبب}},last:{{السنة الماضية}},hund:{{يعني مئة}},this_:{{هذه السنة رفعت}},sales:{{والمبيعات؟}},happy:{{وأنت فرحان}},
+ queue:{{لكن انظر}},year:{{بعد سنة}},n140:{{مئة وأربعون أقل}},info:{{وهذه معلومة}},you7:{{أنت خسرت}},edge:{{على الحافة}},lost:{{أكثر من تسعين}},
+ back:{{ولا تستطيع}},old:{{ارجع للسعر}},fall:{{تسقط}},data:{{وهذا يحدث}},d1:{{المبيعات زادت}},d2:{{والفاتورة زادت}},d3:{{لكن عدد العمليات}},
+ err:{{الخطأ؟}},w1:{{المبيعات، عدد}},w2:{{عدد الفواتير،}},w3:{{متوسط الفاتورة}},two:{{نزل عدد}},warn:{{وانتبه}},ok:{{ممتاز}},prc:{{لأن السعر}},al:{{إنذار}}};
+const FLASH_AT = [T.die,T.n140,T.edge,T.fall,T.d3,T.al];
+const SHAKE_AT = [T.die,T.n140,T.edge,T.fall,T.al];
+window.HITS=FLASH_AT;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const person=c=>`<svg width="86" height="118" viewBox="0 0 86 118"><circle cx="43" cy="26" r="20" fill="#e9c9a8"/><path d="M8 118c0-34 14-62 35-62s35 28 35 62z" fill="${c}"/></svg>`;
+function float(id,t,amp=10,speed=2){$(id).style.transform=`translateY(${Math.sin(t*speed)*amp}px)`;}
+function seq(t,keys){let v=keys[0][1];for(let i=1;i<keys.length;i++){const [ti,val]=keys[i];v=lerp(v,val,easeOut(E(t,ti,ti+0.7)));}return v;}
+const win=(t,a,b,f=0.3)=>clamp(Math.min(E(t,a,a+f),b==null?1:1-E(t,b-f,b)),0,1);
+// shop content
+const cols=['#F28C28','#D9AE5B','#4CC38A','#5b8def','#E5534B','#c77dff','#f4f1ea'];
+['sh1','sh2','sh3'].forEach((s,k)=>{let h='';for(let i=0;i<11;i++){h+=`<b style="height:${44+((i*37+k*19)%38)}px;background:${cols[(i+k*3)%cols.length]}"></b>`;}$(s).innerHTML=h;});
+const QN=9,qc=['#F28C28','#4CC38A','#5b8def','#D9AE5B','#E5534B','#c77dff','#4CC38A','#F28C28','#5b8def'];
+$('queue').innerHTML=qc.map((c,i)=>`<div id="q${i}" style="left:${40+i*92}px">${person(c)}</div>`).join('');
+const leaveOrder=[8,3,6,1];
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in,a=el.dataset.a||'up',tout=el.dataset.out?+el.dataset.out:null;
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p)*(tout?1-E(t,tout-0.35,tout):1);el.style.transform=tr;
+}
+function slot(id,t,a,b){const el=$(id),o=a<=0?(b?1-E(t,b-0.25,b):1):win(t,a,b,0.25);el.style.opacity=o;el.style.transform=`scale(${a<=0?1:0.9+0.1*easeOut(E(t,a,a+0.3))})`;}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=(E(t,sc.s,sc.s+0.4))*(1-E(t,sc.e-0.45,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  // ---- world (shop) ----
+  const wo=Math.max(t<T.info?1-E(t,T.info-0.45,T.info):0, win(t,T.back,T.data,0.4));
+  $('world').style.opacity=wo;$('world').style.display=wo>0?'block':'none';
+  if(wo>0){
+    // period chip
+    let per='هذه السنة';
+    if(t>=T.last&&t<T.this_)per='السنة الماضية';
+    if(t>=T.queue&&t<T.info){per='شهر '+Math.max(1,Math.min(12,Math.floor(1+11*E(t,T.queue+0.3,T.year))));}
+    if(t>=T.back)per='لو رجعت للسعر القديم';
+    $('period').textContent=per;
+    // sales board
+    const S=t<T.back?seq(t,[[0,102300],[T.last,100000],[T.sales+0.3,102300]]):seq(t,[[0,102300],[T.old+0.6,93000]]);
+    const sDown=t>=T.old+0.6, sNeutral=t>=T.last&&t<T.sales;
+    $('vS').innerHTML='$'+fmt(S)+(sDown?'<i>▼</i>':'<i>▲</i>');
+    $('kbS').className='kb '+(sDown?'dn':(sNeutral?'nt':'up'));
+    // invoices board
+    $('kbI').style.opacity=t<T.last?easeOut(E(t,T.more,T.more+0.5)):1;
+    const I=t<T.last?1860:(t<T.queue?2000:(t<T.back?lerp(2000,1860,E(t,T.queue+0.3,T.year)):1860));
+    const iDown=!(t>=T.last&&t<T.queue);
+    $('vI').innerHTML=fmt(I)+(iDown?'<i>▼</i>':'<i>▲</i>');
+    $('kbI').className='kb '+(iDown?'dn':'nt');
+    const pulse=(t>=T.nobody&&t<T.last)?(0.5+0.5*Math.sin(t*12)):0;
+    $('kbI').style.transform=`scale(${1+0.05*pulse})`;
+    // slots
+    slot('s_hook',t,0,T.die);slot('s_die',t,T.die,T.nobody);slot('s_nobody',t,T.nobody,T.last);
+    slot('s_calc1',t,T.hund,T.this_);slot('s_up',t,T.sales+0.4,T.queue);slot('s_140',t,T.n140,T.info+1);
+    slot('s_cant',t,T.back+0.2,T.old);slot('s_calc2',t,T.old,T.fall);slot('s_fall',t,T.fall,T.data+1);
+    $('happy').style.opacity=easeOut(E(t,T.happy,T.happy+0.4));
+    // price tag
+    const p55=t>=T.this_+0.3&&t<T.old+0.4;
+    $('price').textContent=p55?'$55':'$50';
+    $('price').style.transform=`scale(${1+0.15*Math.max(0,1-Math.abs(t-T.this_-0.3)*3)+0.15*Math.max(0,1-Math.abs(t-T.old-0.4)*3)})`;
+    $('pbadge').style.opacity=p55?1:0;
+    // queue: customers leave month by month
+    leaveOrder.forEach((qi,k)=>{const lt=lerp(T.queue+0.8,T.year,k/(leaveOrder.length-1));const p=t<T.back?E(t,lt,lt+0.8):1;
+      $('q'+qi).style.opacity=1-p;$('q'+qi).style.transform=`translateX(${-160*easeOut(p)}px)`;});
+    for(let i=0;i<QN;i++){if(!leaveOrder.includes(i))$('q'+i).style.transform=`translateY(${Math.abs(Math.sin(t*3+i))*-6}px)`;}
+  }
+  // ---- insider gauge ----
+  if(t>T.info-0.5&&t<T.lost+0.5){
+    const W=$('gfill').parentElement.clientWidth||860, lim=9/12, you=7/12*easeOut(E(t,T.you7,T.you7+1.0));
+    $('gfill').style.width=(you*100)+'%';
+    const gx=110+W*(1-lim);$('glim').style.left=gx+'px';$('glimL').style.left=(gx-180)+'px';
+    $('gyouL').style.opacity=E(t,T.you7,T.you7+0.3);$('gyou').textContent=Math.round(you*12)+'%';
+    $('gyouL').style.left=(110+W*(1-you)+20)+'px';$('gyouL').style.top='950px';
+  }
+  if(t>T.lost-0.5&&t<T.back+0.5){$('lost').textContent='$'+fmt(lerp(0,92400,easeOut(E(t,T.lost,T.lost+1.4))));float('wings',t);}
+  // data rows
+  if(t>T.data-0.5&&t<T.err+0.5){[['dr1',T.d1],['dr2',T.d2],['dr3',T.d3]].forEach(([id,a])=>{$(id).style.opacity=easeOut(E(t,a,a+0.4));$(id).style.transform=`translateX(${(1-easeOut(E(t,a,a+0.4)))*-40}px)`;});}
+  if(t>T.err-0.5&&t<T.w1+0.5)float('zz',t,8,2.5);
+  // mini charts
+  if(t>T.w1-1&&t<T.warn+0.5){[['m1',T.w1],['m2',T.w2],['m3',T.w3]].forEach(([id,a])=>{const p=easeOut(E(t,a,a+0.4));$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*30}px)`;});
+    const hl=E(t,T.two,T.two+0.3);$('m2').style.borderColor=hl>0?'#E5534B':'';$('m2').style.boxShadow=hl>0?'0 0 40px rgba(229,83,75,.45)':'';$('m2').style.transform+=` scale(${1+0.06*hl})`;}
+  // warning rows
+  if(t>T.warn-0.5){const a1=T.warn+0.8;$('w1').style.opacity=easeOut(E(t,a1,a1+0.4));$('ok').style.opacity=E(t,T.ok,T.ok+0.3);
+    $('w2').style.opacity=easeOut(E(t,T.prc,T.prc+0.4));$('al').style.opacity=E(t,T.al,T.al+0.2);$('al').style.transform=`scale(${t>=T.al?1.6-0.6*easeOut(E(t,T.al,T.al+0.35)):1})`;}
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  const cap=$('cap'); const w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08); const off=CAP_OFF.some(r=>t>=r[0]&&t<r[1]);
+  if(w&&!off){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:]+$/,'');}
+    const p=E(t,w[0],w[0]+0.12); cap.style.opacity=1; cap.style.transform=`translateX(-50%) scale(${0.85+0.15*easeOut(p)})`; }
+  else cap.style.opacity=0;
+};
+render(0);
+</script>
+</body>
+</html>
