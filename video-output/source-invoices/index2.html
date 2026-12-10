@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache — عدد الفواتير (نسخة أوضح)</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* v2 rule: ONE idea on screen at a time — only what the voice is saying now. Big, centred, lots of air. */
+.lab{position:absolute;left:0;right:0;text-align:center;font-size:52px;font-weight:700;color:var(--muted)}
+.mega{position:absolute;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:190px;line-height:1;direction:ltr;white-space:nowrap}
+.pill{display:inline-block;padding:10px 44px;border-radius:60px;font-size:62px;font-weight:800}
+.p-gr{background:var(--green);color:#06140d}.p-red{background:var(--red);color:#fff}.p-or{background:var(--orange);color:#160b00}.p-gold{background:var(--gold);color:#111}
+.eq{font-family:Montserrat;font-weight:800;direction:ltr;white-space:nowrap}
+.tag{position:absolute;left:50%;width:520px;height:250px;margin-left:-260px;background:#f4f1ea;color:#111;border-radius:30px;font-family:Montserrat;font-weight:800;font-size:150px;display:flex;align-items:center;justify-content:center;direction:ltr;clip-path:polygon(0 0,84% 0,100% 50%,84% 100%,0 100%)}
+.queue{position:absolute;left:60px;right:60px;top:760px;height:230px}
+.queue div{position:absolute;bottom:0;width:150px;height:210px}
+.gauge{position:absolute;left:110px;right:110px;top:900px;height:100px;border-radius:50px;background:#1d1d22;border:3px solid var(--line);overflow:hidden}
+.gfill{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(270deg,var(--gold),var(--orange))}
+.glim{position:absolute;top:870px;width:10px;height:160px;background:var(--red);border-radius:5px}
+.gl{position:absolute;top:1045px;font-size:46px;font-weight:800;white-space:nowrap}
+.drow{display:flex;justify-content:space-between;align-items:center;font-size:58px;font-weight:800;padding:34px 10px;border-top:2px solid #ddd6c8;opacity:0}
+.drow .num{font-size:76px}
+.mini{position:absolute;top:620px;width:290px;height:330px;border-radius:26px;background:#141418;border:3px solid var(--line);text-align:center;padding-top:20px;opacity:0}
+.mini .lb{font-size:33px;font-weight:800}
+.wrow{position:absolute;left:70px;right:70px;height:230px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:56px;font-weight:800;opacity:0}
+#cap{top:1440px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- 1 HOOK: sales up -->
+<div class="scene" data-s="0" data-e="2.72">
+  <div class="lab" style="top:520px;opacity:1" >مبيعاتك هذه السنة</div>
+  <div class="mega gr" style="top:640px">$102,300</div>
+  <div class="i" style="top:900px" data-in="0"><span class="pill p-gr">▲ ارتفعت</span></div>
+</div>
+<!-- 2 but the shop is dying -->
+<div class="scene" data-s="2.72" data-e="5.88">
+  <div class="i" style="top:470px" data-in="2.77" data-a="scale"><img class="icon3d lg" id="ic_shop" src="img3d/shop.png"></div>
+  <div class="i h1 r" style="top:900px;font-size:100px" data-in="5.01" data-a="stamp">...قد يكون يموت</div>
+</div>
+<!-- 3 the hidden number -->
+<div class="scene" data-s="5.88" data-e="9.41">
+  <div class="i" style="top:450px" data-in="5.93" data-a="scale"><img class="icon3d lg" id="ic_think" src="img3d/thinking.png"></div>
+  <div class="i h1" style="top:880px" data-in="6.73">رقمٌ <span class="o">لا ينظر إليه أحد</span></div>
+</div>
+<!-- 4 last year: 2,000 x $50 -->
+<div class="scene" data-s="9.41" data-e="15.61">
+  <div class="i" style="top:380px" data-in="9.46"><span class="pill p-gold">السنة الماضية</span></div>
+  <div class="i big eq" style="top:590px;font-size:130px" data-in="10.75">2,000 <span style="font-family:Cairo;font-size:70px;color:var(--muted)">فاتورة/شهر</span></div>
+  <div class="i big eq g" style="top:780px;font-size:130px" data-in="12.43">× $50</div>
+  <div class="i big eq" style="top:990px;font-size:150px" data-in="13.95" data-a="scale">= $100,000</div>
+</div>
+<!-- 5 price +10% -->
+<div class="scene" data-s="15.61" data-e="20.20">
+  <div class="i h1" style="top:400px" data-in="15.66">رفعتَ السعر</div>
+  <div class="i" style="top:0;left:0;right:0" data-in="15.66"><div class="tag" id="tag" style="top:620px">$50</div></div>
+  <div class="i" style="top:960px" data-in="17.40" data-a="stamp"><span class="pill p-red eq">+10%</span></div>
+</div>
+<!-- 6 sales +2.3% happy -->
+<div class="scene" data-s="20.20" data-e="24.09">
+  <div class="lab" style="top:460px;opacity:1">والمبيعات؟</div>
+  <div class="mega gr" style="top:600px"><span id="sales6">$100,000</span></div>
+  <div class="i" style="top:860px" data-in="21.23" data-a="stamp"><span class="pill p-gr eq">+2.3%</span></div>
+  <div class="i" style="top:1030px" data-in="22.83" data-a="scale"><img class="icon3d" src="img3d/money-mouth.png"></div>
+</div>
+<!-- 7 the queue shrinks -->
+<div class="scene" data-s="24.09" data-e="29.50">
+  <div class="i h1" style="top:400px" data-in="24.14">انظر إلى <span class="o">الطابور</span></div>
+  <div class="i" style="top:0;left:0;right:0" data-in="24.14"><div class="queue" id="queue"></div></div>
+  <div class="i" style="top:1100px" data-in="26.00"><span class="pill p-gold" id="month">شهر 1</span></div>
+</div>
+<!-- 8 1,860 invoices, -140 -->
+<div class="scene" data-s="29.50" data-e="37.47">
+  <div class="i" style="top:380px" data-in="29.55"><span class="pill p-gold">بعد سنة</span></div>
+  <div class="lab" style="top:600px;opacity:1">عدد الفواتير في الشهر</div>
+  <div class="mega r" style="top:700px"><span id="inv8">2,000</span></div>
+  <div class="i" style="top:980px" data-in="33.44" data-a="stamp"><span class="pill p-red">−140 كل شهر</span></div>
+  <div class="i h2 m" style="top:1150px" data-in="36.19">...ولم يرجعوا</div>
+</div>
+<!-- 9 insider: the 9% rule -->
+<div class="scene" data-s="37.47" data-e="49.88">
+  <div class="i" style="top:330px" data-in="37.52"><span class="pill p-or">💡 معلومة لا يحسبها أحد</span></div>
+  <div class="i h1" style="top:520px" data-in="40.12">رفعت السعر <span class="num o">10%</span>؟</div>
+  <div class="i h2" style="top:680px" data-in="42.46">أقصى خسارة تتحمّلها: <span class="num g">9%</span></div>
+  <div class="i" style="top:0;left:0;right:0" data-in="42.86">
+    <div class="gauge"><div class="gfill" id="gfill"></div></div>
+    <div class="glim" id="glim"></div>
+    <div class="gl g" id="glimL">الحد <span class="num">9%</span></div>
+    <div class="gl o" id="gyouL" style="opacity:0">أنت <span class="num" id="gyou">0%</span></div>
+  </div>
+  <div class="i h1 r" style="top:1170px" data-in="48.73" data-a="stamp">⚠ على الحافة</div>
+</div>
+<!-- 10 lost money -->
+<div class="scene" data-s="49.88" data-e="56.40">
+  <div class="i" style="top:380px" data-in="49.93" data-a="scale"><img class="icon3d lg" id="wings" src="img3d/money-wings.png"></div>
+  <div class="i big num r" style="top:800px;font-size:180px" data-in="51.64" data-a="stamp"><span id="lost">$0</span></div>
+  <div class="i h2" style="top:1020px" data-in="53.30">كل سنة... <span class="g">بصمت</span></div>
+</div>
+<!-- 11 can't raise every year -->
+<div class="scene" data-s="56.40" data-e="58.73">
+  <div class="i" style="top:0;left:0;right:0" data-in="56.45"><div class="tag" style="top:480px">$55</div></div>
+  <div class="i h2" style="top:850px;font-size:70px" data-in="56.70">لا تستطيع رفعه <span class="o">كل سنة</span></div>
+</div>
+<!-- 12 back to old price: 1,860 x $50 = $93,000 -->
+<div class="scene" data-s="58.73" data-e="66.74">
+  <div class="i" style="top:380px" data-in="58.78"><span class="pill p-gold">بالسعر القديم</span></div>
+  <div class="i big eq" style="top:600px;font-size:130px" data-in="61.72">1,860 × <span class="g">$50</span></div>
+  <div class="i big eq r" style="top:820px;font-size:160px" data-in="63.67" data-a="scale">= $93,000</div>
+  <div class="i" style="top:1060px" data-in="65.79" data-a="stamp"><span class="pill p-red eq">−7%</span></div>
+</div>
+<!-- 13 data: 2 million small businesses -->
+<div class="scene" data-s="66.74" data-e="81.83">
+  <div class="i" style="top:300px" data-in="66.79"><span class="pill p-gold">بيانات مليوني مشروع صغير</span></div>
+  <div class="i" style="top:470px;left:70px;right:70px" data-in="67.04">
+    <div class="card" style="background:#f4f1ea;color:#15151a;padding:10px 46px">
+      <div class="drow" id="dr1" style="border-top:0"><span>المبيعات</span><span class="num" style="color:#1f9d63">▲ +1.6%</span></div>
+      <div class="drow" id="dr2"><span>متوسط الفاتورة</span><span class="num" style="color:#1f9d63">▲ +3.3%</span></div>
+      <div class="drow" id="dr3"><span>عدد العمليات</span><span class="num" style="color:#d23f36">▼ −1.7%</span></div>
+    </div>
+  </div>
+  <div class="i" style="top:1150px" data-in="78.83" data-a="stamp"><span class="pill p-red" style="font-size:52px">النمو من الأسعار... لا من الناس</span></div>
+</div>
+<!-- 14 the mistake -->
+<div class="scene" data-s="81.83" data-e="85.27">
+  <div class="i h1 o" style="top:380px;font-size:120px" data-in="81.88" data-a="stamp">الخطأ؟</div>
+  <div class="i" style="top:640px" data-in="83.59" data-a="scale"><img class="icon3d lg" id="zz" src="img3d/sleeping.png"></div>
+  <div class="i h1" style="top:1040px" data-in="83.59">رقم واحد... <span class="r">وتنام</span></div>
+</div>
+<!-- 15 three numbers every week -->
+<div class="scene" data-s="85.27" data-e="91.61">
+  <div class="i h1" style="top:400px" data-in="85.32">كل أسبوع: <span class="g">3 أرقام</span></div>
+  <div class="mini" id="m1" style="right:70px"><div class="lb gr">المبيعات</div><svg width="230" height="200"><polyline points="10,160 60,140 110,120 160,90 220,60" fill="none" stroke="#4CC38A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mini" id="m2" style="right:395px"><div class="lb r">عدد الفواتير</div><svg width="230" height="200"><polyline points="10,50 60,70 110,95 160,125 220,160" fill="none" stroke="#E5534B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mini" id="m3" style="right:720px"><div class="lb g">متوسط الفاتورة</div><svg width="230" height="200"><polyline points="10,165 60,145 110,115 160,80 220,45" fill="none" stroke="#D9AE5B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<!-- 16 invoices down 2 months? ask why -->
+<div class="scene" data-s="91.61" data-e="97.28">
+  <div class="i" style="top:380px" data-in="91.66" data-a="scale"><img class="icon3d" src="img3d/chart-down.png"></div>
+  <div class="i h1" style="top:650px" data-in="91.81">الفواتير نزلت <span class="r">شهرين</span>؟</div>
+  <div class="i" style="top:850px" data-in="93.69" data-a="stamp"><span class="pill p-or">اسأل: لماذا؟</span></div>
+  <div class="i h2 m" style="top:1040px" data-in="94.80">...قبل أن ترفع السعر مرة أخرى</div>
+</div>
+<!-- 17 bigger invoice: excellent vs alarm -->
+<div class="scene" data-s="97.28" data-e="105.39">
+  <div class="i h1" style="top:360px" data-in="97.33">فاتورة <span class="g">أكبر</span>؟</div>
+  <div class="wrow" id="w1" style="top:590px;background:rgba(76,195,138,.12);border:3px solid var(--green)"><span>الزبون يشتري أكثر</span><span class="pill p-gr" id="ok" style="opacity:0;font-size:48px">ممتاز ✓</span></div>
+  <div class="wrow" id="w2" style="top:880px;background:rgba(229,83,75,.12);border:3px solid var(--red)"><span>السعر أغلى... والناس أقل</span><span class="pill p-red" id="al" style="opacity:0;font-size:48px">إنذار ⚠</span></div>
+</div>
+<!-- 18 CTA -->
+<div class="scene" data-s="105.39" data-e="__VEND_PLUS__">
+  <div class="i h2" style="top:420px" data-in="105.44">عدد فواتيرك هذا الشهر...</div>
+  <div class="i h1 o" style="top:600px;font-size:130px" data-in="107.45" data-a="stamp">أكثر أم أقل؟</div>
+  <div class="i" style="top:950px" data-in="109.97"><span class="pill p-or">اكتبها في التعليقات 👇</span></div>
+</div>
+<div class="scene" data-s="__VEND_PLUS__" data-e="__TOTAL__">
+  <div class="i" style="top:760px" data-in="__VEND_PLUS1__" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:890px" data-in="__VEND_PLUS2__"><div class="rule"></div></div>
+  <div class="i small" style="top:940px" data-in="__VEND_PLUS3__">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const VEND=111.49;
+const TOTAL = window.TOTAL = +(VEND+5.5).toFixed(2);
+document.querySelectorAll('[data-s],[data-e],[data-in]').forEach(el=>{for(const k of ['s','e','in']){const v=el.dataset[k];if(v&&v.startsWith('__')){
+  el.dataset[k]={'__VEND_PLUS__':VEND+0.4,'__VEND_PLUS1__':VEND+0.6,'__VEND_PLUS2__':VEND+1.1,'__VEND_PLUS3__':VEND+1.5,'__TOTAL__':TOTAL+1}[v];}}});
+const WORDS = [[0.0, 0.73, "مبيعاتك"], [0.73, 1.1, "هذه"], [1.1, 1.65, "السنة"], [1.65, 2.29, "ارتفعت..."], [2.72, 3.05, "ومع"], [3.05, 3.47, "ذلك،"], [3.78, 4.31, "محلّك"], [4.31, 4.57, "قد"], [4.57, 5.01, "يكون"], [5.01, 5.45, "يموت."], [5.88, 6.4, "والسبب"], [6.73, 7.18, "رقمٌ"], [7.18, 7.45, "لا"], [7.45, 7.9, "ينظر"], [7.9, 8.35, "إليه"], [8.35, 8.71, "أحد."], [9.41, 9.81, "السنة"], [9.81, 10.35, "الماضية:"], [10.75, 11.13, "ألفا"], [11.13, 11.67, "فاتورة"], [11.67, 11.9, "في"], [11.9, 12.43, "الشهر،"], [12.43, 12.97, "بخمسين"], [12.97, 13.58, "دولارًا."], [13.95, 14.43, "يعني"], [14.43, 14.81, "مئة"], [14.81, 15.19, "ألف."], [15.61, 15.94, "هذه"], [15.94, 16.43, "السنة"], [16.43, 16.91, "رفعتَ"], [16.91, 17.4, "السعر"], [17.4, 17.81, "عشرة"], [17.81, 18.46, "بالمئة،"], [18.46, 18.79, "إلى"], [18.79, 19.19, "خمسة"], [19.19, 19.76, "وخمسين."], [20.2, 20.91, "والمبيعات؟"], [21.23, 21.59, "زادت"], [21.59, 22.02, "اثنين"], [22.02, 22.52, "بالمئة..."], [22.83, 23.23, "وأنت"], [23.23, 23.71, "فرحان."], [24.09, 24.39, "لكن"], [24.39, 24.76, "انظر"], [24.76, 25.05, "إلى"], [25.05, 25.65, "الطابور."], [26.0, 26.29, "كل"], [26.29, 26.67, "شهر"], [26.67, 27.25, "يختفي"], [27.25, 27.73, "زبون..."], [28.1, 28.4, "ثم"], [28.4, 28.8, "آخر."], [29.5, 29.81, "بعد"], [29.81, 30.12, "سنة:"], [30.52, 30.97, "ألفٌ"], [30.97, 31.87, "وثمانمئةٍ"], [31.87, 32.4, "وستون"], [32.4, 33.03, "فاتورة."], [33.44, 33.93, "مئةٌ"], [33.93, 34.71, "وأربعون"], [34.71, 35.1, "أقل"], [35.1, 35.4, "كل"], [35.4, 35.79, "شهر."], [36.19, 36.46, "ولم"], [36.46, 36.94, "يرجعوا."], [37.47, 37.91, "وهذه"], [37.91, 38.52, "معلومة"], [38.52, 38.78, "لا"], [38.78, 39.4, "يحسبها"], [39.4, 39.75, "أحد:"], [40.12, 40.45, "إذا"], [40.45, 40.87, "رفعت"], [40.87, 41.38, "السعر"], [41.38, 41.79, "عشرة"], [41.79, 42.46, "بالمئة،"], [42.46, 42.97, "فأقصى"], [42.97, 43.22, "ما"], [43.22, 43.89, "تتحمّله"], [43.89, 44.14, "أن"], [44.14, 44.56, "تخسر"], [44.56, 44.98, "تسعة"], [44.98, 45.57, "بالمئة"], [45.57, 45.82, "من"], [45.82, 46.49, "فواتيرك."], [46.85, 47.2, "أنت"], [47.2, 47.64, "خسرت"], [47.64, 48.08, "سبعة."], [48.45, 48.73, "أنت"], [48.73, 49.01, "على"], [49.01, 49.51, "الحافة."], [49.88, 50.19, "وتلك"], [50.19, 50.75, "الفواتير"], [50.75, 51.31, "الضائعة؟"], [51.64, 51.99, "أكثر"], [51.99, 52.19, "من"], [52.19, 52.61, "تسعين"], [52.61, 52.89, "ألف"], [52.89, 53.3, "دولار"], [53.3, 53.51, "في"], [53.51, 54.0, "السنة،"], [54.34, 54.78, "خرجت"], [54.78, 55.05, "من"], [55.05, 55.58, "الباب"], [55.58, 56.03, "بصمت."], [56.4, 56.68, "ولا"], [56.68, 57.17, "تستطيع"], [57.17, 57.45, "رفع"], [57.45, 57.87, "السعر"], [57.87, 58.08, "كل"], [58.08, 58.37, "سنة."], [58.73, 59.05, "ارجع"], [59.05, 59.44, "للسعر"], [59.44, 59.89, "القديم:"], [60.32, 60.79, "ألفٌ"], [60.79, 61.72, "وثمانمئةٍ"], [61.72, 62.28, "وستون"], [62.28, 62.65, "ضرب"], [62.65, 63.21, "خمسين..."], [63.67, 64.19, "ثلاثة"], [64.19, 64.79, "وتسعون"], [64.79, 65.31, "ألفًا."], [65.79, 66.33, "تسقط."], [66.74, 67.16, "وهذا"], [67.16, 67.57, "يحدث"], [67.57, 67.99, "الآن."], [68.48, 69.05, "بيانات"], [69.05, 69.62, "مليوني"], [69.62, 70.11, "مشروع"], [70.11, 70.52, "صغير:"], [70.91, 71.52, "المبيعات"], [71.52, 71.87, "زادت"], [71.87, 72.35, "واحدًا"], [72.35, 72.83, "ونصفًا"], [72.83, 73.38, "بالمئة،"], [73.7, 74.42, "والفاتورة"], [74.42, 74.78, "زادت"], [74.78, 75.28, "ثلاثة،"], [75.6, 75.92, "لكن"], [75.92, 76.24, "عدد"], [76.24, 76.96, "العمليات"], [76.96, 77.27, "نزل"], [77.27, 77.75, "اثنين"], [77.75, 78.39, "تقريبًا."], [78.83, 79.27, "النمو"], [79.27, 79.5, "من"], [79.5, 80.1, "الأسعار..."], [80.52, 80.75, "لا"], [80.75, 80.98, "من"], [80.98, 81.45, "الناس."], [81.83, 82.27, "الخطأ؟"], [82.64, 82.88, "أن"], [82.88, 83.27, "تنظر"], [83.27, 83.59, "إلى"], [83.59, 83.9, "رقم"], [83.9, 84.29, "واحد"], [84.29, 84.76, "وتنام."], [85.27, 85.54, "كل"], [85.54, 86.16, "أسبوع،"], [86.16, 86.68, "ثلاثة"], [86.68, 87.21, "أرقام:"], [87.63, 88.54, "المبيعات،"], [88.54, 88.9, "عدد"], [88.9, 89.82, "الفواتير،"], [89.82, 90.36, "متوسط"], [90.36, 91.18, "الفاتورة."], [91.61, 91.89, "نزل"], [91.89, 92.18, "عدد"], [92.18, 92.82, "الفواتير"], [92.82, 93.33, "شهرين؟"], [93.69, 94.06, "اسأل"], [94.06, 94.49, "لماذا..."], [94.8, 95.1, "قبل"], [95.1, 95.32, "أن"], [95.32, 95.7, "ترفع"], [95.7, 96.15, "السعر"], [96.15, 96.45, "مرة"], [96.45, 96.82, "أخرى."], [97.28, 97.73, "وانتبه:"], [98.11, 98.65, "فاتورة"], [98.65, 99.03, "أكبر"], [99.03, 99.34, "لأن"], [99.34, 99.88, "الزبون"], [99.88, 100.34, "يشتري"], [100.34, 100.8, "أكثر؟"], [101.16, 101.75, "ممتاز."], [102.08, 102.36, "لأن"], [102.36, 102.78, "السعر"], [102.78, 103.13, "أغلى"], [103.13, 103.63, "والناس"], [103.63, 103.98, "أقل؟"], [104.51, 104.94, "إنذار."], [105.39, 105.71, "عدد"], [105.71, 106.34, "فواتيرك"], [106.34, 106.65, "هذا"], [106.65, 107.12, "الشهر..."], [107.45, 107.81, "أكثر"], [107.81, 108.03, "أم"], [108.03, 108.31, "أقل"], [108.31, 108.53, "من"], [108.53, 108.96, "السنة"], [108.96, 109.6, "الماضية؟"], [109.97, 110.5, "اكتبها"], [110.5, 110.73, "في"], [110.73, 111.49, "التعليقات."]];
+const CAP_OFF = [[VEND,TOTAL+1]];
+const T={die:5.01,p55:18.46,sales:21.23,queue:26.00,year:29.50,cnt:30.40,n140:33.44,
+ you7:46.85,edge:48.73,lost:51.64,fall:65.79,d1:70.91,d2:73.70,d3:75.60,
+ w1:87.63,w2:88.54,w3:89.82,ok:101.16,prc:102.08,al:104.51,warn:97.28};
+const FLASH_AT=[T.die,T.n140,T.edge,T.fall,T.d3,T.al], SHAKE_AT=[T.die,T.n140,T.edge,T.fall,T.al];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),E=(t,a,b)=>clamp((t-a)/(b-a),0,1),easeOut=x=>1-Math.pow(1-x,3),lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=n=>Math.round(n).toLocaleString('en-US'),$=id=>document.getElementById(id);
+function float(id,t,amp=10,speed=2){const el=$(id);if(el)el.style.transform=`translateY(${Math.sin(t*speed)*amp}px)`;}
+const person=c=>`<svg width="150" height="210" viewBox="0 0 86 118"><circle cx="43" cy="26" r="20" fill="#e9c9a8"/><path d="M8 118c0-34 14-62 35-62s35 28 35 62z" fill="${c}"/></svg>`;
+const qc=['#F28C28','#4CC38A','#5b8def','#D9AE5B','#E5534B','#c77dff','#4CC38A','#F28C28'];
+$('queue').innerHTML=qc.map((c,i)=>`<div id="q${i}" style="left:${i*118}px">${person(c)}</div>`).join('');
+const leave=[7,2,5];
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){const tin=+el.dataset.in,a=el.dataset.a||'up';
+  if(tin<=0){el.style.opacity=1;el.style.transform='none';return;}
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p);el.style.transform=tr;}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=(sc.s<=0?1:E(t,sc.s,sc.s+0.35))*(1-E(t,sc.e-0.35,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  ['ic_shop','ic_think','wings','zz'].forEach(id=>float(id,t));
+  $('tag').textContent=t>=T.p55?'$55':'$50';
+  $('tag').style.transform=`scale(${1+0.18*Math.max(0,1-Math.abs(t-T.p55)*3)})`;
+  $('sales6').textContent='$'+fmt(lerp(100000,102300,easeOut(E(t,T.sales,T.sales+0.8))));
+  $('month').textContent='شهر '+Math.max(1,Math.min(12,Math.floor(1+11*E(t,T.queue,T.year))));
+  leave.forEach((qi,k)=>{const lt=lerp(T.queue+0.4,T.year-0.8,k/(leave.length-1));const p=E(t,lt,lt+0.8);$('q'+qi).style.opacity=1-p;$('q'+qi).style.transform=`translateX(${-200*easeOut(p)}px)`;});
+  $('inv8').textContent=fmt(lerp(2000,1860,easeOut(E(t,T.cnt,T.cnt+1.2))));
+  const W=860,you=7/12*easeOut(E(t,T.you7,T.you7+1.0)),gx=110+W*(1-9/12);
+  $('gfill').style.width=(you*100)+'%';$('glim').style.left=gx+'px';$('glimL').style.left=(gx-200)+'px';
+  $('gyouL').style.opacity=E(t,T.you7,T.you7+0.3);$('gyou').textContent=Math.round(you*12)+'%';$('gyouL').style.left=(110+W*(1-you)+20)+'px';
+  $('lost').textContent='$'+fmt(lerp(0,92400,easeOut(E(t,T.lost,T.lost+1.4))));
+  [['dr1',T.d1],['dr2',T.d2],['dr3',T.d3]].forEach(([id,a])=>{const p=easeOut(E(t,a,a+0.4));$(id).style.opacity=p;$(id).style.transform=`translateX(${(1-p)*-40}px)`;});
+  [['m1',T.w1],['m2',T.w2],['m3',T.w3]].forEach(([id,a])=>{const p=easeOut(E(t,a,a+0.4));$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*30}px)`;});
+  $('w1').style.opacity=easeOut(E(t,T.warn+0.8,T.warn+1.2));$('ok').style.opacity=E(t,T.ok,T.ok+0.3);
+  $('w2').style.opacity=easeOut(E(t,T.prc,T.prc+0.4));$('al').style.opacity=E(t,T.al,T.al+0.2);
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  const cap=$('cap'),w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08),off=CAP_OFF.some(r=>t>=r[0]&&t<r[1]);
+  if(w&&!off){if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:]+$/,'');}
+    cap.style.opacity=1;cap.style.transform=`translateX(-50%) scale(${0.85+0.15*easeOut(E(t,w[0],w[0]+0.12))})`;}else cap.style.opacity=0;
+};
+render(0);
+</script>
+</body>
+</html>

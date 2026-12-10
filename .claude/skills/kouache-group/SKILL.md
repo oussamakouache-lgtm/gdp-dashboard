@@ -24,6 +24,11 @@ logo appears only at the end.
 - Series label at top; KOUACHE GROUP wordmark + «BUSINESS • STRATEGY • GROWTH» outro (~5 s after the voice ends).
 - Keep content between y≈250 and y≈1550 (TikTok UI covers the bottom and right edge).
 - Effects: red flash + screen shake + impact hit (boom) on the key shock moments; brief silence/dip before a reveal.
+- **One idea on screen at a time (user feedback, 2026-12-10).** The first «عدد الفواتير» cut was "crowded": boards,
+  shop, chips and labels all at once. Each scene shows ONLY what the voice is saying in that sentence: one big
+  number or equation, one icon, at most 2–3 elements, centred, lots of empty space; no persistent dashboards or
+  repeated figures. New sentence = new scene. Reference: `video-output/source-invoices/page2.tpl.html`
+  (built with `TPL=page2.tpl.html OUT=index2.html python3 build.py`, rendered with `PAGE=index2.html`).
 
 
 ## TikTok performance rules (from @kouache_group analytics, 2026-11-28)

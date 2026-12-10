@@ -18,8 +18,8 @@ def at(m):
             c+=1
             if c==occ: return f"{W[i][0]+off:.2f}"
     sys.exit('anchor not found: '+body)
-src=open(os.path.join(d,'page.tpl.html'),encoding='utf-8').read()
+src=open(os.path.join(d,os.environ.get('TPL','page.tpl.html')),encoding='utf-8').read()
 end=W[-1][1]
 src=src.replace('__WORDS__',json.dumps([[w[0],w[1],w[2]] for w in W],ensure_ascii=False)).replace('__VEND__',f"{end:.2f}")
 out=re.sub(r'\{\{(.+?)\}\}',at,src)
-open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(out);print('ok, voice end',end)
+open(os.path.join(d,os.environ.get('OUT','index.html')),'w',encoding='utf-8').write(out);print('ok, voice end',end)

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache — عدد الفواتير (نسخة أوضح)</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* v2 rule: ONE idea on screen at a time — only what the voice is saying now. Big, centred, lots of air. */
+.lab{position:absolute;left:0;right:0;text-align:center;font-size:52px;font-weight:700;color:var(--muted)}
+.mega{position:absolute;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:190px;line-height:1;direction:ltr;white-space:nowrap}
+.pill{display:inline-block;padding:10px 44px;border-radius:60px;font-size:62px;font-weight:800}
+.p-gr{background:var(--green);color:#06140d}.p-red{background:var(--red);color:#fff}.p-or{background:var(--orange);color:#160b00}.p-gold{background:var(--gold);color:#111}
+.eq{font-family:Montserrat;font-weight:800;direction:ltr;white-space:nowrap}
+.tag{position:absolute;left:50%;width:520px;height:250px;margin-left:-260px;background:#f4f1ea;color:#111;border-radius:30px;font-family:Montserrat;font-weight:800;font-size:150px;display:flex;align-items:center;justify-content:center;direction:ltr;clip-path:polygon(0 0,84% 0,100% 50%,84% 100%,0 100%)}
+.queue{position:absolute;left:60px;right:60px;top:760px;height:230px}
+.queue div{position:absolute;bottom:0;width:150px;height:210px}
+.gauge{position:absolute;left:110px;right:110px;top:900px;height:100px;border-radius:50px;background:#1d1d22;border:3px solid var(--line);overflow:hidden}
+.gfill{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(270deg,var(--gold),var(--orange))}
+.glim{position:absolute;top:870px;width:10px;height:160px;background:var(--red);border-radius:5px}
+.gl{position:absolute;top:1045px;font-size:46px;font-weight:800;white-space:nowrap}
+.drow{display:flex;justify-content:space-between;align-items:center;font-size:58px;font-weight:800;padding:34px 10px;border-top:2px solid #ddd6c8;opacity:0}
+.drow .num{font-size:76px}
+.mini{position:absolute;top:620px;width:290px;height:330px;border-radius:26px;background:#141418;border:3px solid var(--line);text-align:center;padding-top:20px;opacity:0}
+.mini .lb{font-size:33px;font-weight:800}
+.wrow{position:absolute;left:70px;right:70px;height:230px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:56px;font-weight:800;opacity:0}
+#cap{top:1440px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- 1 HOOK: sales up -->
+<div class="scene" data-s="0" data-e="{{ومع ذلك}}">
+  <div class="lab" style="top:520px;opacity:1" >مبيعاتك هذه السنة</div>
+  <div class="mega gr" style="top:640px">$102,300</div>
+  <div class="i" style="top:900px" data-in="0"><span class="pill p-gr">▲ ارتفعت</span></div>
+</div>
+<!-- 2 but the shop is dying -->
+<div class="scene" data-s="{{ومع ذلك}}" data-e="{{والسبب}}">
+  <div class="i" style="top:470px" data-in="{{ومع ذلك|0.05}}" data-a="scale"><img class="icon3d lg" id="ic_shop" src="img3d/shop.png"></div>
+  <div class="i h1 r" style="top:900px;font-size:100px" data-in="{{يموت}}" data-a="stamp">...قد يكون يموت</div>
+</div>
+<!-- 3 the hidden number -->
+<div class="scene" data-s="{{والسبب}}" data-e="{{السنة الماضية}}">
+  <div class="i" style="top:450px" data-in="{{والسبب|0.05}}" data-a="scale"><img class="icon3d lg" id="ic_think" src="img3d/thinking.png"></div>
+  <div class="i h1" style="top:880px" data-in="{{رقم لا}}">رقمٌ <span class="o">لا ينظر إليه أحد</span></div>
+</div>
+<!-- 4 last year: 2,000 x $50 -->
+<div class="scene" data-s="{{السنة الماضية}}" data-e="{{هذه السنة رفعت}}">
+  <div class="i" style="top:380px" data-in="{{السنة الماضية|0.05}}"><span class="pill p-gold">السنة الماضية</span></div>
+  <div class="i big eq" style="top:590px;font-size:130px" data-in="{{ألفا فاتورة}}">2,000 <span style="font-family:Cairo;font-size:70px;color:var(--muted)">فاتورة/شهر</span></div>
+  <div class="i big eq g" style="top:780px;font-size:130px" data-in="{{بخمسين}}">× $50</div>
+  <div class="i big eq" style="top:990px;font-size:150px" data-in="{{يعني مئة}}" data-a="scale">= $100,000</div>
+</div>
+<!-- 5 price +10% -->
+<div class="scene" data-s="{{هذه السنة رفعت}}" data-e="{{والمبيعات؟}}">
+  <div class="i h1" style="top:400px" data-in="{{هذه السنة رفعت|0.05}}">رفعتَ السعر</div>
+  <div class="i" style="top:0;left:0;right:0" data-in="{{هذه السنة رفعت|0.05}}"><div class="tag" id="tag" style="top:620px">$50</div></div>
+  <div class="i" style="top:960px" data-in="{{عشرة بالمئة}}" data-a="stamp"><span class="pill p-red eq">+10%</span></div>
+</div>
+<!-- 6 sales +2.3% happy -->
+<div class="scene" data-s="{{والمبيعات؟}}" data-e="{{لكن انظر}}">
+  <div class="lab" style="top:460px;opacity:1">والمبيعات؟</div>
+  <div class="mega gr" style="top:600px"><span id="sales6">$100,000</span></div>
+  <div class="i" style="top:860px" data-in="{{زادت اثنين}}" data-a="stamp"><span class="pill p-gr eq">+2.3%</span></div>
+  <div class="i" style="top:1030px" data-in="{{وأنت فرحان}}" data-a="scale"><img class="icon3d" src="img3d/money-mouth.png"></div>
+</div>
+<!-- 7 the queue shrinks -->
+<div class="scene" data-s="{{لكن انظر}}" data-e="{{بعد سنة}}">
+  <div class="i h1" style="top:400px" data-in="{{لكن انظر|0.05}}">انظر إلى <span class="o">الطابور</span></div>
+  <div class="i" style="top:0;left:0;right:0" data-in="{{لكن انظر|0.05}}"><div class="queue" id="queue"></div></div>
+  <div class="i" style="top:1100px" data-in="{{كل شهر}}"><span class="pill p-gold" id="month">شهر 1</span></div>
+</div>
+<!-- 8 1,860 invoices, -140 -->
+<div class="scene" data-s="{{بعد سنة}}" data-e="{{وهذه معلومة}}">
+  <div class="i" style="top:380px" data-in="{{بعد سنة|0.05}}"><span class="pill p-gold">بعد سنة</span></div>
+  <div class="lab" style="top:600px;opacity:1">عدد الفواتير في الشهر</div>
+  <div class="mega r" style="top:700px"><span id="inv8">2,000</span></div>
+  <div class="i" style="top:980px" data-in="{{مئة وأربعون أقل}}" data-a="stamp"><span class="pill p-red">−140 كل شهر</span></div>
+  <div class="i h2 m" style="top:1150px" data-in="{{ولم يرجعوا}}">...ولم يرجعوا</div>
+</div>
+<!-- 9 insider: the 9% rule -->
+<div class="scene" data-s="{{وهذه معلومة}}" data-e="{{وتلك الفواتير}}">
+  <div class="i" style="top:330px" data-in="{{وهذه معلومة|0.05}}"><span class="pill p-or">💡 معلومة لا يحسبها أحد</span></div>
+  <div class="i h1" style="top:520px" data-in="{{إذا رفعت السعر}}">رفعت السعر <span class="num o">10%</span>؟</div>
+  <div class="i h2" style="top:680px" data-in="{{فأقصى ما}}">أقصى خسارة تتحمّلها: <span class="num g">9%</span></div>
+  <div class="i" style="top:0;left:0;right:0" data-in="{{فأقصى ما|0.4}}">
+    <div class="gauge"><div class="gfill" id="gfill"></div></div>
+    <div class="glim" id="glim"></div>
+    <div class="gl g" id="glimL">الحد <span class="num">9%</span></div>
+    <div class="gl o" id="gyouL" style="opacity:0">أنت <span class="num" id="gyou">0%</span></div>
+  </div>
+  <div class="i h1 r" style="top:1170px" data-in="{{على الحافة}}" data-a="stamp">⚠ على الحافة</div>
+</div>
+<!-- 10 lost money -->
+<div class="scene" data-s="{{وتلك الفواتير}}" data-e="{{ولا تستطيع}}">
+  <div class="i" style="top:380px" data-in="{{وتلك الفواتير|0.05}}" data-a="scale"><img class="icon3d lg" id="wings" src="img3d/money-wings.png"></div>
+  <div class="i big num r" style="top:800px;font-size:180px" data-in="{{أكثر من تسعين}}" data-a="stamp"><span id="lost">$0</span></div>
+  <div class="i h2" style="top:1020px" data-in="{{في السنة}}">كل سنة... <span class="g">بصمت</span></div>
+</div>
+<!-- 11 can't raise every year -->
+<div class="scene" data-s="{{ولا تستطيع}}" data-e="{{ارجع للسعر}}">
+  <div class="i" style="top:0;left:0;right:0" data-in="{{ولا تستطيع|0.05}}"><div class="tag" style="top:480px">$55</div></div>
+  <div class="i h2" style="top:850px;font-size:70px" data-in="{{ولا تستطيع|0.3}}">لا تستطيع رفعه <span class="o">كل سنة</span></div>
+</div>
+<!-- 12 back to old price: 1,860 x $50 = $93,000 -->
+<div class="scene" data-s="{{ارجع للسعر}}" data-e="{{وهذا يحدث}}">
+  <div class="i" style="top:380px" data-in="{{ارجع للسعر|0.05}}"><span class="pill p-gold">بالسعر القديم</span></div>
+  <div class="i big eq" style="top:600px;font-size:130px" data-in="{{وستون ضرب}}">1,860 × <span class="g">$50</span></div>
+  <div class="i big eq r" style="top:820px;font-size:160px" data-in="{{ثلاثة وتسعون}}" data-a="scale">= $93,000</div>
+  <div class="i" style="top:1060px" data-in="{{تسقط}}" data-a="stamp"><span class="pill p-red eq">−7%</span></div>
+</div>
+<!-- 13 data: 2 million small businesses -->
+<div class="scene" data-s="{{وهذا يحدث}}" data-e="{{الخطأ؟}}">
+  <div class="i" style="top:300px" data-in="{{وهذا يحدث|0.05}}"><span class="pill p-gold">بيانات مليوني مشروع صغير</span></div>
+  <div class="i" style="top:470px;left:70px;right:70px" data-in="{{وهذا يحدث|0.3}}">
+    <div class="card" style="background:#f4f1ea;color:#15151a;padding:10px 46px">
+      <div class="drow" id="dr1" style="border-top:0"><span>المبيعات</span><span class="num" style="color:#1f9d63">▲ +1.6%</span></div>
+      <div class="drow" id="dr2"><span>متوسط الفاتورة</span><span class="num" style="color:#1f9d63">▲ +3.3%</span></div>
+      <div class="drow" id="dr3"><span>عدد العمليات</span><span class="num" style="color:#d23f36">▼ −1.7%</span></div>
+    </div>
+  </div>
+  <div class="i" style="top:1150px" data-in="{{النمو من}}" data-a="stamp"><span class="pill p-red" style="font-size:52px">النمو من الأسعار... لا من الناس</span></div>
+</div>
+<!-- 14 the mistake -->
+<div class="scene" data-s="{{الخطأ؟}}" data-e="{{كل أسبوع}}">
+  <div class="i h1 o" style="top:380px;font-size:120px" data-in="{{الخطأ؟|0.05}}" data-a="stamp">الخطأ؟</div>
+  <div class="i" style="top:640px" data-in="{{رقم واحد}}" data-a="scale"><img class="icon3d lg" id="zz" src="img3d/sleeping.png"></div>
+  <div class="i h1" style="top:1040px" data-in="{{رقم واحد}}">رقم واحد... <span class="r">وتنام</span></div>
+</div>
+<!-- 15 three numbers every week -->
+<div class="scene" data-s="{{كل أسبوع}}" data-e="{{نزل عدد}}">
+  <div class="i h1" style="top:400px" data-in="{{كل أسبوع|0.05}}">كل أسبوع: <span class="g">3 أرقام</span></div>
+  <div class="mini" id="m1" style="right:70px"><div class="lb gr">المبيعات</div><svg width="230" height="200"><polyline points="10,160 60,140 110,120 160,90 220,60" fill="none" stroke="#4CC38A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mini" id="m2" style="right:395px"><div class="lb r">عدد الفواتير</div><svg width="230" height="200"><polyline points="10,50 60,70 110,95 160,125 220,160" fill="none" stroke="#E5534B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="mini" id="m3" style="right:720px"><div class="lb g">متوسط الفاتورة</div><svg width="230" height="200"><polyline points="10,165 60,145 110,115 160,80 220,45" fill="none" stroke="#D9AE5B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<!-- 16 invoices down 2 months? ask why -->
+<div class="scene" data-s="{{نزل عدد}}" data-e="{{وانتبه}}">
+  <div class="i" style="top:380px" data-in="{{نزل عدد|0.05}}" data-a="scale"><img class="icon3d" src="img3d/chart-down.png"></div>
+  <div class="i h1" style="top:650px" data-in="{{نزل عدد|0.2}}">الفواتير نزلت <span class="r">شهرين</span>؟</div>
+  <div class="i" style="top:850px" data-in="{{اسأل لماذا}}" data-a="stamp"><span class="pill p-or">اسأل: لماذا؟</span></div>
+  <div class="i h2 m" style="top:1040px" data-in="{{قبل أن ترفع}}">...قبل أن ترفع السعر مرة أخرى</div>
+</div>
+<!-- 17 bigger invoice: excellent vs alarm -->
+<div class="scene" data-s="{{وانتبه}}" data-e="{{عدد فواتيرك هذا}}">
+  <div class="i h1" style="top:360px" data-in="{{وانتبه|0.05}}">فاتورة <span class="g">أكبر</span>؟</div>
+  <div class="wrow" id="w1" style="top:590px;background:rgba(76,195,138,.12);border:3px solid var(--green)"><span>الزبون يشتري أكثر</span><span class="pill p-gr" id="ok" style="opacity:0;font-size:48px">ممتاز ✓</span></div>
+  <div class="wrow" id="w2" style="top:880px;background:rgba(229,83,75,.12);border:3px solid var(--red)"><span>السعر أغلى... والناس أقل</span><span class="pill p-red" id="al" style="opacity:0;font-size:48px">إنذار ⚠</span></div>
+</div>
+<!-- 18 CTA -->
+<div class="scene" data-s="{{عدد فواتيرك هذا}}" data-e="__VEND_PLUS__">
+  <div class="i h2" style="top:420px" data-in="{{عدد فواتيرك هذا|0.05}}">عدد فواتيرك هذا الشهر...</div>
+  <div class="i h1 o" style="top:600px;font-size:130px" data-in="{{أكثر أم}}" data-a="stamp">أكثر أم أقل؟</div>
+  <div class="i" style="top:950px" data-in="{{اكتبها}}"><span class="pill p-or">اكتبها في التعليقات 👇</span></div>
+</div>
+<div class="scene" data-s="__VEND_PLUS__" data-e="__TOTAL__">
+  <div class="i" style="top:760px" data-in="__VEND_PLUS1__" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:890px" data-in="__VEND_PLUS2__"><div class="rule"></div></div>
+  <div class="i small" style="top:940px" data-in="__VEND_PLUS3__">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const VEND=__VEND__;
+const TOTAL = window.TOTAL = +(VEND+5.5).toFixed(2);
+document.querySelectorAll('[data-s],[data-e],[data-in]').forEach(el=>{for(const k of ['s','e','in']){const v=el.dataset[k];if(v&&v.startsWith('__')){
+  el.dataset[k]={'__VEND_PLUS__':VEND+0.4,'__VEND_PLUS1__':VEND+0.6,'__VEND_PLUS2__':VEND+1.1,'__VEND_PLUS3__':VEND+1.5,'__TOTAL__':TOTAL+1}[v];}}});
+const WORDS = __WORDS__;
+const CAP_OFF = [[VEND,TOTAL+1]];
+const T={die:{{يموت}},p55:{{إلى خمسة}},sales:{{زادت اثنين}},queue:{{كل شهر}},year:{{بعد سنة}},cnt:{{بعد سنة|0.9}},n140:{{مئة وأربعون أقل}},
+ you7:{{أنت خسرت}},edge:{{على الحافة}},lost:{{أكثر من تسعين}},fall:{{تسقط}},d1:{{المبيعات زادت}},d2:{{والفاتورة زادت}},d3:{{لكن عدد العمليات}},
+ w1:{{المبيعات، عدد}},w2:{{عدد الفواتير،}},w3:{{متوسط الفاتورة}},ok:{{ممتاز}},prc:{{لأن السعر}},al:{{إنذار}},warn:{{وانتبه}}};
+const FLASH_AT=[T.die,T.n140,T.edge,T.fall,T.d3,T.al], SHAKE_AT=[T.die,T.n140,T.edge,T.fall,T.al];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),E=(t,a,b)=>clamp((t-a)/(b-a),0,1),easeOut=x=>1-Math.pow(1-x,3),lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=n=>Math.round(n).toLocaleString('en-US'),$=id=>document.getElementById(id);
+function float(id,t,amp=10,speed=2){const el=$(id);if(el)el.style.transform=`translateY(${Math.sin(t*speed)*amp}px)`;}
+const person=c=>`<svg width="150" height="210" viewBox="0 0 86 118"><circle cx="43" cy="26" r="20" fill="#e9c9a8"/><path d="M8 118c0-34 14-62 35-62s35 28 35 62z" fill="${c}"/></svg>`;
+const qc=['#F28C28','#4CC38A','#5b8def','#D9AE5B','#E5534B','#c77dff','#4CC38A','#F28C28'];
+$('queue').innerHTML=qc.map((c,i)=>`<div id="q${i}" style="left:${i*118}px">${person(c)}</div>`).join('');
+const leave=[7,2,5];
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){const tin=+el.dataset.in,a=el.dataset.a||'up';
+  if(tin<=0){el.style.opacity=1;el.style.transform='none';return;}
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p);el.style.transform=tr;}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=(sc.s<=0?1:E(t,sc.s,sc.s+0.35))*(1-E(t,sc.e-0.35,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  ['ic_shop','ic_think','wings','zz'].forEach(id=>float(id,t));
+  $('tag').textContent=t>=T.p55?'$55':'$50';
+  $('tag').style.transform=`scale(${1+0.18*Math.max(0,1-Math.abs(t-T.p55)*3)})`;
+  $('sales6').textContent='$'+fmt(lerp(100000,102300,easeOut(E(t,T.sales,T.sales+0.8))));
+  $('month').textContent='شهر '+Math.max(1,Math.min(12,Math.floor(1+11*E(t,T.queue,T.year))));
+  leave.forEach((qi,k)=>{const lt=lerp(T.queue+0.4,T.year-0.8,k/(leave.length-1));const p=E(t,lt,lt+0.8);$('q'+qi).style.opacity=1-p;$('q'+qi).style.transform=`translateX(${-200*easeOut(p)}px)`;});
+  $('inv8').textContent=fmt(lerp(2000,1860,easeOut(E(t,T.cnt,T.cnt+1.2))));
+  const W=860,you=7/12*easeOut(E(t,T.you7,T.you7+1.0)),gx=110+W*(1-9/12);
+  $('gfill').style.width=(you*100)+'%';$('glim').style.left=gx+'px';$('glimL').style.left=(gx-200)+'px';
+  $('gyouL').style.opacity=E(t,T.you7,T.you7+0.3);$('gyou').textContent=Math.round(you*12)+'%';$('gyouL').style.left=(110+W*(1-you)+20)+'px';
+  $('lost').textContent='$'+fmt(lerp(0,92400,easeOut(E(t,T.lost,T.lost+1.4))));
+  [['dr1',T.d1],['dr2',T.d2],['dr3',T.d3]].forEach(([id,a])=>{const p=easeOut(E(t,a,a+0.4));$(id).style.opacity=p;$(id).style.transform=`translateX(${(1-p)*-40}px)`;});
+  [['m1',T.w1],['m2',T.w2],['m3',T.w3]].forEach(([id,a])=>{const p=easeOut(E(t,a,a+0.4));$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*30}px)`;});
+  $('w1').style.opacity=easeOut(E(t,T.warn+0.8,T.warn+1.2));$('ok').style.opacity=E(t,T.ok,T.ok+0.3);
+  $('w2').style.opacity=easeOut(E(t,T.prc,T.prc+0.4));$('al').style.opacity=E(t,T.al,T.al+0.2);
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  const cap=$('cap'),w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08),off=CAP_OFF.some(r=>t>=r[0]&&t<r[1]);
+  if(w&&!off){if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:]+$/,'');}
+    cap.style.opacity=1;cap.style.transform=`translateX(-50%) scale(${0.85+0.15*easeOut(E(t,w[0],w[0]+0.12))})`;}else cap.style.opacity=0;
+};
+render(0);
+</script>
+</body>
+</html>
