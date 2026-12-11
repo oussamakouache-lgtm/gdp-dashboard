@@ -55,6 +55,27 @@ Therefore every new video must follow these rules:
    enough. Next test: open on **real footage from the user's factory** (machine running, with its
    sound) + big hook text in the first 0.5 s, 35–45 s long; later test a dialect/human voice.
 
+## DEFAULT VISUAL STYLE — "living world" (user rule, 2026-12-11: use it for ALL videos)
+The user rejected the dark motion-graphics look as unattractive and gave a reference (bright cartoon
+explainer: a shop with shelves, queue of customers, live scoreboards). Every video now uses this style;
+start from `assets/world-template.html` (feasibility-study example):
+- **One bright continuous world:** sky gradient + drifting clouds, grey city skyline, grey ground strip
+  (y≥1500). One central place that stays all video (factory, shop, workshop, office) drawn as flat
+  vector, with little people (head circle + rounded body, varied colours) that appear/leave, machines
+  in windows, smoke, etc. The place reacts to the story (greys out on a crisis, fills with workers).
+- **Dark scoreboards at the top** (`.sb`): small label, big Montserrat number counting live
+  (`seq()`), green ▲ / red ▼ and green/red border; 1–3 boards; a dark tag above them («الخطة»،
+  «الواقع»، «هالسنة»). Hide boards that are not needed (display none).
+- **Pills** (`.pill` red/green/white/dark) next to the place for short facts: «إنذار»، «شهر 3»،
+  equations «2,000 × 50 = 100,000»، «الدفع بعد 90 يوماً». One or two at a time.
+- **Second half camera move:** the place shrinks onto the ground (world scale ≈0.45) and a white
+  info card (`.card`, yellow variant for the rule/CTA) appears at the top with rows that appear one by
+  one (`.crow` green/red with ✓ ▲ ▼), then a red conclusion pill.
+- **Captions:** one big word (≈120 px, white with thick black stroke) centred in the ground strip, timed
+  from ElevenLabs word timestamps or `align_voice.py`.
+- Small «حالة افتراضية للتوضيح» on the ground for the first seconds; KOUACHE GROUP small at top;
+  dark logo outro at the end. One idea at a time still applies (see feedback note).
+
 ## Storytelling rules: suspense + something new (user feedback, 2026-11-29)
 The user found the stories predictable and without new information. Every script must pass this:
 1. **Open loop in the first line.** State a paradox or a result whose cause is hidden, and answer it
