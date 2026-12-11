@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Feasibility</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+#bg{background:radial-gradient(1000px 900px at 50% 40%, rgba(242,140,40,.24), transparent 70%), linear-gradient(180deg,#16161b,#0b0b0d)!important}
+.ic{width:340px;height:340px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.ic.sm{width:220px;height:220px}
+.doc{width:520px;margin:0 auto;background:#f4f1ea;border-radius:26px;padding:40px 36px;color:#222;box-shadow:0 30px 70px rgba(0,0,0,.6);text-align:right}
+.doc .t{font-size:44px;font-weight:900;margin-bottom:18px}
+.doc .ln{height:16px;border-radius:8px;background:#d9d4c8;margin:14px 0}
+.stamp{display:inline-block;border:8px solid #E5534B;color:#E5534B;font-size:92px;font-weight:900;padding:6px 40px;border-radius:24px;transform:rotate(-8deg)}
+.months{display:flex;justify-content:center;gap:26px}
+.mo{width:200px;height:220px;border-radius:26px;background:#1d1d22;border:3px solid #2e2e36;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.mo .n{font-family:Montserrat;font-weight:800;font-size:110px;color:#F4F1EA;line-height:1}
+.mo .l{font-size:34px;color:#9a958c}
+.bar6{height:110px;border-radius:22px;background:#26262c;overflow:hidden;direction:ltr;display:flex}
+.rule{height:4px;width:320px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+.goldcard{background:linear-gradient(180deg,rgba(217,174,91,.18),rgba(28,28,34,.95));border:4px solid #D9AE5B;border-radius:36px;padding:40px;display:flex;align-items:center;gap:30px}
+.goldcard img{width:170px;height:170px}
+.bubble{display:inline-block;background:#fff;color:#111;border-radius:40px 40px 40px 8px;padding:24px 50px;font-size:60px;font-weight:900}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- 1 hook 0-6.1 -->
+<div class="scene" data-s="0" data-e="6.1">
+  <div class="i big num o" style="top:300px;font-size:180px" data-in="0">$3,000</div>
+  <div class="i h2" style="top:520px" data-in="0">لدراسة جدوى</div>
+  <div class="i" style="top:700px" data-in="3.5"><img class="ic" src="img3d/chart-up.png"></div>
+  <div class="i h2 gr" style="top:1080px" data-in="3.6">ربح من الشهر الرابع</div>
+</div>
+
+<!-- 2 month 4 6.1-9.6 -->
+<div class="scene" data-s="6.1" data-e="9.6">
+  <div class="i h2 m" style="top:420px" data-in="6.2">الشهر الرابع...</div>
+  <div class="i" style="top:640px" data-in="7.6" data-a="stamp"><span class="stamp">كاد يُغلق</span></div>
+</div>
+
+<!-- 3 twist 9.6-12.5 -->
+<div class="scene" data-s="9.6" data-e="12.5">
+  <div class="i" style="top:380px" data-in="9.7"><img class="ic" src="img3d/thinking.png"></div>
+  <div class="i h1" style="top:780px" data-in="10.6">والدراسة <span class="o">لم تكن كاذبة</span></div>
+</div>
+
+<!-- 4 samir 12.5-18.8 -->
+<div class="scene" data-s="12.5" data-e="18.8">
+  <div class="i" style="top:330px" data-in="12.6"><img class="ic" src="img3d/factory.png"></div>
+  <div class="i big num g" style="top:720px;font-size:140px" data-in="13.5">$1,000,000</div>
+  <div class="i h3" style="top:920px" data-in="16">السوق موجود ✓ &nbsp; الماكينات ممتازة ✓</div>
+</div>
+
+<!-- 5 months 18.8-25.4 -->
+<div class="scene" data-s="18.8" data-e="25.4">
+  <div class="i h2 m" style="top:380px" data-in="18.9">لكن...</div>
+  <div class="i" style="top:560px" data-in="19.6"><div class="months"><div class="mo" id="m1"><div class="n">1</div><div class="l">شهر</div></div><div class="mo" id="m2"><div class="n">2</div><div class="l">شهر</div></div><div class="mo" id="m3"><div class="n">3</div><div class="l">شهر</div></div></div></div>
+  <div class="i h2 r" style="top:900px" data-in="23.3">ولا طلبية تغطي الأجور</div>
+</div>
+
+<!-- 6 surprise 25.4-32 -->
+<div class="scene" data-s="25.4" data-e="32">
+  <div class="i h3 m" style="top:360px" data-in="25.5">المفاجأة...</div>
+  <div class="i" style="top:470px" data-in="27.2"><img class="ic" src="img3d/money-wings.png"></div>
+  <div class="i h2" style="top:860px" data-in="27.2">الزبائن الكبار يدفعون بعد</div>
+  <div class="i h1 o" style="top:980px;font-size:150px" data-in="30.4" data-a="stamp"><span class="num">90</span> يوماً</div>
+</div>
+
+<!-- 7 missing line 32-36 -->
+<div class="scene" data-s="32" data-e="36">
+  <div class="i h2 m" style="top:440px" data-in="32.1">المشكلة لم تكن في الأرقام...</div>
+  <div class="i" style="top:620px" data-in="34.2"><div class="doc"><div class="t">دراسة الجدوى</div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="background:transparent;border:4px dashed #E5534B;height:44px"></div><div class="ln" style="width:65%"></div></div></div>
+  <div class="i h2 o" style="top:1100px" data-in="34.4">بل في سطرٍ غائب</div>
+</div>
+
+<!-- 8 insider fact 36-46.3 -->
+<div class="scene" data-s="36" data-e="46.3">
+  <div class="i" style="top:330px" data-in="36.1"><span class="badge b-gold" style="font-size:40px">من تجربتنا في تأسيس المصانع</span></div>
+  <div class="i" style="top:470px" data-in="38.5"><img class="ic sm" src="img3d/hourglass.png"></div>
+  <div class="i h1 r" style="top:720px;font-size:170px" data-in="40.5" data-a="stamp"><span class="num">6</span> أشهر</div>
+  <div class="i h2" style="top:960px" data-in="41.6">بلا دخل يغطي التكاليف</div>
+  <div class="i h3 r" style="top:1080px" data-in="43.7">وأحياناً... بلا مبيعات أصلاً</div>
+</div>
+
+<!-- 9 study ignored 46.3-49.4 -->
+<div class="scene" data-s="46.3" data-e="49.4">
+  <div class="i" style="top:420px" data-in="46.4"><img class="ic" src="img3d/cross.png"></div>
+  <div class="i h2" style="top:820px" data-in="46.5">والدراسة لم تحسب لها حساباً</div>
+</div>
+
+<!-- 10 rule 49.4-60.5 -->
+<div class="scene" data-s="49.4" data-e="60.5">
+  <div class="i h1 g" style="top:330px" data-in="49.5">قاعدتنا</div>
+  <div class="i h3 m" style="top:470px" data-in="50.2">قبل تشغيل أي مصنع</div>
+  <div class="i" style="top:640px;left:100px;right:100px" data-in="52.7"><div class="goldcard"><img src="img3d/coin.png"><div style="text-align:right"><div class="h2"><span class="num g">12</span> شهراً احتياطي</div><div class="h3 m">يغطي أجور العمال على الأقل</div></div></div></div>
+  <div class="i" style="top:960px;left:100px;right:100px" data-in="57.4"><div class="goldcard"><img src="img3d/wood.png"><div style="text-align:right"><div class="h2"><span class="num g">6</span> أشهر مواد أولية</div></div></div></div>
+</div>
+
+<!-- 11 lesson 60.5-66.2 -->
+<div class="scene" data-s="60.5" data-e="66.2">
+  <div class="i h2 m" style="top:460px" data-in="60.6">المصنع لا يموت لأنه لا يربح...</div>
+  <div class="i h1 o" style="top:640px" data-in="63" data-a="scale">بل لأن المال نفد<br>قبل أن يصل الربح</div>
+</div>
+
+<!-- 12 CTA 66.2-72.3 -->
+<div class="scene" data-s="66.2" data-e="72.3">
+  <div class="i h1" style="top:420px" data-in="66.3">وأنت؟</div>
+  <div class="i h2" style="top:580px" data-in="67.2">هل تعرف مشروعاً أُغلق في سنته الأولى؟</div>
+  <div class="i" style="top:900px" data-in="70.2" data-a="stamp"><span class="bubble">اكتب قصته 👇</span></div>
+</div>
+
+<!-- outro 72.3-77 -->
+<div class="scene" data-s="72.3" data-e="77">
+  <div class="i h3 g" style="top:640px" data-in="72.4">لا تبدأ مصنعاً بلا احتياطي.</div>
+  <div class="i" style="top:820px" data-in="72.8" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:950px" data-in="73.2"><div class="rule"></div></div>
+  <div class="i small" style="top:1000px" data-in="73.6">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const TOTAL = window.TOTAL = 77;
+const WORDS = [[0.0, 0.32, "دفع"], [0.4, 0.8, "ثلاثة"], [0.88, 1.2, "آلاف"], [1.28, 1.76, "دولار"], [1.84, 2.4, "لدراسة"], [2.48, 3.44, "جدوى..."], [3.6, 3.84, "قالت"], [3.88, 4.08, "إنه"], [4.16, 4.64, "سيربح"], [4.72, 4.88, "من"], [4.92, 5.2, "الشهر"], [5.28, 5.96, "الرابع."], [6.16, 6.32, "وفي"], [6.4, 6.64, "الشهر"], [6.72, 7.6, "الرابع..."], [7.64, 7.92, "كاد"], [8.0, 8.16, "أن"], [8.2, 8.64, "يُغلق"], [8.72, 9.28, "مصنعه."], [9.68, 10.48, "والغريب؟"], [10.64, 11.12, "الدراسة"], [11.2, 11.36, "لم"], [11.52, 11.68, "تكن"], [11.72, 12.24, "كاذبة."], [12.64, 12.96, "سمير"], [13.08, 13.52, "استثمر"], [13.6, 14.08, "مليون"], [14.16, 14.48, "دولار"], [14.56, 14.72, "في"], [14.8, 15.12, "مصنع"], [15.2, 15.84, "أثاث."], [16.0, 16.4, "السوق"], [16.48, 17.12, "موجود،"], [17.2, 17.76, "والماكينات"], [17.84, 18.48, "ممتازة."], [18.88, 19.28, "لكن"], [19.52, 19.72, "مرّ"], [19.76, 20.08, "الشهر"], [20.2, 20.96, "الأول..."], [21.08, 22.08, "والثاني..."], [22.2, 23.12, "والثالث..."], [23.28, 23.44, "ولا"], [23.52, 24.08, "طلبية"], [24.16, 24.56, "تغطي"], [24.68, 25.12, "الأجور."], [25.52, 25.76, "ثم"], [25.8, 26.08, "جاءت"], [26.2, 27.12, "المفاجأة:"], [27.2, 27.68, "الزبائن"], [27.76, 28.24, "الكبار"], [28.4, 28.56, "لا"], [28.64, 29.04, "يدفعون"], [29.12, 29.28, "عند"], [29.32, 30.16, "التسليم،"], [30.24, 30.32, "بل"], [30.4, 30.56, "بعد"], [30.64, 31.2, "تسعين"], [31.28, 31.76, "يوماً."], [32.16, 32.72, "المشكلة"], [32.8, 32.88, "لم"], [32.96, 33.2, "تكن"], [33.24, 33.28, "في"], [33.36, 34.24, "الأرقام..."], [34.28, 34.32, "بل"], [34.4, 34.56, "في"], [34.64, 35.04, "سطر"], [35.12, 35.68, "غائب."], [36.16, 36.32, "من"], [36.4, 36.96, "تجربتنا"], [37.04, 37.12, "في"], [37.32, 37.52, "تأسيس"], [37.64, 38.48, "المصانع:"], [38.56, 38.96, "المصنع"], [39.04, 39.44, "الجديد"], [39.52, 39.84, "يعيش"], [39.92, 40.48, "عادةً"], [40.56, 40.96, "ستة"], [41.04, 41.44, "أشهر"], [41.6, 41.84, "بلا"], [41.92, 42.24, "دخل"], [42.32, 42.64, "يغطي"], [42.72, 43.68, "تكاليفه..."], [43.72, 44.32, "وأحياناً"], [44.56, 44.72, "بلا"], [44.8, 45.28, "مبيعات"], [45.44, 46.24, "أصلاً."], [46.32, 46.88, "والدراسة"], [46.96, 47.12, "لم"], [47.2, 47.52, "تحسب"], [47.6, 48.0, "لهذه"], [48.04, 48.4, "الأشهر"], [48.6, 49.36, "حساباً."], [49.44, 49.92, "لذلك"], [50.08, 50.72, "قاعدتنا"], [50.84, 50.96, "قبل"], [51.04, 51.44, "تشغيل"], [51.6, 51.84, "أي"], [51.92, 52.64, "مصنع:"], [52.76, 53.44, "احتياطيٌّ"], [53.56, 53.84, "يكفي"], [53.92, 54.4, "سنة"], [54.48, 55.12, "كاملة،"], [55.2, 55.52, "يغطي"], [55.6, 55.84, "أجور"], [55.92, 56.4, "العمال"], [56.52, 56.64, "على"], [56.72, 57.36, "الأقل..."], [57.48, 57.84, "ومواد"], [57.92, 58.56, "أولية"], [58.64, 59.04, "تكفي"], [59.12, 59.52, "ستة"], [59.64, 60.4, "أشهر."], [60.52, 60.88, "المصنع"], [60.96, 61.12, "لا"], [61.24, 61.52, "يموت"], [61.6, 62.0, "لأنه"], [62.08, 62.16, "لا"], [62.28, 62.96, "يربح..."], [63.0, 63.04, "بل"], [63.12, 63.44, "لأن"], [63.56, 63.92, "المال"], [64.0, 64.4, "نفد"], [64.56, 64.88, "قبل"], [64.96, 65.04, "أن"], [65.12, 65.36, "يصل"], [65.44, 65.92, "الربح."], [66.32, 67.12, "وأنت..."], [67.2, 67.28, "هل"], [67.36, 67.68, "تعرف"], [67.8, 68.32, "مشروعاً"], [68.4, 68.8, "أُغلق"], [68.88, 68.96, "في"], [69.04, 69.36, "سنته"], [69.44, 70.24, "الأولى؟"], [70.28, 70.56, "اكتب"], [70.68, 71.04, "قصته"], [71.12, 71.16, "في"], [71.2, 72.16, "التعليقات."]];
+const CAP_OFF = [[72.2,99]];
+const FLASH_AT = [7.6, 30.4, 40.5];
+const SHAKE_AT = [7.6, 40.5];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const $=id=>document.getElementById(id);
+const fade=(id,t,a,b)=>{const el=$(id);const o=easeOut(E(t,a,a+0.4))*(b?1-E(t,b-0.3,b):1);el.style.opacity=o;el.style.transform=`translateY(${(1-easeOut(E(t,a,a+0.4)))*24}px)`};
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in,a=el.dataset.a||'up',tout=el.dataset.out?+el.dataset.out:null;
+  if(tin<=0){el.style.opacity=tout?1-E(t,tout-0.35,tout):1;el.style.transform='none';return;}
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.5));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p)*(tout?1-E(t,tout-0.35,tout):1);el.style.transform=tr;
+}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=(sc.s<=0?1:E(t,sc.s,sc.s+0.3))*(1-E(t,sc.e-0.35,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  const cap=$('cap'); const w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08); const off=CAP_OFF.some(r=>t>=r[0]&&t<r[1]);
+  if(w&&!off){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.12); cap.style.opacity=1; cap.style.transform=`translateX(-50%) scale(${0.85+0.15*easeOut(p)})`; }
+  else cap.style.opacity=0;
+  fade('m1',t,19.7); fade('m2',t,21.0); fade('m3',t,22.1);
+  [['m1',19.7],['m2',21.0],['m3',22.1]].forEach(([id,a])=>{$(id).style.borderColor=t>23.3?'var(--red)':'#2e2e36';});
+};
+render(0);
+</script>
+</body>
+</html>
