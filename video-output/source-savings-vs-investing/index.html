@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache Invest</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+.duo{position:absolute;left:80px;right:80px;display:flex;gap:30px}
+.duo>div{flex:1;text-align:center;border-radius:28px;padding:30px 16px;background:rgba(23,23,27,.92);border:2px solid var(--line)}
+.duo .nm{font-size:50px;font-weight:800;margin-top:8px}
+.av{display:flex;justify-content:center}
+.amine{border-color:#5aa9e6!important} .riad{border-color:var(--gold)!important}
+.ic{font-size:110px;line-height:1.2}
+.ppbar{height:110px;border-radius:18px;background:#222228;overflow:hidden;position:relative;direction:ltr}
+.ppfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4f97d4,#5aa9e6)}
+.ppcut{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(229,83,75,.85) 0 14px,rgba(229,83,75,.45) 14px 28px)}
+.asset{display:flex;align-items:center;gap:26px;border-radius:24px;padding:22px 30px;background:rgba(23,23,27,.94);border:2px solid var(--line);margin:22px 0;font-size:44px;font-weight:700}
+.asset .e{font-size:64px}
+.asset .st{margin-right:auto;font-size:40px}
+.chartbox{position:absolute;left:60px;right:60px;border-radius:28px;background:rgba(23,23,27,.94);border:2px solid var(--line);padding:20px 10px}
+.chartbox svg{display:block;width:100%;height:auto;direction:ltr}
+.disc{position:absolute;left:0;right:0;text-align:center;font-size:28px;color:var(--muted)}
+.stairs{display:flex;align-items:flex-end;justify-content:center;gap:16px;height:300px}
+.stairs>div{width:280px;border-radius:20px 20px 6px 6px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+
+<!-- S1 0-7.1 -->
+<div class="scene" data-s="0" data-e="7.1">
+  <div class="duo i" style="top:430px" data-in="0">
+    <div class="amine"><div class="av" id="avA1"></div><div class="nm" style="color:#8cc6f0">أمين</div></div>
+    <div class="riad"><div class="av" id="avR1"></div><div class="nm g">رياض</div></div>
+  </div>
+  <div class="i h3" style="top:820px" data-in="1.3">صديقان · نفس الراتب</div>
+  <div class="i h2 o" style="top:940px" data-in="4.5">نفس الحلم: <span class="g">حياة مريحة</span></div>
+</div>
+
+<!-- S2 7.1-11.4 -->
+<div class="scene" data-s="7.1" data-e="11.4">
+  <div class="i h3 m" style="top:430px" data-in="7.2">كلٌّ منهما يقتطع كل شهر</div>
+  <div class="i big num g" style="top:540px" data-in="7.6" data-a="scale">$500</div>
+  <div class="i p m" style="top:740px" data-in="9.2">من الراتب · كل شهر · لعشر سنوات</div>
+</div>
+
+<!-- S3 11.4-21.9 -->
+<div class="scene" data-s="11.4" data-e="21.9">
+  <div class="duo" style="top:400px">
+    <div class="amine i" style="position:relative;left:auto;right:auto" data-in="11.5"><div class="nm" style="color:#8cc6f0">أمين</div><div class="ic">🏦</div><div class="h3">حساب جاري</div><div class="ic" id="zz" style="font-size:80px">💤</div></div>
+    <div class="riad i" style="position:relative;left:auto;right:auto" data-in="17.6"><div class="nm g">رياض</div><div class="ic" id="gear">⚙️</div><div class="h3">مال يعمل</div><div class="p g" style="margin-top:20px">لا يتركه ينام</div></div>
+  </div>
+  <div class="i h3" style="top:1150px" data-in="14.8">«المال في يدي... إذن هو في أمان»</div>
+</div>
+
+<!-- S4 21.9-32.4 -->
+<div class="scene" data-s="21.9" data-e="32.4">
+  <div class="i h3 m" style="top:360px" data-in="22">بعد <span class="num o" dir="ltr" id="yrs">0</span> سنوات</div>
+  <div class="i p" style="top:470px;color:#8cc6f0" data-in="23.5">رصيد أمين</div>
+  <div class="i big num" style="top:540px" data-in="23.6" data-a="scale"><span id="balA">$0</span></div>
+  <div class="i h3" style="top:780px" data-in="27.4">ابتسم... ثم ذهب ليشتري 🛒</div>
+  <div class="i" style="top:920px" data-in="29.8">
+    <div style="display:flex;justify-content:center;gap:18px;white-space:nowrap;font-size:0">
+      <span class="badge b-red" style="font-size:34px;padding:10px 22px" id="pr1">🏠 الإيجار ↑</span><span class="badge b-red" style="font-size:34px;padding:10px 22px" id="pr2">🚗 السيارة ↑</span><span class="badge b-red" style="font-size:34px;padding:10px 22px" id="pr3">🛒 الغذاء ↑</span>
+    </div>
+  </div>
+  <div class="i h2 r" style="top:1060px" data-in="30.4">الأسعار لم تنتظره</div>
+</div>
+
+<!-- S5 32.4-48 -->
+<div class="scene" data-s="32.4" data-e="48">
+  <div class="i" style="top:340px" data-in="32.6"><span class="badge b-or">الأسعار <span class="num" dir="ltr">+4%</span> كل سنة</span></div>
+  <div class="i p m" style="top:480px" data-in="35.4">ما يشتريه هذا المبلغ اليوم</div>
+  <div class="i big num" style="top:560px" data-in="35.5"><span id="pp">$60,000</span></div>
+  <div class="i" style="top:780px;left:110px;right:110px" data-in="35.8">
+    <div class="ppbar"><div class="ppfill" id="ppf" style="width:100%"></div><div class="ppcut" id="ppc" style="width:0%;right:0"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:30px;color:var(--muted);margin-top:10px;direction:ltr"><span>$0</span><span>$60,000</span></div>
+  </div>
+  <div class="i h3" style="top:1010px" data-in="42.9">لم يخسر دولاراً واحداً...</div>
+  <div class="i h1 r" style="top:1120px" data-in="45.4" data-a="stamp">لكن ماله فقد ثلث قيمته</div>
+  <div class="disc" style="top:1560px">أرقام افتراضية للتوضيح</div>
+</div>
+
+<!-- S6 48-62.6 -->
+<div class="scene" data-s="48" data-e="62.6">
+  <div class="i h2 g" style="top:330px" data-in="48.2">أمّا رياض...</div>
+  <div class="i h3" style="top:440px" data-in="49.6">كل سنة يحوّل مدّخراته إلى شيء يعمل</div>
+  <div class="i" style="top:600px;left:100px;right:100px" data-in="53.1">
+    <div class="asset" id="as1"><span class="e">🛠️</span>معدّات يؤجّرها<span class="st gr" id="ss1">✓</span></div>
+    <div class="asset" id="as2" style="opacity:0"><span class="e">🤝</span>حصة في تجارة صديقه<span class="st" id="ss2"></span></div>
+    <div class="asset" id="as3" style="opacity:0"><span class="e">🏪</span>محلٌّ صغير<span class="st gr" id="ss3">✓</span></div>
+  </div>
+  <div class="i h3 m" style="top:1180px" data-in="58.5">لم تنجح كل استثماراته...</div>
+</div>
+
+<!-- S7 62.6-77.4 -->
+<div class="scene" data-s="62.6" data-e="77.4">
+  <div class="i" style="top:310px" data-in="62.8"><span class="badge b-gold">عائد متوسط <span class="num" dir="ltr">10%</span> سنوياً</span></div>
+  <div class="chartbox i" style="top:440px" data-in="63"><svg id="gch" viewBox="0 0 960 600"></svg></div>
+  <div class="i" style="top:1060px" data-in="71.4">
+    <div style="display:flex;justify-content:center;gap:30px"><span class="badge b-gr" id="sm1">✓ المبلغ نفسه</span><span class="badge b-gr" id="sm2" style="opacity:0">✓ السنوات نفسها</span></div>
+  </div>
+  <div class="i h3 m" style="top:1200px" data-in="74.4">الفرق الوحيد...</div>
+  <div class="i h1 o" style="top:1300px" data-in="75.8" data-a="stamp">أين وضع ماله.</div>
+  <div class="disc" style="top:1560px">أرقام افتراضية للتوضيح</div>
+</div>
+
+<!-- S8 77.4-92.2 -->
+<div class="scene" data-s="77.4" data-e="92.2">
+  <div class="i" style="top:330px" data-in="77.6">
+    <div class="stairs"><div id="st1" style="height:120px;background:rgba(90,169,230,.2);border:2px solid #5aa9e6;color:#8cc6f0">ادخار</div><div id="st2" style="height:260px;background:rgba(217,174,91,.16);border:2px solid var(--gold);color:var(--gold);opacity:0">استثمار</div></div>
+  </div>
+  <div class="i h3" style="top:690px" data-in="78.6">الادخار ليس عدوّاً... إنه <span class="g">نقطة البداية</span></div>
+  <div class="i h3" style="top:800px" data-in="81.3">لكن المال الذي لا يعمل... <span class="r">يتآكل بصمت</span></div>
+  <div class="i card" style="top:930px;left:120px;right:120px" data-in="85">
+    <div class="h3 o" style="text-align:center">الاستثمار ليس مقامرة</div>
+    <div class="chk" id="k1" style="opacity:0;justify-content:center"><i class="ok">✓</i>افهم ما تستثمر فيه</div>
+    <div class="chk" id="k2" style="opacity:0;justify-content:center"><i class="ok">✓</i>نوّع</div>
+    <div class="chk" id="k3" style="opacity:0;justify-content:center"><i class="ok">✓</i>احتياطي لا تلمسه</div>
+  </div>
+</div>
+
+<!-- S9 92.2-107 -->
+<div class="scene" data-s="92.2" data-e="107.5">
+  <div class="i h3" style="top:380px" data-in="92.3">الادخار <span style="color:#8cc6f0">يحمي</span> المال...</div>
+  <div class="i h3" style="top:480px" data-in="94.1">والاستثمار <span class="g">يجعله يكبر</span></div>
+  <div class="i h2 m" style="top:640px" data-in="96.5">الثروات لا تُبنى بالادخار...</div>
+  <div class="i h1 g" style="top:760px" data-in="99" data-a="stamp">بل تُبنى بالاستثمار.</div>
+  <div class="i" style="top:1010px" data-in="101.3" data-a="scale"><div class="logo">KOUACHE <span>GROUP</span></div></div>
+  <div class="i" style="top:1140px" data-in="101.8"><div class="rule"></div></div>
+  <div class="i small" style="top:1190px" data-in="102.3">BUSINESS • STRATEGY • GROWTH</div>
+</div>
+
+</div>
+<div id="flash"></div>
+<div id="series"><b>ما لا يخبرونك به عن إدارة الأعمال</b></div>
+<div id="grain"></div><div id="vignette"></div>
+<div id="progress"></div>
+
+<script>
+const TOTAL = window.TOTAL = 107;
+const FLASH_AT = [45.4];
+const SHAKE_AT = [45.4];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeOut=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const person=c=>`<svg width="150" height="150" viewBox="0 0 96 96"><circle cx="48" cy="30" r="20" fill="${c}"/><path d="M12 92c0-22 16-36 36-36s36 14 36 36z" fill="${c}"/></svg>`;
+$('avA1').innerHTML=person('#5aa9e6'); $('avR1').innerHTML=person('#D9AE5B');
+function seq(t,keys){let v=keys[0][1];for(let i=1;i<keys.length;i++){const [ti,val]=keys[i];v=lerp(v,val,easeOut(E(t,ti,ti+0.7)));}return v;}
+const fade=(id,t,a,b)=>{const el=$(id);const o=easeOut(E(t,a,a+0.5))*(b?1-E(t,b-0.3,b):1);el.style.opacity=o;el.style.transform=`translateY(${(1-easeOut(E(t,a,a+0.5)))*24}px)`};
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,items:[...el.querySelectorAll('[data-in]')]}));
+function animItem(el,t){
+  const tin=+el.dataset.in,a=el.dataset.a||'up',tout=el.dataset.out?+el.dataset.out:null;
+  const p=E(t,tin,tin+(a==='stamp'?0.35:0.6));let tr='';
+  if(a==='up')tr=`translateY(${(1-easeOut(p))*40}px)`;
+  if(a==='scale')tr=`scale(${0.92+0.08*easeOut(p)})`;
+  if(a==='stamp')tr=`scale(${p<1?1.6-0.6*easeOut(p):1})`;
+  el.style.opacity=easeOut(p)*(tout?1-E(t,tout-0.35,tout):1);el.style.transform=tr;
+}
+// growth chart
+const r=0.10/12, FV=y=>500*(Math.pow(1+r,12*y)-1)/r;
+const CX=y=>90+y/10*800, CY=v=>520-v/110000*460;
+function setupG(){
+  const svg=$('gch');
+  let grid='';
+  for(const v of [0,20000,40000,60000,80000,100000]) grid+=`<line x1="90" y1="${CY(v)}" x2="890" y2="${CY(v)}" stroke="#2a2a30" stroke-width="2"/><text x="80" y="${CY(v)+9}" fill="#9a958c" font-size="24" text-anchor="end" font-family="Montserrat">${v/1000}k</text>`;
+  for(const y of [0,2,4,6,8,10]) grid+=`<text x="${CX(y)}" y="565" fill="#9a958c" font-size="24" text-anchor="middle" font-family="Cairo">سنة ${y}</text>`;
+  svg.innerHTML=grid+`<path id="lS" fill="none" stroke="#5aa9e6" stroke-width="7"/><path id="lI" fill="none" stroke="#D9AE5B" stroke-width="8"/>
+  <circle id="dS" r="11" fill="#5aa9e6"/><circle id="dI" r="12" fill="#D9AE5B"/>
+  <text id="tS" font-size="34" font-weight="800" fill="#8cc6f0" font-family="Montserrat" text-anchor="end"></text>
+  <text id="tI" font-size="40" font-weight="800" fill="#D9AE5B" font-family="Montserrat" text-anchor="end"></text>
+  <text x="120" y="70" fill="#D9AE5B" font-size="30" font-family="Cairo" font-weight="700" text-anchor="start">رياض — يستثمر</text>
+  <text x="120" y="110" fill="#8cc6f0" font-size="30" font-family="Cairo" font-weight="700" text-anchor="start">أمين — يدّخر</text>`;
+  svg.dataset.ok=1;
+}
+function drawG(t){
+  if(!$('gch').dataset.ok) setupG();
+  const yN=10*easeOut(E(t,63.2,70.2));
+  let pS='',pI='';
+  for(let k=0;k<=60;k++){const y=yN*k/60;pS+=(k?'L':'M')+CX(y)+','+CY(6000*y)+' ';pI+=(k?'L':'M')+CX(y)+','+CY(FV(y))+' ';}
+  $('lS').setAttribute('d',pS);$('lI').setAttribute('d',pI);
+  $('dS').setAttribute('cx',CX(yN));$('dS').setAttribute('cy',CY(6000*yN));
+  $('dI').setAttribute('cx',CX(yN));$('dI').setAttribute('cy',CY(FV(yN)));
+  const tS=$('tS'),tI=$('tI');
+  tS.setAttribute('x',CX(yN)-16);tS.setAttribute('y',CY(6000*yN)+48);tS.textContent='$'+fmt(Math.round(6000*yN/100)*100);
+  tI.setAttribute('x',CX(yN)-16);tI.setAttribute('y',CY(FV(yN))-22);tI.textContent='$'+fmt(Math.round(FV(yN)/100)*100);
+}
+window.render=function(t){
+  $('progress').style.width=(t/TOTAL*100)+'%';
+  $('bg').style.backgroundPosition=`${Math.sin(t*.2)*40}px ${Math.cos(t*.15)*40}px`;
+  for(const sc of scenes){const so=E(t,sc.s,sc.s+0.4)*(1-E(t,sc.e-0.45,sc.e));sc.el.style.opacity=so;sc.el.style.display=so>0?'block':'none';if(so>0)sc.items.forEach(el=>animItem(el,t));}
+  $('flash').style.opacity=Math.max(0,...FLASH_AT.map(f=>t>=f?Math.exp(-(t-f)*3):0));
+  const sh=SHAKE_AT.reduce((s,f)=>s+((t>f&&t<f+0.7)?Math.sin(t*90)*10*(f+0.7-t):0),0);
+  $('stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
+  // S3 sleeping/working
+  $('zz').style.transform=`translateY(${Math.sin(t*2)*8}px)`; $('zz').style.opacity=0.5+0.5*Math.abs(Math.sin(t*1.2));
+  $('gear').style.transform=`rotate(${t*90}deg)`; $('gear').style.display='inline-block';
+  // S4
+  $('yrs').textContent=Math.round(10*easeOut(E(t,22.1,24.8)));
+  $('balA').textContent='$'+fmt(60000*easeOut(E(t,25.3,26.9)));
+  fade('pr1',t,29.9); fade('pr2',t,30.4); fade('pr3',t,30.9);
+  // S5 purchasing power
+  const k=easeOut(E(t,38.2,41.4));
+  $('pp').textContent='$'+fmt(60000-19500*k);
+  $('pp').style.color=k>0?`rgb(${244-14*k},${241-100*k},${234-160*k})`:'';
+  $('ppf').style.width=(100-32.5*k)+'%'; $('ppc').style.width=(32.5*k)+'%';
+  // S6 assets
+  fade('as2',t,55.1); fade('as3',t,56.9);
+  const fail=E(t,60.7,61.2);
+  $('as2').style.borderColor=fail>0?'var(--red)':''; $('ss2').innerHTML=fail>0?'<span class="r">✗ خسارة</span>':'';
+  $('as2').style.filter=fail>0?'grayscale(.5)':'';
+  // S7
+  if(t>62&&t<78) drawG(t);
+  fade('sm2',t,72.9);
+  // S8
+  fade('st2',t,78.6); fade('k1',t,87.3); fade('k2',t,89.2); fade('k3',t,90.3);
+};
+render(0);
+</script>
+</body>
+</html>
