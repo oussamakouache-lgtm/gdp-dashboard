@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache World</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:#cfe0e8;position:relative}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#9fc1d3 0%,#cfe0e8 45%,#e7e3d6 72%)}
+.cloud{position:absolute;height:46px;border-radius:40px;background:rgba(255,255,255,.75)}
+#city{position:absolute;left:0;right:0;top:1180px;height:220px}
+#ground{position:absolute;left:0;right:0;top:1500px;bottom:0;background:#7d7a76}
+#ground::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#6a6763}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px}
+.num{font-family:Montserrat;font-weight:800;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* scoreboards */
+#boards{position:absolute;top:250px;left:0;right:0;display:flex;justify-content:center;gap:28px}
+.sb{width:440px;background:#1e2a2f;border:5px solid #2fbf71;border-radius:26px;padding:16px 20px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0}
+.sb.red{border-color:#e5534b}.sb.gold{border-color:#D9AE5B}
+.sb .lb{font-size:30px;color:#b8c2c6;font-weight:700}
+.sb .v{font-size:58px;color:#fff;line-height:1.15}
+.sb .ar{font-size:44px;margin-right:10px}
+.up{color:#2fbf71}.dn{color:#e5534b}
+.tagtop{position:absolute;top:196px;left:0;right:0;text-align:center}
+.tagtop span{background:#1e2a2f;color:#fff;font-size:30px;font-weight:800;padding:6px 26px;border-radius:14px}
+/* pills */
+.pill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:40px;font-weight:900;padding:8px 34px;border-radius:40px;opacity:0;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.p-red{background:#d63c31;color:#fff}.p-green{background:#2fa866;color:#fff}.p-white{background:#fff;color:#1e2a2f;border:3px solid #1e2a2f}.p-dark{background:#1e2a2f;color:#fff}
+/* info card (phase 2) */
+.card{position:absolute;left:70px;right:70px;top:230px;background:#fff;border:5px solid #1e2a2f;border-radius:34px;padding:34px 44px;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.card.yellow{background:#fffdf3;border-color:#D9AE5B}
+.card .ttl{text-align:center;font-size:46px;font-weight:900;color:#6b6b6b;margin-bottom:18px}
+.crow{display:flex;justify-content:space-between;align-items:center;font-size:48px;font-weight:900;color:#1e2a2f;padding:16px 10px;border-radius:18px;margin:10px 0;opacity:0}
+.crow.g{background:#e7f6ee}.crow.r{background:#fde6e4}
+.crow .s{font-size:44px}
+.big{font-size:64px;font-weight:900;text-align:center;line-height:1.35}
+/* caption */
+#cap{position:absolute;left:0;right:0;top:1590px;text-align:center;font-size:120px;font-weight:900;color:#fff;
+  -webkit-text-stroke:10px #1b1b1b;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35);opacity:0}
+#hypo{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:30px;font-weight:800;color:#f1efe9}
+#brand{position:absolute;top:120px;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:4px;color:#1e2a2f;direction:ltr}
+#brand span{color:#F28C28}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(214,60,49,.5));opacity:0}
+#outro{position:absolute;inset:0;background:#0e0e11;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.logo{font-family:Montserrat;font-weight:800;font-size:84px;letter-spacing:6px;color:#F4F1EA;direction:ltr}.logo span{color:#F28C28}
+</style>
+</head>
+<body>
+<style>
+#pano{position:absolute;left:0;top:0;width:5640px;height:1920px}
+#tb{position:absolute;top:240px;left:160px;right:160px;background:#1e2a2f;border:5px solid #D9AE5B;border-radius:30px;padding:10px 20px 18px;text-align:center;opacity:0;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+#tb .code{font-family:Montserrat;font-weight:800;font-size:124px;color:#D9AE5B;line-height:1.1;direction:ltr}
+#tb .en{font-family:Montserrat;font-weight:800;font-size:34px;color:#b8c2c6;direction:ltr;letter-spacing:1px}
+#ct{position:absolute;left:150px;right:150px;top:300px;background:#fff;border:5px solid #1e2a2f;border-radius:30px;padding:30px 40px 40px;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+#ct .ln{height:16px;background:#e4e1da;border-radius:8px;margin:16px 0}
+#stamp{display:inline-block;font-family:Montserrat;font-weight:800;font-size:150px;color:#d63c31;border:12px solid #d63c31;border-radius:26px;padding:0 36px;transform:rotate(-7deg);line-height:1.15;direction:ltr}
+#storm{position:absolute;inset:0;background:linear-gradient(180deg,#1f2b33,#3b4a55 60%,transparent);opacity:0;pointer-events:none}
+.chip{display:inline-block;font-family:Montserrat;font-weight:800;font-size:38px;background:#1e2a2f;color:#D9AE5B;border-radius:16px;padding:4px 16px;margin:6px;direction:ltr}
+.strike{position:relative}
+.strike::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:8px;background:#d63c31;border-radius:4px;transform:scaleX(var(--s,0));transform-origin:right}
+</style>
+<div id="sky"></div>
+<div id="storm"></div>
+<div class="cloud" style="top:150px;left:60px;width:220px" id="cl1"></div>
+<div class="cloud" style="top:560px;left:700px;width:260px" id="cl2"></div>
+<div class="cloud" style="top:820px;left:120px;width:180px" id="cl3"></div>
+<svg id="city" viewBox="0 0 1080 220" preserveAspectRatio="none"><path fill="#b7bdc0" d="M0 220V120h70V80h60v40h50V60h90v60h40V90h70v30h60V40h80v80h50V70h70v50h60V100h90v20h60V60h80v60h50V90h40v130z"/></svg>
+<div id="ground"></div>
+
+<div id="world">
+<svg id="pano" viewBox="0 0 5640 1920">
+  <defs>
+    <g id="fac">
+      <rect x="270" y="-680" width="60" height="280" fill="#8a8f93"/><rect x="270" y="-680" width="60" height="26" fill="#d63c31"/>
+      <polygon points="-390,-430 -280,-500 -170,-430 -60,-500 50,-430 160,-500 270,-430 390,-430" fill="#2e6f7e"/>
+      <rect x="-390" y="-430" width="780" height="430" fill="#f6efe2" stroke="#2e6f7e" stroke-width="10"/>
+      <rect x="-340" y="-370" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/>
+      <rect x="140" y="-370" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/>
+      <rect x="-70" y="-190" width="140" height="190" fill="#8b5e3c"/>
+    </g>
+  </defs>
+  <!-- seller factory -->
+  <g transform="translate(540,1500)"><use href="#fac"/>
+    <rect x="-130" y="-500" width="260" height="60" rx="14" fill="#2f6fd0"/><text x="0" y="-457" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="38" fill="#fff">مصنع البائع</text></g>
+  <g id="smoke1" fill="#e9eef0" opacity=".9"><circle cx="840" cy="800" r="26"/><circle cx="860" cy="765" r="34"/></g>
+  <!-- buyer factory -->
+  <g transform="translate(5000,1500)"><use href="#fac"/>
+    <rect x="-130" y="-500" width="260" height="60" rx="14" fill="#F28C28"/><text x="0" y="-457" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="38" fill="#fff">مصنع يوسف</text></g>
+  <!-- road marks -->
+  <g fill="#f1efe9" opacity=".7"><rect x="1000" y="1560" width="80" height="10"/><rect x="1200" y="1560" width="80" height="10"/><rect x="1400" y="1560" width="80" height="10"/><rect x="1600" y="1560" width="80" height="10"/><rect x="1800" y="1560" width="80" height="10"/><rect x="4450" y="1560" width="80" height="10"/><rect x="4650" y="1560" width="80" height="10"/></g>
+  <!-- origin port crane -->
+  <rect x="2150" y="900" width="34" height="600" fill="#D9AE5B"/><rect x="2080" y="880" width="640" height="28" fill="#D9AE5B"/>
+  <line id="cable" x1="2300" y1="908" x2="2300" y2="1150" stroke="#1e2a2f" stroke-width="6"/>
+  <rect id="trolley" x="2280" y="900" width="40" height="20" fill="#1e2a2f"/>
+  <!-- destination crane -->
+  <rect x="4316" y="900" width="34" height="600" fill="#D9AE5B"/><rect x="3900" y="880" width="520" height="28" fill="#D9AE5B"/>
+  <!-- handover line -->
+  <g id="hand" opacity="0"><line id="handl" x1="0" y1="900" x2="0" y2="1500" stroke="#D9AE5B" stroke-width="8" stroke-dasharray="22 14"/>
+    <rect id="handr" x="-150" y="840" width="300" height="62" rx="31" fill="#D9AE5B"/><text id="handt" x="0" y="883" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="34" fill="#1e2a2f">يسلّم البائع هنا</text></g>
+  <!-- truck -->
+  <g id="truck"><rect x="-160" y="-112" width="250" height="70" fill="#2f6fd0" rx="6"/><rect x="90" y="-160" width="90" height="118" rx="14" fill="#F28C28"/>
+    <rect x="115" y="-145" width="50" height="40" rx="6" fill="#bfe0ec"/>
+    <circle cx="-110" cy="-30" r="30" fill="#1e2a2f"/><circle cx="30" cy="-30" r="30" fill="#1e2a2f"/><circle cx="135" cy="-30" r="30" fill="#1e2a2f"/></g>
+  <!-- ship -->
+  <g id="ship"><g id="shipIn">
+    <rect x="-250" y="-150" width="100" height="60" fill="#2fa866"/><rect x="-145" y="-150" width="100" height="60" fill="#F28C28"/><rect x="-40" y="-150" width="100" height="60" fill="#2f6fd0"/>
+    <rect x="-250" y="-210" width="100" height="60" fill="#2f6fd0"/><rect x="-145" y="-210" width="100" height="60" fill="#2fa866"/>
+    <rect x="190" y="-250" width="100" height="160" fill="#fff" stroke="#1e2a2f" stroke-width="5"/><rect x="205" y="-235" width="70" height="30" fill="#bfe0ec"/><rect x="205" y="-190" width="70" height="30" fill="#bfe0ec"/>
+    <polygon points="-330,-90 340,-90 290,50 -290,50" fill="#d63c31"/><rect x="-330" y="-96" width="670" height="12" fill="#1e2a2f"/>
+  </g></g>
+  <!-- crate -->
+  <g id="crate"><rect x="-48" y="-84" width="96" height="84" rx="6" fill="#c98a4b" stroke="#7a4f26" stroke-width="6"/><line x1="-48" y1="-84" x2="48" y2="0" stroke="#7a4f26" stroke-width="6"/><line x1="48" y1="-84" x2="-48" y2="0" stroke="#7a4f26" stroke-width="6"/></g>
+  <!-- sea (in front of hull) -->
+  <rect x="2250" y="1530" width="2000" height="390" fill="#3f8fb5" opacity=".95"/>
+  <g id="waves" stroke="#bfe0ec" stroke-width="6" fill="none" opacity=".7"></g>
+  <rect x="2236" y="1500" width="14" height="420" fill="#6a6763"/><rect x="4250" y="1500" width="14" height="420" fill="#6a6763"/>
+</svg>
+</div>
+
+<!-- top elements -->
+<div id="boards">
+  <div class="sb gold" id="b1"><div class="lb">السعر في العقد</div><div class="v num">$40,000</div></div>
+  <div class="sb red" id="b2"><div class="lb">عند الوصول</div><div class="v"><span class="num" id="cost">$40,000</span><span class="ar dn">▲</span></div></div>
+</div>
+<div class="tagtop" id="tg"><span>صفقة يوسف</span></div>
+<div id="tb"><div class="code" id="tbc">EXW</div><div class="en" id="tbe">Ex Works</div></div>
+<div id="ct"><div style="text-align:center;font-size:44px;font-weight:900;color:#6b6b6b">عقد شراء ماكينة</div>
+  <div class="ln"></div><div class="ln" style="width:70%"></div>
+  <div style="text-align:center;margin-top:24px"><span id="stamp">EXW</span></div></div>
+
+<div class="pill p-red" id="h1" style="top:740px"><span class="num">-$12,000</span></div>
+<div class="pill p-red" id="h2" style="top:840px">والماكينة كلّها ⚠</div>
+<div class="pill p-white" id="q1" style="top:520px">من أين الزيادة؟</div>
+<div class="pill p-dark" id="s1" style="top:520px"><span class="num" style="color:#D9AE5B">7</span> شروط</div>
+<div class="pill p-white" id="s2" style="top:620px">وكل شرط يغيّر السعر</div>
+<div class="pill p-green" id="pg" style="top:540px"></div>
+<div class="pill p-red" id="pr" style="top:640px"></div>
+<div class="pill p-red" id="st1" style="top:540px">عاصفة! ⛈</div>
+<div class="pill p-green" id="st2" style="top:540px">البائع دفع التأمين ✓</div>
+<div class="pill p-red" id="st3" style="top:640px">والخسارة على يوسف ✗</div>
+
+<!-- phase 2 cards -->
+<div class="card" id="c1"><div class="ttl" style="font-family:Montserrat;color:#1e2a2f;font-size:70px">CIF</div>
+  <div class="crow g" id="r0"><span>الشحن والتأمين على البائع</span><span class="s up">✓</span></div>
+  <div class="crow r" id="r1"><span>المخاطر عليك من لحظة التحميل</span><span class="s dn">✗</span></div>
+  <div class="crow r" id="r2"><span>التأمين = الحدّ الأدنى فقط</span><span class="s dn">✗</span></div>
+</div>
+<div class="card yellow" id="c2"><div class="ttl" style="color:#9a7b35">قاعدتنا</div>
+  <div class="crow r" id="r3"><span>لا تسأل: <span class="strike" id="sk">كم السعر؟</span></span><span class="s dn">✗</span></div>
+  <div class="crow g" id="r4"><span>اسأل: أين تنتهي مسؤولية البائع؟</span><span class="s up">✓</span></div>
+</div>
+<div class="card yellow" id="c3"><div class="ttl" style="color:#9a7b35">وأنت...</div>
+  <div class="big" id="r5" style="color:#d63c31;opacity:0">بأيّ شرطٍ تشتري؟</div>
+  <div style="text-align:center;margin-top:10px;opacity:0" id="r6"><span class="chip">EXW</span><span class="chip">FCA</span><span class="chip">FAS</span><span class="chip">FOB</span><span class="chip">CFR</span><span class="chip">CIF</span><span class="chip">DDP</span></div>
+  <div style="text-align:center;margin-top:24px"><span class="pill p-dark" id="p9" style="position:static;transform:none;display:inline-block;font-size:52px">اكتب الشرط 👇</span></div>
+</div>
+
+<div id="cap"></div>
+<div id="hypo">حالة افتراضية للتوضيح</div>
+<div id="brand">KOUACHE <span>GROUP</span></div>
+<div id="flash"></div>
+<div id="outro"><div style="font-size:52px;font-weight:900;color:#D9AE5B;margin-bottom:50px;text-align:center;line-height:1.5">السعر الحقيقي = أين يسلّمك البائع</div><div class="logo">KOUACHE <span>GROUP</span></div><div style="font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:8px;color:#D9AE5B;margin-top:30px;direction:ltr">BUSINESS • STRATEGY • GROWTH</div></div>
+
+<script>
+const TOTAL=window.TOTAL=99.3;
+const WORDS=[[0,0.56,"ثلاثةُ"],[0.64,1.04,"أحرفٍ"],[1.2,1.36,"في"],[1.6,2.32,"عقد"],[2.48,2.8,"كلّفت"],[2.88,3.28,"يوسفَ"],[3.44,3.76,"اثنَي"],[3.84,4.08,"عشرَ"],[4.24,4.48,"ألفَ"],[4.56,5.04,"دولار"],[5.52,6.48,"والأسوأ؟"],[6.52,6.88,"كادت"],[7.08,7.52,"تكلّفُه"],[7.6,8.24,"الماكينةَ"],[8.4,9.28,"كلَّها"],[9.36,9.76,"اشترى"],[9.88,10.4,"ماكينةً"],[10.56,11.28,"بأربعين"],[11.36,12.24,"ألفاً"],[12.44,12.72,"وصلت"],[12.76,12.88,"إلى"],[12.96,13.6,"مصنعِه"],[13.68,14.16,"باثنين"],[14.24,15.36,"وخمسين"],[15.44,15.68,"سأل"],[15.76,16.56,"البائع"],[16.64,16.72,"من"],[16.8,16.96,"أين"],[17.04,17.36,"هذه"],[17.4,18.12,"الزيادة؟"],[18.32,18.88,"فأشار"],[18.96,19.12,"إلى"],[19.16,19.92,"العقد"],[20,21.28,"EXW"],[21.68,21.92,"ولم"],[22,22.24,"يكن"],[22.32,22.64,"يوسف"],[22.72,23.44,"يعرف"],[23.52,23.64,"أنّ"],[23.68,24.08,"هناك"],[24.24,24.72,"سبعةَ"],[24.8,25.52,"شروط"],[25.64,26.08,"وكلُّ"],[26.16,26.64,"شرطٍ"],[26.8,27.333,"يغيّرُ"],[27.387,28.32,"السعر"],[28.44,29.92,"EXW"],[29.96,30.4,"تستلمُ"],[30.48,31.12,"الماكينةَ"],[31.2,31.52,"عند"],[31.64,31.84,"بابِ"],[31.92,32.24,"مصنعِ"],[32.32,32.96,"البائع"],[33.12,33.573,"وكلُّ"],[33.6,33.68,"ما"],[33.76,34.24,"بعدَه"],[34.48,35.2,"عليك"],[35.44,36.88,"FCA"],[36.92,37.44,"يسلّمُها"],[37.52,38,"البائعُ"],[38.08,39.04,"لشاحنتِك"],[39.08,39.573,"بأوراقِ"],[39.627,40.24,"التصدير"],[40.64,41.84,"FAS"],[42.08,42.72,"يوصلُها"],[42.8,43.04,"إلى"],[43.12,43.44,"جانبِ"],[43.48,44.16,"السفينة"],[44.32,45.04,"والتحميلُ"],[45.2,45.52,"عليك"],[46,47.28,"FOB"],[47.32,47.84,"يضعُها"],[47.92,48.16,"على"],[48.24,48.48,"ظهرِ"],[48.52,49.12,"السفينة"],[49.36,50,"والبحرُ"],[50.16,50.48,"عليك"],[50.96,52.24,"CFR"],[52.4,52.853,"يدفعُ"],[52.907,53.333,"البائعُ"],[53.387,53.84,"الشحن"],[54.08,54.8,"والتأمينُ"],[54.96,55.28,"عليك"],[55.76,56.96,"CIF"],[57.2,57.653,"يدفعُ"],[57.707,58.16,"الشحنَ"],[58.4,59.12,"والتأمين"],[59.52,60.56,"DDP"],[60.8,61.36,"تصلُك"],[61.4,61.6,"إلى"],[61.68,62.32,"بابِك"],[62.4,62.96,"بالرسومِ"],[63.04,63.52,"كاملة"],[63.92,64,"في"],[64.04,64.4,"المرّة"],[64.52,65.2,"التالية"],[65.28,65.68,"اختار"],[65.76,66.16,"يوسف"],[66.48,67.68,"CIF"],[67.8,68.08,"وظنّ"],[68.16,68.48,"أنّه"],[68.56,68.64,"في"],[68.72,69.32,"أمان"],[69.52,69.92,"لكنّ"],[70,70.8,"عاصفةً"],[70.88,71.28,"ضربتِ"],[71.36,71.92,"السفينة"],[72.24,72.88,"البائعُ"],[72.96,73.28,"دفع"],[73.36,74.24,"التأمين"],[74.36,75.04,"والخسارةُ"],[75.12,75.28,"على"],[75.36,75.92,"يوسف"],[76.24,76.56,"لأنّ"],[76.68,77.12,"المخاطرَ"],[77.28,77.84,"تنتقلُ"],[77.88,78.24,"إليك"],[78.32,78.72,"لحظةَ"],[78.8,79.68,"التحميل"],[79.8,80.32,"والتأمينُ"],[80.4,80.56,"في"],[80.72,81.44,"CIF"],[81.68,81.84,"هو"],[81.92,82.24,"الحدُّ"],[82.32,82.88,"الأدنى"],[82.96,83.68,"فقط"],[84,84.92,"قاعدتنا"],[85.12,85.28,"لا"],[85.36,85.76,"تسألْ"],[85.84,86,"كم"],[86.08,86.8,"السعر"],[86.92,87.6,"اسألْ"],[87.64,87.84,"أين"],[87.92,88.48,"تنتهي"],[88.72,89.12,"مسؤوليةُ"],[89.2,90.08,"البائع؟"],[90.16,90.96,"وأنت"],[91.04,91.28,"بأيِّ"],[91.36,91.68,"شرطٍ"],[91.76,92.56,"تشتري؟"],[92.64,93.12,"اكتبه"],[93.16,93.2,"في"],[93.24,94.24,"التعليقات"]];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), E=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, lerp=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function seq(t,k,d=0.8){let v=k[0][1];for(let i=1;i<k.length;i++){v=lerp(v,k[i][1],eio(E(t,k[i][0],k[i][0]+d)));}return v;}
+function show(id,t,a,b,pop){const el=$(id);const p=a<=0?1:E(t,a,a+0.35),q=b?1-E(t,b-0.3,b):1;el.style.opacity=(t>=a||a<=0)?eo(p)*q:0;
+  const base=el.classList.contains('pill')&&el.style.position!=='static'?'translateX(-50%) ':'';el.style.transform=base+(pop?`scale(${p<1?1.4-0.4*eo(p):1})`:`translateY(${(1-eo(p))*24}px)`);}
+let wv='';for(let i=0;i<14;i++){const x=2280+i*140,y=1580+(i%3)*90;wv+=`<path d="M${x} ${y} q30 -18 60 0 t60 0"/>`;}$('waves').innerHTML=wv;
+// terms: [start, code, english, green, red, handover-x or null]
+const TERMS=[[28.44,'EXW','Ex Works','البائع: يجهّزها عند بابه','عليك: كل ما بعد الباب',540],
+ [35.44,'FCA','Free Carrier','البائع: يسلّمها لشاحنتك + أوراق التصدير','عليك: الميناء وما بعده',1250],
+ [40.64,'FAS','Free Alongside Ship','البائع: حتى جانب السفينة','عليك: التحميل وما بعده',2250],
+ [46.0,'FOB','Free On Board','البائع: حتى ظهر السفينة','عليك: الشحن البحري والتأمين','ship'],
+ [50.96,'CFR','Cost and Freight','البائع: الشحن ✓','عليك: التأمين',null],
+ [55.76,'CIF','Cost, Insurance and Freight','البائع: الشحن + التأمين ✓','',null],
+ [59.52,'DDP','Delivered Duty Paid','البائع: حتى بابك + الرسوم ✓','',5000],
+ [63.92,'CIF','Cost, Insurance and Freight','يوسف اختار CIF','',null]];
+// greens/reds appear when their phrase is spoken
+const GIN=[29.96,36.92,42.08,47.32,52.4,57.2,60.8,65.28], RIN=[33.12,39.08,44.32,49.36,54.08,0,0,0];
+function shipX(t){ if(t<63.9) return 2550+1400*eio(E(t,50.96,59.3)); return 2700+700*E(t,63.9,76.2); }
+function camX(t){
+  if(t<21.68) return 5000;
+  if(t<28.4) return lerp(5000,540,eio(E(t,21.9,28.2)));
+  if(t<50.96) return seq(t,[[0,540],[35.44,1250],[40.64,2150],[46.0,2550]],1.0);
+  if(t<59.52) return shipX(t);
+  if(t<63.9) return lerp(shipX(59.52),4850,eio(E(t,59.52,60.6)));
+  return shipX(t);
+}
+function truckX(t){ return 1250+750*eio(E(t,40.9,42.1)); }
+window.render=function(t){
+  ['cl1','cl2','cl3'].forEach((c,i)=>$(c).style.transform=`translateX(${Math.sin(t*0.1+i)*60}px)`);
+  $('smoke1').setAttribute('transform',`translate(0,${-((t*18)%30)})`);
+  $('waves').setAttribute('transform',`translate(${Math.sin(t*1.5)*20},0)`);
+  const cam=eo(E(t,76.24,77.2));
+  $('world').style.transform=`scale(${1-0.55*cam}) translateY(${cam*60}px)`;
+  $('pano').style.transform=`translateX(${540-camX(t)}px)`;
+  // storm
+  const storm=E(t,69.52,70.3)*(1-E(t,76,77));
+  $('storm').style.opacity=storm*0.85; $('world').style.filter=storm>0?`grayscale(${0.5*storm}) brightness(${1-0.2*storm})`:'none';
+  // truck & ship
+  $('truck').setAttribute('transform',`translate(${truckX(t)},1500)`);
+  const sx=shipX(t), rock=t>69.5&&t<77?Math.sin(t*3.2)*7*storm:Math.sin(t*1.2)*1.2;
+  $('ship').setAttribute('transform',`translate(${sx},1540)`); $('shipIn').setAttribute('transform',`rotate(${rock})`);
+  // crate path
+  let cx=0,cy=0,co=1,cr=0;
+  if(t<12.44||(t>=21.68&&t<28.4)){co=0;}
+  else if(t<21.68){cx=5130;cy=1500;co=E(t,12.44,12.8);}
+  else if(t<36.92){cx=640;cy=1500;}
+  else if(t<40.9){const p=eio(E(t,36.92,37.8));cx=lerp(640,truckX(t)-30,p);cy=lerp(1500,1388,p)-Math.sin(p*Math.PI)*80;}
+  else if(t<42.2){cx=truckX(t)-30;cy=1388;}
+  else if(t<47.32){const p=eio(E(t,42.2,43.0));cx=lerp(truckX(t)-30,2190,p);cy=lerp(1388,1500,p)-Math.sin(p*Math.PI)*60;}
+  else if(t<49.2){const a=eio(E(t,47.32,48.0)),b=eio(E(t,48.0,48.7)),c=eio(E(t,48.7,49.1));cx=lerp(2190,sx+110,b);cy=lerp(lerp(1500,1260,a),1450,c);}
+  else if(t<60.8||t>=63.92){const fall=t>71.36?E(t,71.36,73.2):0;cx=sx+110+fall*260;cy=1450+(t>71.36?eio(fall)*260:0);cr=rock+fall*70;co=1-E(t,72.6,73.4)*(t>71.36?1:0);if(t>=73.4)co=0;}
+  else {const p=eio(E(t,60.8,62.3));cx=lerp(sx+110,4880,p);cy=lerp(1450,1500,p)-Math.sin(p*Math.PI)*160;}
+  $('crate').setAttribute('transform',`translate(${cx},${cy}) rotate(${cr})`); $('crate').setAttribute('opacity',co);
+  // crane cable
+  const lifting=t>=47.32&&t<49.2; const tx=lifting?cx:2300, hy=lifting?cy-84:1150;
+  $('cable').setAttribute('x1',tx);$('cable').setAttribute('x2',tx);$('cable').setAttribute('y2',hy);$('trolley').setAttribute('x',tx-20);
+  // ---- hook (frame 0) ----
+  show('ct',t,0,9.36); if(t>=18.32&&t<21.68){show('ct',t,18.32,21.68,true);}
+  show('h1',t,2.48,9.36,true); show('h2',t,6.52,9.36,true);
+  show('b1',t,9.36,18.3); show('b2',t,12.44,18.3,true); show('tg',t,9.36,18.3);
+  ['b1','b2'].forEach(b=>$(b).style.display=+$(b).style.opacity>0?'block':'none');
+  $('cost').textContent=fmt(seq(t,[[0,40000],[13.68,52000]],1.2));
+  show('q1',t,15.44,18.3); show('s1',t,24.24,28.3,true); show('s2',t,25.64,28.3);
+  // ---- terms ----
+  let k=-1; for(let i=0;i<TERMS.length;i++) if(t>=TERMS[i][0]) k=i;
+  const termOn=t>=28.44&&t<69.5;
+  if(termOn&&k>=0){const T=TERMS[k];$('tbc').textContent=T[1];$('tbe').textContent=T[2];
+    const nxt=k+1<TERMS.length?TERMS[k+1][0]:69.5; show('tb',t,T[0],nxt,true);
+    $('pg').textContent=T[3]; show('pg',t,GIN[k],nxt);
+    if(T[4]){$('pr').textContent=T[4]; show('pr',t,RIN[k],nxt,true);} else $('pr').style.opacity=0;
+    if(k===7){$('pr').textContent='في أمان؟'; $('pr').className='pill p-white'; show('pr',t,67.8,69.5);} else $('pr').className='pill p-red';
+    const hx=T[5]; if(hx!==null){$('hand').setAttribute('transform',`translate(${hx==='ship'?sx+110:hx},0)`); $('hand').setAttribute('opacity',E(t,T[0]+0.3,T[0]+0.7)*(1-E(t,nxt-0.3,nxt)));} else $('hand').setAttribute('opacity',0);
+  } else {['tb','pg','pr'].forEach(i=>$(i).style.opacity=0); $('hand').setAttribute('opacity',0);}
+  show('st1',t,70.0,72.2,true); show('st2',t,72.24,76.24); show('st3',t,74.36,76.24,true);
+  // ---- phase 2 ----
+  show('c1',t,76.3,84.0); show('r0',t,76.4); show('r1',t,76.68,0,true); show('r2',t,79.8,0,true);
+  show('c2',t,84.0,90.16); show('r3',t,85.12); show('r4',t,86.92,0,true); $('sk').style.setProperty('--s',eo(E(t,86.1,86.6)));
+  show('c3',t,90.16,94.6); show('r5',t,91.04,0,true); show('r6',t,91.5); show('p9',t,92.64,0,true);
+  // caption
+  const cap=$('cap'), w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08);
+  if(w&&t<94.4){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.1);cap.style.opacity=1;cap.style.transform=`scale(${0.85+0.15*eo(p)})`;} else cap.style.opacity=0;
+  $('hypo').style.opacity=1-E(t,5,5.5);
+  const fl=[2.48,6.52,13.68,70.0,74.36].reduce((m,f)=>Math.max(m,t>=f?Math.exp(-(t-f)*3):0),0); $('flash').style.opacity=fl;
+  $('outro').style.opacity=E(t,94.4,95.0);
+};
+render(0);
+</script>
+</body>
+</html>
