@@ -1,6 +1,6 @@
 import os, asyncio, json, sys, edge_tts
 async def main(txt, mp3, js):
-    c = edge_tts.Communicate(open(txt).read(), "ar-SA-HamedNeural", rate=sys.argv[4] if len(sys.argv)>4 else "+0%", boundary="WordBoundary", proxy=os.environ["HTTPS_PROXY"])
+    c = edge_tts.Communicate(open(txt).read(), sys.argv[5] if len(sys.argv)>5 else "ar-SA-HamedNeural", rate=sys.argv[4] if len(sys.argv)>4 else "+0%", boundary="WordBoundary", proxy=os.environ["HTTPS_PROXY"])
     words=[]
     with open(mp3,"wb") as f:
         async for ch in c.stream():
