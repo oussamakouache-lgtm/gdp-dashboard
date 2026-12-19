@@ -1,0 +1,129 @@
+<div id="sky"></div>
+<div class="cloud" style="top:150px;left:60px;width:220px" id="cl1"></div>
+<div class="cloud" style="top:560px;left:700px;width:260px" id="cl2"></div>
+<div class="cloud" style="top:820px;left:120px;width:180px" id="cl3"></div>
+<svg id="city" viewBox="0 0 1080 220" preserveAspectRatio="none"><path fill="#b7bdc0" d="M0 220V120h70V80h60v40h50V60h90v60h40V90h70v30h60V40h80v80h50V70h70v50h60V100h90v20h60V60h80v60h50V90h40v130z"/></svg>
+<div id="ground"></div>
+
+<div id="world">
+  <!-- restaurant -->
+  <svg id="place" style="position:absolute;left:120px;top:760px;width:840px;height:740px" viewBox="0 0 840 740">
+    <rect x="660" y="120" width="60" height="230" fill="#8a8f93"/><rect x="660" y="120" width="60" height="26" fill="#d63c31"/>
+    <g id="smoke" fill="#e9eef0" opacity=".9"><circle cx="690" cy="100" r="24"/><circle cx="708" cy="66" r="32"/></g>
+    <rect x="30" y="300" width="780" height="440" fill="#f6efe2" stroke="#2e6f7e" stroke-width="10"/>
+    <!-- striped awning -->
+    <g id="awn"></g>
+    <rect x="300" y="238" width="240" height="60" rx="14" fill="#2f6fd0"/><text x="420" y="280" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="40" fill="#fff">مطعم</text>
+    <!-- order rail + tickets -->
+    <rect x="70" y="372" width="700" height="6" rx="3" fill="#2e6f7e"/>
+    <g id="tickets"></g>
+    <g id="win"><rect x="80" y="430" width="200" height="120" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="560" y="430" width="200" height="120" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/></g>
+    <!-- stoves in windows -->
+    <g id="stove"><rect x="100" y="510" width="160" height="34" fill="#F28C28"/><circle cx="140" cy="505" r="14" fill="#1e2a2f"/><circle cx="220" cy="505" r="14" fill="#1e2a2f"/><rect x="580" y="510" width="160" height="34" fill="#F28C28"/><circle cx="620" cy="505" r="14" fill="#1e2a2f"/><circle cx="700" cy="505" r="14" fill="#1e2a2f"/></g>
+    <g id="steam" fill="#fff" opacity=".8"><circle cx="140" cy="470" r="10"/><circle cx="220" cy="462" r="12"/><circle cx="620" cy="470" r="10"/><circle cx="700" cy="462" r="12"/></g>
+    <rect x="360" y="560" width="120" height="180" fill="#8b5e3c"/>
+    <!-- people -->
+    <g id="crew"></g>
+    <ellipse id="glow" cx="420" cy="655" rx="80" ry="110" fill="#D9AE5B" opacity="0"/>
+    <g id="chef" transform="translate(420,600)"><circle cx="0" cy="30" r="22" fill="#f1c9a5"/><rect x="-26" y="54" width="52" height="80" rx="20" fill="#fff" stroke="#1e2a2f" stroke-width="4"/><rect x="-18" y="-6" width="36" height="20" fill="#fff" stroke="#1e2a2f" stroke-width="3"/><circle cx="0" cy="-12" r="20" fill="#fff" stroke="#1e2a2f" stroke-width="3"/></g>
+    <g id="asst" transform="translate(560,600)"><circle cx="0" cy="30" r="22" fill="#f1c9a5"/><rect x="-26" y="54" width="52" height="80" rx="20" fill="#2f6fd0"/><g id="hat2" opacity="0"><rect x="-18" y="-6" width="36" height="20" fill="#fff" stroke="#1e2a2f" stroke-width="3"/><circle cx="0" cy="-12" r="20" fill="#fff" stroke="#1e2a2f" stroke-width="3"/></g></g>
+    <g id="khalid" transform="translate(270,600)"><circle cx="0" cy="30" r="22" fill="#f1c9a5"/><rect x="-26" y="54" width="52" height="80" rx="20" fill="#F28C28"/></g>
+    <g id="tagChef" opacity="0"><rect x="350" y="470" width="140" height="44" rx="14" fill="#D9AE5B"/><text x="420" y="502" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="28" fill="#1e2a2f">أهمّ شخص</text></g>
+    <g id="tagKh" opacity="0"><rect x="215" y="530" width="110" height="44" rx="14" fill="#1e2a2f"/><text x="270" y="562" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="28" fill="#fff">خالد</text></g>
+    <g id="tagAs" opacity="0"><rect x="490" y="530" width="140" height="44" rx="14" fill="#2fa866"/><text x="560" y="562" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="28" fill="#fff">المساعد</text></g>
+  </svg>
+  <div id="boards">
+    <div class="sb" id="b1"><div class="lb">طلبات تنتظر</div><div class="v"><span class="num" id="ord">0</span><span class="ar" id="ordAr">▲</span></div></div>
+    <div class="sb gold" id="b2"><div class="lb">الشيف</div><div class="v" id="chefSt" style="font-weight:900">في المطبخ</div></div>
+  </div>
+  <div class="tagtop" id="tg"><span id="tgt">البداية</span></div>
+  <div class="pill p-red" id="p1" style="top:520px">الشيف غادر 🚪</div>
+  <div class="pill p-white" id="p2" style="top:520px">هل يتوقف المطعم؟</div>
+  <div class="pill p-green" id="p3" style="top:520px">البديل جاهز ✓</div>
+  <div class="pill p-white" id="p4" style="top:620px">مساعدٌ مدرَّب على كل طبق</div>
+  <div class="pill p-green" id="p5" style="top:520px">الطلب خرج في وقته ✓</div>
+</div>
+
+<!-- phase 2 cards -->
+<div class="card" id="c1">
+  <div class="big" style="color:#555;font-size:56px">الخطر ليس أن يتركك أحد...</div>
+  <div class="big" id="r1" style="color:#d63c31;opacity:0;margin-top:24px">بل أن مشروعك<br>لا يعرف أن يكمل بدونه</div>
+</div>
+<div class="card" id="c2"><div class="ttl" style="font-size:38px">ممنوع أن يعتمد مشروعك على واحد فقط</div>
+  <div class="crow r" id="r2"><span><img src="img3d/businessperson.png" style="width:80px;vertical-align:middle"> شخص واحد</span><span class="s" style="font-size:34px;color:#2fa866">+ بديل</span></div>
+  <div class="crow r" id="r3"><span><img src="img3d/truck.png" style="width:80px;vertical-align:middle"> مورّد واحد</span><span class="s" style="font-size:34px;color:#2fa866">+ بديل</span></div>
+  <div class="crow r" id="r4"><span><img src="img3d/handshake.png" style="width:80px;vertical-align:middle"> شريك واحد</span><span class="s" style="font-size:34px;color:#2fa866">+ بديل</span></div>
+</div>
+<div class="card yellow" id="c3"><div class="ttl" style="color:#9a7b35">فاسأل نفسك...</div>
+  <div class="big" id="r5" style="color:#d63c31;opacity:0">مَن لو غاب غداً<br>يتوقف كل شيء؟</div>
+  <div style="text-align:center;margin-top:24px"><span class="pill p-green" id="p6" style="position:static;transform:none;display:inline-block;font-size:52px">جهّز بديله من اليوم</span></div>
+  <div style="text-align:center;margin-top:20px"><span class="pill p-dark" id="p7" style="position:static;transform:none;display:inline-block;font-size:40px">اكتب دوره في التعليقات 👇</span></div>
+</div>
+
+<div id="cap"></div>
+<div id="hypo">حالة افتراضية للتوضيح</div>
+<div id="brand">KOUACHE <span>GROUP</span></div>
+<div id="flash"></div>
+<div id="outro"><div style="font-size:52px;font-weight:900;color:#D9AE5B;margin-bottom:50px">لا تبنِ مشروعاً يقف على شخص واحد.</div><div class="logo">KOUACHE <span>GROUP</span></div><div style="font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:8px;color:#D9AE5B;margin-top:30px;direction:ltr">BUSINESS • STRATEGY • GROWTH</div></div>
+
+<script>
+const TOTAL=window.TOTAL=40.6;
+const WORDS=__WORDS__;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), E=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-Math.pow(1-x,3), lerp=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id);
+function seq(t,k){let v=k[0][1];for(let i=1;i<k.length;i++){v=lerp(v,k[i][1],eo(E(t,k[i][0],k[i][0]+0.8)));}return v;}
+function show(id,t,a,b,pop){const el=$(id);const p=E(t,a,a+0.35),q=b?1-E(t,b-0.3,b):1;el.style.opacity=eo(p)*q;
+  const base=el.classList.contains('pill')&&el.style.position!=='static'?'translateX(-50%) ':'';el.style.transform=base+(pop?`scale(${p<1?1.4-0.4*eo(p):1})`:`translateY(${(1-eo(p))*24}px)`);}
+// awning stripes
+let aw='';for(let i=0;i<13;i++)aw+=`<rect x="${30+i*60}" y="300" width="60" height="50" fill="${i%2?'#fff':'#d63c31'}"/><path d="M${30+i*60} 350 q30 26 60 0" fill="${i%2?'#fff':'#d63c31'}"/>`;
+$('awn').innerHTML=aw;
+let tk='';for(let i=0;i<11;i++)tk+=`<g class="tk" opacity="0" transform="translate(${100+i*60},378)"><rect x="0" y="0" width="40" height="44" fill="#fff" stroke="#1e2a2f" stroke-width="2"/><rect x="6" y="10" width="28" height="4" fill="#d63c31"/><rect x="6" y="20" width="22" height="3" fill="#999"/><rect x="6" y="28" width="26" height="3" fill="#999"/></g>`;
+$('tickets').innerHTML=tk;
+const cols=['#2fa866','#8e5cc9','#d6a21e','#c94f8a'],xs=[110,700,170,760];let cr='';
+for(let i=0;i<4;i++)cr+=`<g class="wk" opacity="0" transform="translate(${xs[i]},${i<2?600:612})"><circle cx="0" cy="30" r="22" fill="#f1c9a5"/><rect x="-26" y="54" width="52" height="80" rx="20" fill="${cols[i]}"/></g>`;
+$('crew').innerHTML=cr;
+window.render=function(t){
+  ['cl1','cl2','cl3'].forEach((c,i)=>$(c).style.transform=`translateX(${Math.sin(t*0.1+i)*60}px)`);
+  $('smoke').setAttribute('transform',`translate(0,${-((t*18)%30)})`);
+  const busy=!(t>5.6&&t<15.2);
+  $('steam').setAttribute('transform',`translate(0,${-((t*22)%24)})`); $('steam').setAttribute('opacity',busy?.8:0);
+  const cam=eo(E(t,19.2,20.2));
+  $('world').style.transform=`scale(${1-0.55*cam}) translateY(${cam*60}px)`;
+  // people
+  document.querySelectorAll('.wk').forEach((w,i)=>w.setAttribute('opacity',E(t,0.3+i*0.25,0.6+i*0.25)));
+  $('glow').setAttribute('opacity',0.45*E(t,1.2,1.6)*(1-E(t,4.0,4.4))*(0.8+0.2*Math.sin(t*6)));
+  const lv=eo(E(t,5.0,6.2)); $('chef').setAttribute('transform',`translate(${420+lv*420},600)`); $('chef').setAttribute('opacity',1-E(t,5.8,6.2));
+  const mv=eo(E(t,15.0,15.8)); $('asst').setAttribute('transform',`translate(${560-mv*140},600)`); $('hat2').setAttribute('opacity',E(t,15.4,15.8));
+  $('tagChef').setAttribute('opacity',E(t,1.2,1.5)*(1-E(t,4.6,4.9)));
+  $('tagKh').setAttribute('opacity',E(t,9.8,10.1)*(1-E(t,12.2,12.5)));
+  $('tagAs').setAttribute('opacity',E(t,12.4,12.7)*(1-E(t,15.0,15.3)));
+  $('khalid').setAttribute('transform',`translate(270,${600-(t>9.8&&t<12.4?Math.abs(Math.sin((t-9.8)*5))*10:0)})`);
+  $('place').style.filter=(t>8.0&&t<9.6)?'grayscale(.6) brightness(.85)':'none';
+  // orders
+  const o=seq(t,[[0,0],[0.4,3],[6.4,6],[7.0,9],[7.6,11],[16.6,6],[17.2,3],[18.0,0]]); const n=Math.round(o);
+  $('ord').textContent=n; document.querySelectorAll('.tk').forEach((k,i)=>k.setAttribute('opacity',i<n?1:0));
+  const bad=t>6.4&&t<17.4; $('b1').classList.toggle('red',bad); $('ordAr').textContent=t>16.6?'▼':'▲'; $('ordAr').className='ar '+(bad?'dn':'up');
+  show('b1',t,0.2,19.2); show('b2',t,0.4,19.2); $('boards').style.opacity=1-cam;
+  const st=t<5.4?['في المطبخ','gold']:(t<15.0?['غادر ✗','red']:['البديل ✓','']);
+  $('chefSt').textContent=st[0]; $('chefSt').style.color=st[1]==='red'?'#e5534b':(st[1]===''?'#2fbf71':'#fff');
+  $('b2').className='sb '+st[1]; $('b2').querySelector('.lb').textContent=t<15.0?'الشيف':'مكان الشيف';
+  $('tgt').textContent=t<5.4?'البداية':(t<9.6?'الأزمة':'الواقع'); show('tg',t,0,19.2);
+  // pills
+  show('p1',t,5.4,8.0,true); show('p2',t,8.0,9.6,true); show('p3',t,11.0,17.3,true); show('p4',t,12.4,15.0);
+  show('p5',t,18.0,19.2,true);
+  // phase-2 cards
+  show('c1',t,19.3,25.1); show('r1',t,21.8,0,true);
+  show('c2',t,25.2,28.7); show('r2',t,25.3); show('r3',t,26.0); show('r4',t,27.4);
+  show('c3',t,28.8,34.9); show('r5',t,30.0,0,true); show('p6',t,32.8,0,true); show('p7',t,33.9,0,true);
+  // caption
+  const cap=$('cap'), w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08);
+  if(w&&t<34.9){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.1);cap.style.opacity=1;cap.style.transform=`scale(${0.85+0.15*eo(p)})`;} else cap.style.opacity=0;
+  $('hypo').style.opacity=1-E(t,5,5.5);
+  const fl=[5.4,8.4,21.8].reduce((m,f)=>Math.max(m,t>=f?Math.exp(-(t-f)*3):0),0); $('flash').style.opacity=fl;
+  $('outro').style.opacity=E(t,34.9,35.5);
+};
+render(0);
+</script>
+</body>
+</html>
