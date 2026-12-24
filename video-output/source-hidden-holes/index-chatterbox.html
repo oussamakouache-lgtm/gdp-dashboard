@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache World</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:#cfe0e8;position:relative}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#9fc1d3 0%,#cfe0e8 45%,#e7e3d6 72%)}
+.cloud{position:absolute;height:46px;border-radius:40px;background:rgba(255,255,255,.75)}
+#city{position:absolute;left:0;right:0;top:1180px;height:220px}
+#ground{position:absolute;left:0;right:0;top:1500px;bottom:0;background:#7d7a76}
+#ground::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#6a6763}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px}
+.num{font-family:Montserrat;font-weight:800;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* scoreboards */
+#boards{position:absolute;top:250px;left:0;right:0;display:flex;justify-content:center;gap:28px}
+.sb{width:440px;background:#1e2a2f;border:5px solid #2fbf71;border-radius:26px;padding:16px 20px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0}
+.sb.red{border-color:#e5534b}.sb.gold{border-color:#D9AE5B}
+.sb .lb{font-size:30px;color:#b8c2c6;font-weight:700}
+.sb .v{font-size:58px;color:#fff;line-height:1.15}
+.sb .ar{font-size:44px;margin-right:10px}
+.up{color:#2fbf71}.dn{color:#e5534b}
+.tagtop{position:absolute;top:196px;left:0;right:0;text-align:center}
+.tagtop span{background:#1e2a2f;color:#fff;font-size:30px;font-weight:800;padding:6px 26px;border-radius:14px}
+/* pills */
+.pill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:40px;font-weight:900;padding:8px 34px;border-radius:40px;opacity:0;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.p-red{background:#d63c31;color:#fff}.p-green{background:#2fa866;color:#fff}.p-white{background:#fff;color:#1e2a2f;border:3px solid #1e2a2f}.p-dark{background:#1e2a2f;color:#fff}
+/* info card (phase 2) */
+.card{position:absolute;left:70px;right:70px;top:230px;background:#fff;border:5px solid #1e2a2f;border-radius:34px;padding:34px 44px;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.card.yellow{background:#fffdf3;border-color:#D9AE5B}
+.card .ttl{text-align:center;font-size:46px;font-weight:900;color:#6b6b6b;margin-bottom:18px}
+.crow{display:flex;justify-content:space-between;align-items:center;font-size:48px;font-weight:900;color:#1e2a2f;padding:16px 10px;border-radius:18px;margin:10px 0;opacity:0}
+.crow.g{background:#e7f6ee}.crow.r{background:#fde6e4}
+.crow .s{font-size:44px}
+.big{font-size:64px;font-weight:900;text-align:center;line-height:1.35}
+/* caption */
+#cap{position:absolute;left:0;right:0;top:1590px;text-align:center;font-size:120px;font-weight:900;color:#fff;
+  -webkit-text-stroke:10px #1b1b1b;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35);opacity:0}
+#hypo{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:30px;font-weight:800;color:#f1efe9}
+#brand{position:absolute;top:120px;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:4px;color:#1e2a2f;direction:ltr}
+#brand span{color:#F28C28}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(214,60,49,.5));opacity:0}
+#outro{position:absolute;inset:0;background:#0e0e11;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.logo{font-family:Montserrat;font-weight:800;font-size:84px;letter-spacing:6px;color:#F4F1EA;direction:ltr}.logo span{color:#F28C28}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="cloud" style="top:150px;left:60px;width:220px" id="cl1"></div>
+<div class="cloud" style="top:560px;left:700px;width:260px" id="cl2"></div>
+<div class="cloud" style="top:820px;left:120px;width:180px" id="cl3"></div>
+<svg id="city" viewBox="0 0 1080 220" preserveAspectRatio="none"><path fill="#b7bdc0" d="M0 220V120h70V80h60v40h50V60h90v60h40V90h70v30h60V40h80v80h50V70h70v50h60V100h90v20h60V60h80v60h50V90h40v130z"/></svg>
+<div id="ground"></div>
+<div id="world">
+  <svg id="factory" style="position:absolute;left:120px;top:760px;width:840px;height:740px" viewBox="0 0 840 740">
+    <rect x="690" y="60" width="70" height="320" fill="#8a8f93"/><rect x="690" y="60" width="70" height="30" fill="#d63c31"/>
+    <g id="smoke" fill="#e9eef0" opacity=".9"><circle cx="725" cy="40" r="26"/><circle cx="745" cy="5" r="34"/></g>
+    <polygon points="30,330 160,250 290,330 420,250 550,330 680,250 810,330" fill="#2e6f7e"/>
+    <rect x="30" y="330" width="780" height="410" fill="#f6efe2" stroke="#2e6f7e" stroke-width="10"/>
+    <rect x="270" y="266" width="300" height="60" rx="14" fill="#2f6fd0"/><text x="420" y="309" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="38" fill="#fff">ورشة سامي</text>
+    <g id="win"><rect x="80" y="380" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="320" y="380" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="560" y="380" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/></g>
+    <g id="mach" opacity="0"><rect x="100" y="430" width="160" height="70" fill="#c98a4b" stroke="#8b5e3c" stroke-width="5"/><line x1="180" y1="430" x2="180" y2="500" stroke="#8b5e3c" stroke-width="5"/><rect x="340" y="430" width="160" height="70" fill="#c98a4b" stroke="#8b5e3c" stroke-width="5"/><line x1="420" y1="430" x2="420" y2="500" stroke="#8b5e3c" stroke-width="5"/><rect x="580" y="430" width="160" height="70" fill="#c98a4b" stroke="#8b5e3c" stroke-width="5"/><line x1="660" y1="430" x2="660" y2="500" stroke="#8b5e3c" stroke-width="5"/></g>
+    <rect x="360" y="560" width="120" height="180" fill="#8b5e3c"/>
+    <g id="workers"></g>
+  </svg>
+  <div id="boards">
+    <div class="sb" id="b2"><div class="lb">المبيعات الشهرية</div><div class="v"><span class="num" id="sales">$40,000</span><span class="ar up">▲</span></div></div>
+    <div class="sb red" id="b3"><div class="lb">يبقى في الجيب</div><div class="v"><span class="num" id="left">$8,000</span><span class="ar dn">▼</span></div></div>
+  </div>
+  <div class="tagtop" id="tg"><span id="tgt">آخر الشهر</span></div>
+  <div class="pill p-white" id="p1" style="top:520px">السبب ليس قلّة الزبائن</div>
+  <div class="pill p-green" id="p2" style="top:520px">الطلبات لا تتوقف ✓</div>
+  <div class="pill p-red" id="p3" style="top:620px">ثقوب صغيرة لا يراها</div>
+</div>
+<div class="card" id="c1"><div class="ttl">الثقب الأول</div>
+  <div class="big" style="color:#d63c31"><img src="img3d/wood.png" style="width:110px;vertical-align:middle"> الهدر</div>
+  <div class="crow r" id="r1"><span>ألواح في سلّة البقايا</span><span class="s dn">▼</span></div>
+  <div class="crow r" id="r2"><span><img src="img3d/money-wings.png" style="width:70px;vertical-align:middle"> دولارات تُرمى</span><span class="s dn">▼</span></div>
+</div>
+<div class="card" id="c2"><div class="ttl">الثقب الثاني</div>
+  <div class="big" style="color:#d63c31"><img src="img3d/saw.png" style="width:110px;vertical-align:middle"> الخطأ</div>
+  <div class="crow r" id="r3"><span>بابٌ بمقاسٍ خاطئ</span><span class="s dn">✕</span></div>
+  <div class="crow r" id="r4"><span>يُصنع مرّتين = يُدفع مرّتين</span><span class="s dn">▼</span></div>
+</div>
+<div class="card" id="c3"><div class="ttl">الثقب الأخطر</div>
+  <div class="big" id="r5" style="opacity:0;color:#1e2a2f">يبدو كرماً...</div>
+  <div class="big" id="r6" style="opacity:0;color:#d63c31;font-size:96px">الخصم</div>
+</div>
+<div class="card" id="c4"><div class="ttl">زبون يجادل</div>
+  <div class="crow r" id="r7"><span>الخصم</span><span class="num dn" style="font-size:64px">5%</span></div>
+  <div class="crow g" id="r8"><span>هامش الربح</span><span class="num up" style="font-size:64px">20%</span></div>
+  <div class="big" id="r9" style="opacity:0;color:#d63c31;margin-top:10px">= ربع الربح<br><span style="font-size:46px">في صفقة واحدة</span></div>
+</div>
+<div class="card yellow" id="c5"><div class="ttl" style="color:#9a7b35">قاعدتنا قبل أي خصم</div>
+  <div class="big" id="r10" style="opacity:0;color:#1e2a2f;font-size:56px">الخصم ÷ هامش ربحك</div>
+  <div class="crow g" id="r11" style="justify-content:center"><span class="num" style="font-size:60px">5% ÷ 20% = 25%</span></div>
+  <div class="big" id="r12" style="opacity:0;color:#9a7b35;font-size:46px">من ربحك تتنازل عنه فعلاً</div>
+</div>
+<div class="card" id="c6"><div class="big" style="color:#2fa866;font-size:58px"><img src="img3d/moneybag.png" style="width:100px;vertical-align:middle"> المبيعات تملأ الخزينة...</div>
+  <div class="big" id="r13" style="color:#d63c31;opacity:0;margin-top:20px">والثقوب تقرّر<br>ماذا يبقى فيها</div>
+</div>
+<div class="card yellow" id="c7"><div class="ttl" style="color:#9a7b35">وأنت...</div>
+  <div class="big" id="r14" style="color:#d63c31;opacity:0">ما أكبر ثقبٍ<br>في مشروعك؟</div>
+  <div style="text-align:center;margin-top:24px"><span class="pill p-dark" id="p4" style="position:static;transform:none;display:inline-block;font-size:52px">اكتبه في التعليقات 👇</span></div>
+</div>
+<div id="cap"></div>
+<div id="hypo">حالة افتراضية للتوضيح</div>
+<div id="brand">KOUACHE <span>GROUP</span></div>
+<div id="flash"></div>
+<div id="outro"><div style="font-size:52px;font-weight:900;color:#D9AE5B;margin-bottom:50px">سُدَّ الثقوب قبل أن تزيد المبيعات.</div><div class="logo">KOUACHE <span>GROUP</span></div><div style="font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:8px;color:#D9AE5B;margin-top:30px;direction:ltr">BUSINESS • STRATEGY • GROWTH</div></div>
+<script>
+const TOTAL=window.TOTAL=86.4;
+const MAP=[[0, 0], [0.096, 0.045], [0.477, 0.504], [0.858, 0.963], [1.55, 1.673], [1.804, 2.049], [2.312, 2.593], [2.589, 2.885], [3.144, 3.859], [3.49, 4.143], [3.825, 4.428], [4.494, 4.838], [4.725, 5.059], [5.06, 5.406], [5.233, 5.628], [5.706, 5.975], [6.099, 6.259], [7.018, 7.153], [7.56, 8.041], [7.849, 8.574], [8.207, 9.107], [9.131, 10.534], [9.789, 11.324], [10.735, 12.236], [11.474, 13.391], [11.636, 13.816], [12.633, 15.026], [13.072, 15.375], [13.707, 15.956], [14.342, 16.46], [14.503, 16.731], [14.953, 17.158], [15.588, 17.662], [15.75, 17.933], [16.603, 18.856], [17.054, 19.432], [17.792, 20.008], [18.605, 21.004], [18.836, 21.236], [19.09, 21.469], [19.909, 21.834], [20.302, 22.199], [20.671, 22.498], [20.821, 22.73], [21.363, 23.296], [21.525, 23.528], [21.871, 23.827], [22.819, 24.99], [23.489, 25.962], [23.812, 26.785], [25.005, 28.775], [25.467, 29.491], [26.252, 30.317], [27.078, 31.453], [27.517, 31.882], [27.99, 32.312], [28.59, 32.932], [29.364, 33.456], [29.975, 34.077], [30.889, 35.295], [31.477, 36.246], [31.997, 37.051], [32.937, 38.422], [33.341, 38.721], [33.722, 39.152], [34.524, 40.247], [34.732, 40.611], [35.067, 41.181], [35.401, 41.752], [36.152, 42.322], [37.134, 43.416], [37.688, 43.999], [38.507, 44.687], [39.211, 45.481], [39.546, 46.063], [39.915, 46.54], [40.412, 47.123], [41.144, 48.337], [41.537, 49.223], [41.883, 50.11], [42.844, 51.578], [43.306, 52.072], [43.814, 52.678], [44.148, 53.282], [44.645, 53.997], [45.141, 54.822], [45.955, 55.737], [46.336, 56.243], [46.556, 56.564], [46.81, 56.979], [47.248, 57.576], [47.594, 57.989], [47.918, 58.404], [48.594, 59.507], [48.86, 59.913], [49.425, 60.553], [50.231, 61.727], [50.831, 62.124], [51.835, 62.739], [52.124, 63.064], [52.366, 63.317], [53.001, 63.643], [53.532, 64.112], [53.774, 64.438], [54.213, 64.836], [54.94, 65.233], [55.563, 65.704], [55.736, 65.956], [55.875, 66.209], [56.29, 66.607], [56.914, 67.149], [57.202, 67.475], [58.054, 68.292], [58.827, 68.931], [59.185, 69.301], [60.089, 70.471], [60.504, 70.866], [61.012, 71.524], [61.185, 71.831], [61.508, 72.314], [62.028, 72.796], [62.362, 73.279], [62.697, 73.762], [63.426, 74.664], [64.17, 76.192], [64.412, 76.651], [64.828, 77.372], [65.162, 77.963], [65.313, 78.422], [66.305, 79.826], [66.801, 80.183], [66.893, 80.375], [67.92, 80.952]];
+function toOld(x){for(let i=1;i<MAP.length;i++){const[a0,a1]=MAP[i-1],[b0,b1]=MAP[i];if(x<=b1)return b1>a1?a0+(b0-a0)*(x-a1)/(b1-a1):b0;}const L=MAP[MAP.length-1];return L[0]+(x-L[1]);}
+const WORDS=[[0.045, 0.504, "سامي"], [0.504, 0.963, "يبيعُ"], [0.963, 1.673, "بأربعين"], [1.673, 2.049, "ألفَ"], [2.049, 2.593, "دولارٍ"], [2.593, 2.885, "كلَّ"], [2.885, 3.261, "شهر..."], [3.859, 4.143, "وفي"], [4.143, 4.428, "آخر"], [4.428, 4.838, "الشهر،"], [4.838, 5.059, "لا"], [5.059, 5.406, "يبقى"], [5.406, 5.628, "في"], [5.628, 5.975, "جيبه"], [5.975, 6.259, "شيءٌ"], [6.259, 6.733, "تقريبًا."], [7.153, 8.041, "والسببُ"], [8.041, 8.574, "ليس"], [8.574, 9.107, "قلّةَ"], [9.107, 10.114, "الزبائن."], [10.534, 11.324, "ورشتُه"], [11.324, 12.236, "مزدحمة،"], [12.236, 13.391, "والطلباتُ"], [13.391, 13.816, "لا"], [13.816, 14.606, "تتوقّف."], [15.026, 15.375, "لكنّ"], [15.375, 15.956, "أرباحَه"], [15.956, 16.46, "تتسرّب"], [16.46, 16.731, "من"], [16.731, 17.158, "ثقوبٍ"], [17.158, 17.662, "صغيرة"], [17.662, 17.933, "لا"], [17.933, 18.437, "يراها."], [18.856, 19.432, "الثقبُ"], [19.432, 20.008, "الأول:"], [20.008, 20.584, "الهدر."], [21.004, 21.236, "في"], [21.236, 21.469, "كلِّ"], [21.469, 21.834, "مطبخ،"], [21.834, 22.199, "يُرمى"], [22.199, 22.498, "جزءٌ"], [22.498, 22.73, "من"], [22.73, 23.296, "الألواح"], [23.296, 23.528, "في"], [23.528, 23.827, "سلّة"], [23.827, 24.391, "البقايا..."], [24.99, 25.962, "وكأنّه"], [25.962, 26.785, "يرمي"], [26.785, 28.355, "الدولارات."], [28.775, 29.491, "الثقبُ"], [29.491, 30.317, "الثاني:"], [30.317, 31.033, "الخطأ."], [31.453, 31.882, "بابٌ"], [31.882, 32.312, "يُقَصُّ"], [32.312, 32.932, "بمقاسٍ"], [32.932, 33.456, "خاطئ،"], [33.456, 34.077, "فيُصنَعُ"], [34.077, 34.696, "مرّتين..."], [35.295, 36.246, "ويُدفَعُ"], [36.246, 37.051, "ثمنُه"], [37.051, 38.003, "مرّتين."], [38.422, 38.721, "لكنّ"], [38.721, 39.152, "الثقبَ"], [39.152, 39.649, "الأخطر..."], [40.247, 40.611, "هو"], [40.611, 41.181, "الذي"], [41.181, 41.752, "يبدو"], [41.752, 42.322, "كرمًا:"], [42.322, 42.996, "الخصم."], [43.416, 43.999, "زبونٌ"], [43.999, 44.687, "يجادل،"], [44.687, 45.481, "فيعطيه"], [45.481, 46.063, "سامي"], [46.063, 46.54, "خصمَ"], [46.54, 47.123, "خمسةٍ"], [47.123, 47.917, "بالمئة."], [48.337, 49.223, "يبدو"], [49.223, 50.11, "رقمًا"], [50.11, 51.158, "صغيرًا."], [51.578, 52.072, "لكنّ"], [52.072, 52.678, "ربحَه"], [52.678, 53.282, "أصلًا"], [53.282, 53.997, "عشرون"], [53.997, 54.822, "بالمئة"], [54.822, 55.317, "فقط."], [55.737, 56.243, "يعني"], [56.243, 56.564, "أنّ"], [56.564, 56.979, "هذا"], [56.979, 57.576, "الخصم"], [57.576, 57.989, "أكل"], [57.989, 58.404, "ربعَ"], [58.404, 58.909, "ربحِه..."], [59.507, 59.913, "في"], [59.913, 60.553, "صفقةٍ"], [60.553, 61.307, "واحدة."], [61.727, 62.124, "لذلك"], [62.124, 62.739, "قاعدتُنا:"], [62.739, 63.064, "قبل"], [63.064, 63.317, "أيِّ"], [63.317, 63.643, "خصم،"], [63.643, 64.112, "اقسِمْه"], [64.112, 64.438, "على"], [64.438, 64.836, "هامش"], [64.836, 65.233, "ربحك،"], [65.233, 65.704, "لتعرف"], [65.704, 65.956, "كم"], [65.956, 66.209, "من"], [66.209, 66.607, "ربحك"], [66.607, 67.149, "تتنازل"], [67.149, 67.475, "عنه"], [67.475, 67.872, "فعلًا."], [68.292, 68.931, "المبيعاتُ"], [68.931, 69.301, "تملأ"], [69.301, 69.873, "الخزينة..."], [70.471, 70.866, "لكنّ"], [70.866, 71.524, "الثقوبَ"], [71.524, 71.831, "هي"], [71.831, 72.314, "التي"], [72.314, 72.796, "تقرّر"], [72.796, 73.279, "ماذا"], [73.279, 73.762, "يبقى"], [73.762, 74.245, "فيها."], [74.664, 75.594, "وأنت..."], [76.192, 76.651, "ما"], [76.651, 77.372, "أكبرُ"], [77.372, 77.963, "ثقبٍ"], [77.963, 78.422, "في"], [78.422, 79.406, "مشروعك؟"], [79.826, 80.183, "اكتبه"], [80.183, 80.375, "في"], [80.375, 80.952, "التعليقات."]];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), E=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-Math.pow(1-x,3), lerp=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function seq(t,k){let v=k[0][1];for(let i=1;i<k.length;i++){v=lerp(v,k[i][1],eo(E(t,k[i][0],k[i][0]+0.8)));}return v;}
+function show(id,t,a,b,pop){const el=$(id);const p=a<=0?1:E(t,a,a+0.35),q=b?1-E(t,b-0.3,b):1;el.style.opacity=eo(p)*q;
+  const base=el.classList.contains('pill')&&el.style.position!=='static'?'translateX(-50%) ':'';el.style.transform=base+(pop?`scale(${p<1?1.4-0.4*eo(p):1})`:`translateY(${(1-eo(p))*24}px)`);}
+let wk='';const cols=['#e5534b','#2f6fd0','#2fa866','#F28C28','#8e5cc9','#d6a21e','#2fa8a8','#c94f8a'];
+for(let i=0;i<8;i++){const x=60+i*95;wk+=`<g class="wk" transform="translate(${x},600)"><circle cx="0" cy="30" r="22" fill="#f1c9a5"/><rect x="-26" y="54" width="52" height="80" rx="20" fill="${cols[i]}"/></g>`;}
+$('workers').innerHTML=wk;
+window.render=function(tn){const t=toOld(tn);
+  ['cl1','cl2','cl3'].forEach((c,i)=>$(c).style.transform=`translateX(${Math.sin(t*0.1+i)*60}px)`);
+  $('smoke').setAttribute('transform',`translate(0,${-((t*18)%30)})`);
+  const cam=eo(E(t,16.5,17.5));
+  $('world').style.transform=`scale(${1-0.55*cam}) translateY(${cam*60}px)`;
+  show('tg',t,0,16.5); $('tgt').textContent=t<9.0?'آخر الشهر':'الورشة';
+  show('b2',t,0,16.5); show('b3',t,3.1,16.5,true);
+  $('boards').style.opacity=1-cam;
+  $('left').textContent=fmt(seq(t,[[0,8000],[4.5,300]]));
+  show('p1',t,7.0,9.0); show('p2',t,10.7,12.6); show('p3',t,14.5,16.5,true);
+  $('mach').setAttribute('opacity',E(t,9.1,9.6));
+  document.querySelectorAll('.wk').forEach((w,i)=>w.setAttribute('opacity',E(t,9.1+i*0.12,9.4+i*0.12)));
+  $('factory').style.filter=(t>4.5&&t<9.0)?'grayscale(.6) brightness(.85)':'none';
+  show('c1',t,16.6,24.9); show('r1',t,19.9); show('r2',t,22.8,0,true);
+  show('c2',t,25.0,32.8); show('r3',t,27.1); show('r4',t,29.4,0,true);
+  show('c3',t,32.9,37.0); show('r5',t,34.5); show('r6',t,36.2,0,true);
+  show('c4',t,37.1,50.1); show('r7',t,39.5,0,true); show('r8',t,43.3,0,true); show('r9',t,46.0,0,true);
+  show('c5',t,50.2,58.0); show('r10',t,53.0,0,true); show('r11',t,53.8); show('r12',t,54.9);
+  show('c6',t,58.1,63.3); show('r13',t,60.1,0,true);
+  show('c7',t,63.4,67.9); show('r14',t,64.2,0,true); show('p4',t,66.3,0,true);
+  const cap=$('cap'), w=WORDS.find(x=>tn>=x[0]&&tn<x[1]+0.08);
+  if(w&&t<67.9){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?«»]+/g,'');}
+    const p=E(tn,w[0],w[0]+0.1);cap.style.opacity=1;cap.style.transform=`scale(${0.85+0.15*eo(p)})`;} else cap.style.opacity=0;
+  $('hypo').style.opacity=1-E(t,5,5.5);
+  const fl=[4.5,36.2,47.2].reduce((m,f)=>Math.max(m,t>=f?Math.exp(-(t-f)*3):0),0); $('flash').style.opacity=fl;
+  $('outro').style.opacity=E(t,68.1,68.7);
+};
+render(0);
+</script>
+</body>
+</html>
