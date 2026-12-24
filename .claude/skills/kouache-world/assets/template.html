@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache World</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:#cfe0e8;position:relative}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#9fc1d3 0%,#cfe0e8 45%,#e7e3d6 72%)}
+.cloud{position:absolute;height:46px;border-radius:40px;background:rgba(255,255,255,.75)}
+#city{position:absolute;left:0;right:0;top:1180px;height:220px}
+#ground{position:absolute;left:0;right:0;top:1500px;bottom:0;background:#7d7a76}
+#ground::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#6a6763}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px}
+.num{font-family:Montserrat;font-weight:800;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* scoreboards */
+#boards{position:absolute;top:250px;left:0;right:0;display:flex;justify-content:center;gap:28px}
+.sb{width:440px;background:#1e2a2f;border:5px solid #2fbf71;border-radius:26px;padding:16px 20px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0}
+.sb.red{border-color:#e5534b}.sb.gold{border-color:#D9AE5B}
+.sb .lb{font-size:30px;color:#b8c2c6;font-weight:700}
+.sb .v{font-size:58px;color:#fff;line-height:1.15}
+.sb .ar{font-size:44px;margin-right:10px}
+.up{color:#2fbf71}.dn{color:#e5534b}
+.tagtop{position:absolute;top:196px;left:0;right:0;text-align:center}
+.tagtop span{background:#1e2a2f;color:#fff;font-size:30px;font-weight:800;padding:6px 26px;border-radius:14px}
+/* pills */
+.pill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:40px;font-weight:900;padding:8px 34px;border-radius:40px;opacity:0;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.p-red{background:#d63c31;color:#fff}.p-green{background:#2fa866;color:#fff}.p-white{background:#fff;color:#1e2a2f;border:3px solid #1e2a2f}.p-dark{background:#1e2a2f;color:#fff}
+/* info card (phase 2) */
+.card{position:absolute;left:70px;right:70px;top:230px;background:#fff;border:5px solid #1e2a2f;border-radius:34px;padding:34px 44px;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.card.yellow{background:#fffdf3;border-color:#D9AE5B}
+.card .ttl{text-align:center;font-size:46px;font-weight:900;color:#6b6b6b;margin-bottom:18px}
+.crow{display:flex;justify-content:space-between;align-items:center;font-size:48px;font-weight:900;color:#1e2a2f;padding:16px 10px;border-radius:18px;margin:10px 0;opacity:0}
+.crow.g{background:#e7f6ee}.crow.r{background:#fde6e4}
+.crow .s{font-size:44px}
+.big{font-size:64px;font-weight:900;text-align:center;line-height:1.35}
+/* caption */
+#cap{position:absolute;left:0;right:0;top:1590px;text-align:center;font-size:120px;font-weight:900;color:#fff;
+  -webkit-text-stroke:10px #1b1b1b;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35);opacity:0}
+#hypo{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:30px;font-weight:800;color:#f1efe9}
+#brand{position:absolute;top:120px;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:4px;color:#1e2a2f;direction:ltr}
+#brand span{color:#F28C28}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(214,60,49,.5));opacity:0}
+#outro{position:absolute;inset:0;background:#0e0e11;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.logo{font-family:Montserrat;font-weight:800;font-size:84px;letter-spacing:6px;color:#F4F1EA;direction:ltr}.logo span{color:#F28C28}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="cloud" style="top:150px;left:60px;width:220px" id="cl1"></div>
+<div class="cloud" style="top:560px;left:700px;width:260px" id="cl2"></div>
+<div class="cloud" style="top:820px;left:120px;width:180px" id="cl3"></div>
+<svg id="city" viewBox="0 0 1080 220" preserveAspectRatio="none"><path fill="#b7bdc0" d="M0 220V120h70V80h60v40h50V60h90v60h40V90h70v30h60V40h80v80h50V70h70v50h60V100h90v20h60V60h80v60h50V90h40v130z"/></svg>
+<div id="ground"></div>
+
+<div id="world">
+  <!-- factory -->
+  <svg id="factory" style="position:absolute;left:120px;top:760px;width:840px;height:740px" viewBox="0 0 840 740">
+    <rect x="690" y="60" width="70" height="320" fill="#8a8f93"/><rect x="690" y="60" width="70" height="30" fill="#d63c31"/>
+    <g id="smoke" fill="#e9eef0" opacity=".9"><circle cx="725" cy="40" r="26"/><circle cx="745" cy="5" r="34"/></g>
+    <polygon points="30,330 160,250 290,330 420,250 550,330 680,250 810,330" fill="#2e6f7e"/>
+    <rect x="30" y="330" width="780" height="410" fill="#f6efe2" stroke="#2e6f7e" stroke-width="10"/>
+    <rect x="320" y="270" width="200" height="56" rx="14" fill="#2f6fd0"/><text x="420" y="310" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="38" fill="#fff">مصنع</text>
+    <g id="win"><rect x="80" y="380" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="320" y="380" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="560" y="380" width="200" height="130" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/></g>
+    <g id="mach" opacity="0"><rect x="100" y="455" width="160" height="40" fill="#F28C28"/><rect x="120" y="415" width="16" height="45" fill="#F28C28"/><rect x="224" y="415" width="16" height="45" fill="#F28C28"/><rect x="340" y="455" width="160" height="40" fill="#F28C28"/><rect x="360" y="415" width="16" height="45" fill="#F28C28"/><rect x="464" y="415" width="16" height="45" fill="#F28C28"/><rect x="580" y="455" width="160" height="40" fill="#F28C28"/><rect x="600" y="415" width="16" height="45" fill="#F28C28"/><rect x="704" y="415" width="16" height="45" fill="#F28C28"/></g>
+    <rect x="360" y="560" width="120" height="180" fill="#8b5e3c"/>
+    <g id="workers"></g>
+  </svg>
+  <div id="boards">
+    <div class="sb gold" id="b1"><div class="lb">دراسة الجدوى</div><div class="v num">$3,000</div></div>
+    <div class="sb" id="b2"><div class="lb">الخزينة</div><div class="v"><span class="num" id="cash">$0</span><span class="ar up" id="cashAr">▲</span></div></div>
+    <div class="sb red" id="b3"><div class="lb">المبيعات</div><div class="v"><span class="num" id="sales">$0</span><span class="ar dn">▼</span></div></div>
+  </div>
+  <div class="tagtop" id="tg"><span id="tgt">الخطة</span></div>
+  <div class="pill p-green" id="p1" style="top:520px">ربح من الشهر 4 ✓</div>
+  <div class="pill p-red" id="p2" style="top:520px">شهر 4 · إنذار</div>
+  <div class="pill p-white" id="p3" style="top:620px">الدراسة لم تكن كاذبة</div>
+  <div class="pill p-green" id="p4" style="top:520px">السوق ✓ &nbsp; الماكينات ✓</div>
+  <div class="pill p-red" id="p5" style="top:520px"><span id="mon">شهر 1</span></div>
+  <div class="pill p-red" id="p6" style="top:620px">ولا طلبية تغطي الأجور</div>
+  <div class="pill p-dark" id="p7" style="top:520px">⏳ الدفع بعد 90 يوماً</div>
+</div>
+
+<!-- phase 2 cards -->
+<div class="card" id="c1"><div class="ttl" id="c1t">دراسة الجدوى</div>
+  <div class="crow g" id="r1"><span>السوق</span><span class="s up">✓</span></div>
+  <div class="crow g" id="r2"><span>الماكينات</span><span class="s up">✓</span></div>
+  <div class="crow g" id="r3"><span>الأسعار</span><span class="s up">✓</span></div>
+  <div class="crow r" id="r4" style="border:4px dashed #d63c31;background:transparent;justify-content:center"><span style="color:#d63c31">سطرٌ غائب ؟</span></div>
+</div>
+<div class="card" id="c2"><div class="ttl">من تجربتنا في تأسيس المصانع</div>
+  <div class="big" id="r5" style="opacity:0"><span class="num dn" style="font-size:120px">6</span> <span style="color:#d63c31">أشهر</span></div>
+  <div class="crow r" id="r6"><span>بلا دخل يغطي التكاليف</span><span class="s dn">▼</span></div>
+  <div class="crow r" id="r7"><span>وأحياناً بلا مبيعات أصلاً</span><span class="s dn">▼</span></div>
+  <div style="text-align:center;margin-top:14px"><span class="pill p-red" id="p8" style="position:static;transform:none;display:inline-block">والدراسة لم تحسب لها حساباً</span></div>
+</div>
+<div class="card yellow" id="c3"><div class="ttl" style="color:#9a7b35">قاعدتنا قبل تشغيل أي مصنع</div>
+  <div class="crow g" id="r8"><span><img src="img3d/coin.png" style="width:80px;vertical-align:middle"> احتياطي <span class="num">12</span> شهراً</span><span class="s" style="font-size:34px;color:#555">أجور العمال</span></div>
+  <div class="crow g" id="r9"><span><img src="img3d/wood.png" style="width:80px;vertical-align:middle"> مواد أولية <span class="num">6</span> أشهر</span><span class="s up">✓</span></div>
+</div>
+<div class="card" id="c4"><div class="big" style="color:#555;font-size:54px">المصنع لا يموت لأنه لا يربح...</div>
+  <div class="big" id="r10" style="color:#d63c31;opacity:0;margin-top:20px">بل لأن المال نفد<br>قبل أن يصل الربح</div>
+</div>
+<div class="card yellow" id="c5"><div class="ttl" style="color:#9a7b35">وأنت...</div>
+  <div class="big" id="r11" style="color:#d63c31;opacity:0">هل تعرف مشروعاً<br>أُغلق في سنته الأولى؟</div>
+  <div style="text-align:center;margin-top:24px"><span class="pill p-dark" id="p9" style="position:static;transform:none;display:inline-block;font-size:52px">اكتب قصته 👇</span></div>
+</div>
+
+<div id="cap"></div>
+<div id="hypo">حالة افتراضية للتوضيح</div>
+<div id="brand">KOUACHE <span>GROUP</span></div>
+<div id="flash"></div>
+<div id="outro"><div style="font-size:52px;font-weight:900;color:#D9AE5B;margin-bottom:50px">لا تبدأ مصنعاً بلا احتياطي.</div><div class="logo">KOUACHE <span>GROUP</span></div><div style="font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:8px;color:#D9AE5B;margin-top:30px;direction:ltr">BUSINESS • STRATEGY • GROWTH</div></div>
+
+<script>
+const TOTAL=window.TOTAL=81.6;
+const WORDS=__WORDS__;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), E=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-Math.pow(1-x,3), lerp=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function seq(t,k){let v=k[0][1];for(let i=1;i<k.length;i++){v=lerp(v,k[i][1],eo(E(t,k[i][0],k[i][0]+0.8)));}return v;}
+// show(id,t,in,out,pop): fade/pop an element between in and out
+function show(id,t,a,b,pop){const el=$(id);const p=E(t,a,a+0.35),q=b?1-E(t,b-0.3,b):1;el.style.opacity=eo(p)*q;
+  const base=el.classList.contains('pill')&&el.style.position!=='static'?'translateX(-50%) ':'';el.style.transform=base+(pop?`scale(${p<1?1.4-0.4*eo(p):1})`:`translateY(${(1-eo(p))*24}px)`);}
+let wk='';const cols=['#e5534b','#2f6fd0','#2fa866','#F28C28','#8e5cc9','#d6a21e','#2fa8a8','#c94f8a'];
+for(let i=0;i<8;i++){const x=60+i*95;wk+=`<g class="wk" opacity="0" transform="translate(${x},600)"><circle cx="0" cy="30" r="22" fill="#f1c9a5"/><rect x="-26" y="54" width="52" height="80" rx="20" fill="${cols[i]}"/></g>`;}
+$('workers').innerHTML=wk;
+window.render=function(t){
+  ['cl1','cl2','cl3'].forEach((c,i)=>$(c).style.transform=`translateX(${Math.sin(t*0.1+i)*60}px)`);
+  $('smoke').setAttribute('transform',`translate(0,${-((t*18)%30)})`);
+  // phase-2 camera: factory shrinks to the ground
+  const cam=eo(E(t,36.3,37.3));
+  $('world').style.transform=`scale(${1-0.55*cam}) translateY(${cam*60}px)`;
+  // scoreboards
+  show('b1',t,0,13.3); show('b2',t,13.4,36.3); show('b3',t,20.2,36.3);
+  $('boards').style.opacity=1-cam; ['b1','b2','b3'].forEach(b=>$(b).style.display=+$(b).style.opacity>0?'block':'none');
+  const cash=seq(t,[[0,0],[13.6,1000000],[20.5,960000],[22.6,920000],[24.0,880000],[25.0,840000]]);
+  $('cash').textContent=fmt(cash); $('b2').classList.toggle('red',t>20.4); $('cashAr').textContent=t>20.4?'▼':'▲'; $('cashAr').className='ar '+(t>20.4?'dn':'up');
+  $('sales').textContent=t>29.5?fmt(seq(t,[[0,0],[29.6,120000]])):'$0';
+  $('tgt').textContent=t<13.3?'الخطة':(t<20.2?'البداية':'الواقع'); show('tg',t,0,36.3);
+  // pills
+  show('p1',t,3.6,6.6); show('p2',t,6.7,10.3,true); show('p3',t,11.2,13.3);
+  show('p4',t,17.3,20.2); show('p5',t,20.3,27.1); show('p6',t,24.7,27.1,true); show('p7',t,28.9,36.3,true);
+  $('mon').textContent='شهر '+(t<22.6?1:(t<23.5?2:3));
+  // factory life
+  $('mach').setAttribute('opacity',E(t,17.8,18.4));
+  document.querySelectorAll('.wk').forEach((w,i)=>w.setAttribute('opacity',E(t,17.3+i*0.12,17.6+i*0.12)));
+  $('factory').style.filter=(t>8.2&&t<10.3)?'grayscale(.6) brightness(.85)':'none';
+  // phase-2 cards
+  show('c1',t,36.4,38.5); show('r1',t,36.6); show('r2',t,36.9); show('r3',t,37.2); show('r4',t,37.4,0,true);
+  show('c2',t,38.6,52.6); show('r5',t,43.3,0,true); show('r6',t,44.6); show('r7',t,46.6); show('p8',t,49.4,0,true);
+  show('c3',t,52.7,64.4); show('r8',t,56.2,0,true); show('r9',t,61.4,0,true);
+  show('c4',t,64.5,70.6); show('r10',t,67.3,0,true);
+  show('c5',t,70.7,76.6); show('r11',t,71.5,0,true); show('p9',t,74.6,0,true);
+  // caption
+  const cap=$('cap'), w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08);
+  if(w&&t<76.7){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.1);cap.style.opacity=1;cap.style.transform=`scale(${0.85+0.15*eo(p)})`;} else cap.style.opacity=0;
+  $('hypo').style.opacity=1-E(t,5,5.5);
+  const fl=[8.2,32.4,43.3].reduce((m,f)=>Math.max(m,t>=f?Math.exp(-(t-f)*3):0),0); $('flash').style.opacity=fl;
+  $('outro').style.opacity=E(t,76.7,77.3);
+};
+render(0);
+</script>
+</body>
+</html>

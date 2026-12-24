@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""«صوت» — Arabic voiceover generator for Kouache videos (Microsoft Azure Speech).
+"""«صوت» — Arabic voiceover generator for Kouache videos.
+Default engine: Chatterbox Multilingual (open source, natural delivery, runs locally; see README).
+Other engines: Microsoft Azure Speech (SSML control), Edge preview.
 
 Script (plain Arabic) → prepared text → SSML (pauses, speed, pronunciation) → Azure neural voice
 → voice.mp3 + words.json ([[start, end, "word"], ...]) for the video captions.
@@ -210,7 +212,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('script'); ap.add_argument('out')
     ap.add_argument('--voice', default='ar-AE-HamdanNeural'); ap.add_argument('--rate', default='+0%')
-    ap.add_argument('--pitch', default='+0%'); ap.add_argument('--engine', default='azure', choices=['azure', 'azure-rest', 'edge'])
+    ap.add_argument('--pitch', default='+0%'); ap.add_argument('--engine', default='chatterbox', choices=['chatterbox', 'azure', 'azure-rest', 'edge'])
     ap.add_argument('--ssml-only', action='store_true'); ap.add_argument('--list-voices', action='store_true')
     a = ap.parse_args()
     if a.list_voices:
@@ -228,7 +230,20 @@ def main():
     if a.ssml_only: return
     mp3 = out / 'voice.mp3'
     region, key = os.environ.get('AZURE_SPEECH_REGION', ''), os.environ.get('AZURE_SPEECH_KEY', 'injected-by-proxy')
-    if a.engine == 'edge': words = edge_preview(toks, a.voice, a.rate, mp3)
+    if a.engine == 'chatterbox':
+        # spoken text with lexicon applied; sentences keep their punctuation for natural pauses
+        spoken = ''
+        for t in toks:
+            spoken += (' ' + t[1]) if t[0] == 'w' else ('...' if t[0] == 'b' and t[1] >= 500 else '،' if t[0] == 'b' else t[1] + '\n' if t[0] == 'stop' else '')
+        (out / 'spoken.txt').write_text(spoken.strip(), encoding='utf-8')
+        import subprocess
+        py = os.environ.get('SAWT_PYTHON', sys.executable)
+        ref = os.environ.get('SAWT_REF', str(HERE / 'voices' / 'kouache_male_ref.wav'))
+        subprocess.run([py, str(HERE / 'chatterbox_engine.py'), str(out / 'spoken.txt'), ref, str(out), '0.7', '0.3'], check=True,
+                       env={**os.environ, 'HF_HUB_DISABLE_XET': '1'})
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(out / 'voice.wav'), '-b:a', '192k', str(mp3)], check=True)
+        words = json.loads((out / 'words.json').read_text(encoding='utf-8'))
+    elif a.engine == 'edge': words = edge_preview(toks, a.voice, a.rate, mp3)
     else:
         if not region: sys.exit('AZURE_SPEECH_REGION is not set (e.g. westeurope)')
         words = (azure_sdk if a.engine == 'azure' else azure_rest)(ssml, mp3, region, key)
