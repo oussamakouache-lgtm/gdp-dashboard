@@ -1,0 +1,180 @@
+<style>
+.shopsign{font-family:Cairo;font-weight:900}
+.ptag{position:absolute;padding:4px 26px;border-radius:18px;border:5px solid #fff;color:#fff;font-size:64px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:translateX(-50%)}
+.card .big.sm{font-size:52px}
+.duo{display:flex;gap:24px;justify-content:center;margin-top:20px}
+.duo .pill{position:static;transform:none;display:inline-block}
+</style>
+<div id="sky"></div>
+<div class="cloud" style="top:150px;left:60px;width:220px" id="cl1"></div>
+<div class="cloud" style="top:560px;left:700px;width:260px" id="cl2"></div>
+<div class="cloud" style="top:820px;left:120px;width:180px" id="cl3"></div>
+<svg id="city" viewBox="0 0 1080 220" preserveAspectRatio="none"><path fill="#b7bdc0" d="M0 220V120h70V80h60v40h50V60h90v60h40V90h70v30h60V40h80v80h50V70h70v50h60V100h90v20h60V60h80v60h50V90h40v130z"/></svg>
+<div id="ground"></div>
+
+<div id="world">
+  <svg id="place" style="position:absolute;left:0;top:900px;width:1080px;height:600px" viewBox="0 0 1080 600">
+    <!-- competitor shop (left) -->
+    <g id="comp" opacity="0">
+      <rect x="60" y="150" width="440" height="450" fill="#f6efe2" stroke="#2e6f7e" stroke-width="10"/>
+      <g id="awnC"></g>
+      <rect x="170" y="92" width="220" height="58" rx="14" fill="#d63c31"/><text x="280" y="134" text-anchor="middle" class="shopsign" font-size="38" fill="#fff">الجديد</text>
+      <rect x="100" y="250" width="160" height="110" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="300" y="250" width="160" height="110" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/>
+      <rect x="230" y="420" width="100" height="180" fill="#8b5e3c"/>
+    </g>
+    <!-- my shop (right) -->
+    <g id="mine">
+      <rect x="580" y="150" width="440" height="450" fill="#f6efe2" stroke="#2e6f7e" stroke-width="10"/>
+      <g id="awnM"></g>
+      <rect x="690" y="92" width="220" height="58" rx="14" fill="#2fa866"/><text x="800" y="134" text-anchor="middle" class="shopsign" font-size="38" fill="#fff">محلك</text>
+      <rect x="620" y="250" width="160" height="110" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/><rect x="820" y="250" width="160" height="110" rx="10" fill="#bfe0ec" stroke="#2e6f7e" stroke-width="6"/>
+      <g fill="#F28C28"><rect x="640" y="318" width="34" height="38" rx="6"/><rect x="690" y="324" width="30" height="32" rx="6" fill="#2fa866"/><rect x="734" y="314" width="30" height="42" rx="6" fill="#2f6fd0"/><rect x="840" y="318" width="34" height="38" rx="6" fill="#d6a21e"/><rect x="890" y="324" width="30" height="32" rx="6" fill="#d63c31"/><rect x="934" y="314" width="30" height="42" rx="6" fill="#8e5cc9"/></g>
+      <rect x="750" y="420" width="100" height="180" fill="#8b5e3c"/>
+    </g>
+    <g id="cust"></g>
+  </svg>
+  <div class="ptag num" id="tagM" style="left:800px;top:880px;background:#1e7a4c">$50</div>
+  <div class="ptag num" id="tagC" style="left:280px;top:880px;background:#d63c31;opacity:0">?</div>
+  <div style="position:absolute;left:900px;top:890px;font-size:52px;opacity:0" id="lock">🔒</div>
+
+  <div id="boards">
+    <div class="sb gold" id="b1" style="width:310px"><div class="lb">سعر الحبة</div><div class="v"><span class="num" id="vp">$50</span></div></div>
+    <div class="sb" id="b2" style="width:310px"><div class="lb">زبائن الشهر</div><div class="v"><span class="num" id="vc">1,000</span></div></div>
+    <div class="sb" id="b3" style="width:340px"><div class="lb">ربحك آخر الشهر</div><div class="v"><span class="num" id="vr">$10,000</span><span class="ar up" id="ar3">▲</span></div></div>
+  </div>
+  <div class="tagtop" id="tg"><span id="tgt">البداية</span></div>
+  <div class="pill p-red" id="p1" style="top:520px">نفس البضاعة · بسعر أرخص</div>
+  <div class="pill p-white" id="p2" style="top:520px">ماذا ستفعل؟</div>
+  <div class="pill p-dark" id="p3" style="top:620px">أغلبنا يخفّض مثله</div>
+  <div class="pill p-white" id="p4" style="top:520px">التكلفة <span class="num">$30</span> · يبقى لك <span class="num">$20</span></div>
+  <div class="pill p-white" id="p5" style="top:520px">بعد الإيجار والرواتب</div>
+  <div class="pill p-red" id="p6" style="top:520px"><span class="num">200</span> زبون ذهبوا إليه</div>
+  <div class="pill p-green" id="p7" style="top:520px">فزت! 🎉</div>
+  <div class="pill p-red" id="p8" style="top:520px">نفس الزبائن · نفس التعب</div>
+  <div class="pill p-white" id="p9" style="top:520px">ثبّت سعرك 🔒</div>
+  <div class="pill p-white" id="p10" style="top:520px">دعهم يذهبون</div>
+  <div class="pill p-green" id="p11" style="top:520px"><span class="num">800</span> زبون = <span class="num">$6,000</span></div>
+  <div class="pill p-red" id="p12" style="top:620px"><span class="num">1,000</span> زبون = <span class="num">$0</span></div>
+</div>
+
+<!-- phase 2 cards -->
+<div class="card" id="c1"><div class="ttl">لماذا؟</div>
+  <div class="big sm" style="color:#1e2a2f">الـ<span class="num">$5</span> التي خفّضتها...</div>
+  <div class="crow" id="r1" style="background:#f2f2f2;justify-content:center"><span style="color:#777">لم تنزل على من رحلوا فقط</span></div>
+  <div class="crow r" id="r2" style="justify-content:center"><span style="color:#d63c31">بل على كل زبون عندك ▼</span></div>
+</div>
+<div class="card" id="c2"><div class="ttl">قبل أن تخفّض... احسبها</div>
+  <div class="crow g" id="r3"><span>ربحك في الحبة</span><span class="num up">$20</span></div>
+  <div class="crow r" id="r4"><span>خفّضت</span><span class="num dn">−$5</span></div>
+  <div class="big" id="r5" style="color:#d63c31;opacity:0;margin-top:10px">= ربع ربحك ذهب</div>
+</div>
+<div class="card yellow" id="c3"><div class="ttl" style="color:#9a7b35">القاعدة</div>
+  <div class="big sm" id="r6" style="color:#1e2a2f;opacity:0">من رحلوا أقل من<br><span style="color:#d63c31">ربع زبائنك؟</span></div>
+  <div style="text-align:center;margin-top:24px"><span class="pill p-green" id="p13" style="position:static;transform:none;display:inline-block;font-size:60px">ثبّت 🔒</span></div>
+</div>
+<div class="card" id="c4"><div class="ttl" style="color:#2fa866">الأولى</div>
+  <div class="big sm" id="r7" style="color:#d63c31;opacity:0">لا تخفّض المحل كله</div>
+  <div class="crow g" id="r8"><span>صنف واحد يحفظ الناس سعره</span><span class="s up">✓</span></div>
+  <div class="crow" id="r9" style="background:#f2f2f2"><span>والباقي في مكانه</span><span class="s" style="color:#777">🔒</span></div>
+</div>
+<div class="card" id="c5"><div class="ttl" style="color:#2fa866">الثانية</div>
+  <div class="big sm" id="r10" style="color:#d63c31;opacity:0">لا تبع الشيء نفسه</div>
+  <div class="crow g" id="r11"><span><img src="img3d/truck.png" style="width:70px;vertical-align:middle"> توصيل</span><span class="s up">+</span></div>
+  <div class="crow g" id="r12"><span><img src="img3d/check.png" style="width:70px;vertical-align:middle"> ضمان</span><span class="s up">+</span></div>
+  <div class="crow g" id="r13"><span><img src="img3d/tools.png" style="width:70px;vertical-align:middle"> تركيب</span><span class="s up">+</span></div>
+  <div style="text-align:center;margin-top:10px"><span class="pill p-dark" id="p14" style="position:static;transform:none;display:inline-block">عندها لا يُقارَن بأحد</span></div>
+</div>
+<div class="card" id="c6"><div class="ttl" style="color:#2fa866">الثالثة</div>
+  <div class="big sm" id="r14" style="color:#1e2a2f;opacity:0">من بقوا معك<br>لم يبقوا لأجل السعر</div>
+  <div class="crow g" id="r15"><span>اعرف أسماءهم ودلّلهم</span><span class="s">🤝</span></div>
+  <div class="crow g" id="r16"><span>يعود نصف من رحلوا</span><span class="s up">▲</span></div>
+  <div class="big" id="r17" style="color:#2fa866;opacity:0;font-size:56px"><span class="num">$8,000</span> وسعرك لم ينكسر</div>
+</div>
+<div class="card" id="c7"><div class="ttl" style="color:#d63c31">لكن انتبه ⚠️</div>
+  <div class="crow r" id="r18"><span>رحل أكثر من الربع</span><span class="s dn">▼</span></div>
+  <div class="crow r" id="r19"><span>أو يبيع بسعر تكلفتك</span><span class="s dn">▼</span></div>
+  <div class="big sm" id="r20" style="opacity:0;margin-top:14px;color:#1e2a2f">لا تحاربه بالسلعة نفسها...<br><span style="color:#2fa866">غيّرها</span></div>
+</div>
+<div class="card" id="c8">
+  <div class="big" style="color:#555;font-size:58px">حرب السعر<br>يفوز فيها واحد فقط</div>
+  <div class="big" id="r21" style="color:#d63c31;opacity:0;margin-top:20px">من تكلفته أقل</div>
+</div>
+<div class="card yellow" id="c9"><div class="ttl" style="color:#9a7b35">وأنت؟</div>
+  <div class="big sm" id="r22" style="color:#1e2a2f;opacity:0">لو فتح بجانبك غداً<br>من يبيع أرخص...</div>
+  <div class="duo"><span class="pill p-red" id="p15" style="font-size:56px">تخفّض؟</span><span class="pill p-green" id="p16" style="font-size:56px">أم تثبت؟</span></div>
+  <div style="text-align:center;margin-top:20px"><span class="pill p-dark" id="p17" style="position:static;transform:none;display:inline-block">اكتب جوابك 👇</span></div>
+</div>
+
+<div id="cap"></div>
+<div id="hypo">حالة افتراضية للتوضيح</div>
+<div id="brand">KOUACHE <span>GROUP</span></div>
+<div id="flash"></div>
+<div id="outro"><div style="font-size:50px;font-weight:900;color:#D9AE5B;margin-bottom:50px;text-align:center;line-height:1.5">لا تدخل حرب السعر<br>إلا إن كانت تكلفتك أقل.</div><div class="logo">KOUACHE <span>GROUP</span></div><div style="font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:8px;color:#D9AE5B;margin-top:30px;direction:ltr">BUSINESS • STRATEGY • GROWTH</div></div>
+
+<script>
+const VEND=119.5, TOTAL=window.TOTAL=VEND+5;
+const WORDS=__WORDS__;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), E=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-Math.pow(1-x,3), lerp=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en-US'), usd=n=>'$'+fmt(n);
+function seq(t,k){let v=k[0][1];for(let i=1;i<k.length;i++){v=lerp(v,k[i][1],eo(E(t,k[i][0],k[i][0]+0.8)));}return v;}
+function step(t,k){let v=k[0][1];for(const [a,b] of k)if(t>=a)v=b;return v;}
+function show(id,t,a,b,pop){const el=$(id);const p=E(t,a,a+0.35),q=b?1-E(t,b-0.3,b):1;el.style.opacity=eo(p)*q;
+  const base=el.classList.contains('pill')&&el.style.position!=='static'&&!el.parentElement.classList.contains('duo')?'translateX(-50%) ':'';el.style.transform=base+(pop?`scale(${p<1?1.4-0.4*eo(p):1})`:`translateY(${(1-eo(p))*24}px)`);}
+function awn(x0,c){let s='';for(let i=0;i<8;i++)s+=`<rect x="${x0+i*55}" y="150" width="55" height="46" fill="${i%2?'#fff':c}"/><path d="M${x0+i*55} 196 q27.5 22 55 0" fill="${i%2?'#fff':c}"/>`;return s;}
+$('awnM').innerHTML=awn(580,'#2fa866'); $('awnC').innerHTML=awn(60,'#d63c31');
+const cols=['#e5534b','#2f6fd0','#2fa866','#F28C28','#8e5cc9','#d6a21e','#2fa8a8','#c94f8a','#2f6fd0','#e5534b'];
+let cu='';for(let i=0;i<10;i++)cu+=`<g class="cu" opacity="0"><circle cx="0" cy="22" r="17" fill="#f1c9a5"/><rect x="-20" y="40" width="40" height="62" rx="16" fill="${cols[i]}"/></g>`;
+$('cust').innerHTML=cu;
+const homeX=i=>604+i*44, awayX=k=>150+k*60;
+window.render=function(t){
+  ['cl1','cl2','cl3'].forEach((c,i)=>$(c).style.transform=`translateX(${Math.sin(t*0.1+i)*60}px)`);
+  const cam=eo(E(t,53.6,54.6));
+  $('world').style.transform=`scale(${1-0.55*cam}) translateY(${cam*60}px)`;
+  // competitor shop
+  const cp=E(t,1.4,1.9); $('comp').setAttribute('opacity',cp); $('comp').setAttribute('transform',`translate(280,600) scale(${0.6+0.4*eo(cp)}) translate(-280,-600)`);
+  // customers: two leave and come back, then leave for good
+  const away=Math.max(eo(E(t,22.0,23.0))*(1-eo(E(t,25.2,26.2)))*(t<39.8?1:0), eo(E(t,44.0,45.0)));
+  document.querySelectorAll('.cu').forEach((g,i)=>{g.setAttribute('opacity',E(t,0.3+i*0.08,0.6+i*0.08));
+    let x=homeX(i); if(i>=8){x=lerp(homeX(i),awayX(i-8),away);}
+    const hop=(t>9&&t<53.6)?0:0; g.setAttribute('transform',`translate(${x},${492-hop})`);});
+  // world numbers
+  const pM=step(t,[[0,50],[24.0,45],[33.6,40],[39.8,50]]), pC=step(t,[[0,0],[20.6,45],[32.8,40],[39.8,45]]);
+  $('tagM').textContent='$'+pM; $('tagM').style.background=pM<50?'#d63c31':'#1e7a4c';
+  $('tagC').textContent=pC?'$'+pC:'?'; $('tagC').style.opacity=E(t,1.6,1.9)*(1);
+  $('lock').style.opacity=E(t,42.2,42.5);
+  // boards
+  show('b1',t,10.2,53.6); show('b2',t,14.6,53.6); show('b3',t,17.6,53.6); $('boards').style.opacity=1-cam;
+  ['b1','b2','b3'].forEach(b=>$(b).style.display=+$(b).style.opacity>0?'block':'none');
+  $('vp').textContent='$'+pM; $('b1').className='sb '+(pM<50?'red':'gold');
+  const nc=seq(t,[[0,1000],[22.6,800],[25.2,1000],[39.8,1000],[44.2,800]]); $('vc').textContent=fmt(nc); $('b2').className='sb'+(nc<999?' red':'');
+  const pr=seq(t,[[0,10000],[28.6,5000],[38.2,0],[39.8,10000],[46.6,6000]]); $('vr').textContent=usd(pr);
+  const down=(t>28.6&&t<39.8)||t>46.6; $('b3').className='sb'+(down&&pr<1?' red':(down&&t<39.8?' red':'')); $('ar3').textContent=down?'▼':'▲'; $('ar3').className='ar '+(down?'dn':'up');
+  if(t>46.6){$('b3').className='sb';$('ar3').textContent='✓';$('ar3').className='ar up';}
+  $('tgt').textContent=t<24?'البداية':(t<39.8?'إذا خفّضت':'إذا ثبّتّ'); show('tg',t,0,53.6);
+  // pills
+  show('p1',t,3.0,5.8); show('p2',t,5.8,9.0,true); show('p3',t,7.4,9.0);
+  show('p4',t,12.2,16.0); show('p5',t,16.0,17.6);
+  show('p6',t,22.2,24.0,true); show('p7',t,26.8,27.8,true); show('p8',t,35.0,39.8,true);
+  show('p9',t,42.2,44.0,true); show('p10',t,44.8,46.2); show('p11',t,49.4,53.6,true); show('p12',t,51.6,53.6,true);
+  // cards
+  show('c1',t,53.7,60.3); show('r1',t,56.2); show('r2',t,58.2,0,true);
+  show('c2',t,60.4,66.5); show('r3',t,62.4); show('r4',t,63.6); show('r5',t,64.8,0,true);
+  show('c3',t,66.6,73.1); show('r6',t,66.7); show('p13',t,69.0,0,true);
+  show('c4',t,73.2,79.9); show('r7',t,74.0,0,true); show('r8',t,75.8); show('r9',t,78.6);
+  show('c5',t,80.0,87.9); show('r10',t,81.0,0,true); show('r11',t,83.2); show('r12',t,84.0); show('r13',t,84.6); show('p14',t,86.4,0,true);
+  show('c6',t,88.0,100.3); show('r14',t,89.0); show('r15',t,91.8); show('r16',t,95.6); show('r17',t,97.6,0,true);
+  show('c7',t,100.4,108.5); show('r18',t,101.6); show('r19',t,103.6); show('r20',t,105.6,0,true);
+  show('c8',t,108.6,113.5); show('r21',t,111.6,0,true);
+  show('c9',t,113.6,VEND); show('r22',t,114.2); show('p15',t,116.6,0,true); show('p16',t,117.6,0,true); show('p17',t,118.3,0,true);
+  // caption
+  const cap=$('cap'), w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08);
+  if(w&&t<VEND){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?!«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.1);cap.style.opacity=1;cap.style.transform=`scale(${0.85+0.15*eo(p)})`;} else cap.style.opacity=0;
+  $('hypo').style.opacity=1-E(t,5,5.5);
+  const fl=[22.2,28.6,38.4,58.2].reduce((m,f)=>Math.max(m,t>=f?Math.exp(-(t-f)*3):0),0); $('flash').style.opacity=fl;
+  $('outro').style.opacity=E(t,VEND,VEND+0.6);
+};
+render(0);
+</script>
+</body>
+</html>

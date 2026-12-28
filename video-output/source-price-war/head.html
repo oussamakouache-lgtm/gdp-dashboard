@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kouache World</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:#cfe0e8;position:relative}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#9fc1d3 0%,#cfe0e8 45%,#e7e3d6 72%)}
+.cloud{position:absolute;height:46px;border-radius:40px;background:rgba(255,255,255,.75)}
+#city{position:absolute;left:0;right:0;top:1180px;height:220px}
+#ground{position:absolute;left:0;right:0;top:1500px;bottom:0;background:#7d7a76}
+#ground::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#6a6763}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px}
+.num{font-family:Montserrat;font-weight:800;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* scoreboards */
+#boards{position:absolute;top:250px;left:0;right:0;display:flex;justify-content:center;gap:28px}
+.sb{width:440px;background:#1e2a2f;border:5px solid #2fbf71;border-radius:26px;padding:16px 20px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0}
+.sb.red{border-color:#e5534b}.sb.gold{border-color:#D9AE5B}
+.sb .lb{font-size:30px;color:#b8c2c6;font-weight:700}
+.sb .v{font-size:58px;color:#fff;line-height:1.15}
+.sb .ar{font-size:44px;margin-right:10px}
+.up{color:#2fbf71}.dn{color:#e5534b}
+.tagtop{position:absolute;top:196px;left:0;right:0;text-align:center}
+.tagtop span{background:#1e2a2f;color:#fff;font-size:30px;font-weight:800;padding:6px 26px;border-radius:14px}
+/* pills */
+.pill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:40px;font-weight:900;padding:8px 34px;border-radius:40px;opacity:0;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.p-red{background:#d63c31;color:#fff}.p-green{background:#2fa866;color:#fff}.p-white{background:#fff;color:#1e2a2f;border:3px solid #1e2a2f}.p-dark{background:#1e2a2f;color:#fff}
+/* info card (phase 2) */
+.card{position:absolute;left:70px;right:70px;top:230px;background:#fff;border:5px solid #1e2a2f;border-radius:34px;padding:34px 44px;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.card.yellow{background:#fffdf3;border-color:#D9AE5B}
+.card .ttl{text-align:center;font-size:46px;font-weight:900;color:#6b6b6b;margin-bottom:18px}
+.crow{display:flex;justify-content:space-between;align-items:center;font-size:48px;font-weight:900;color:#1e2a2f;padding:16px 10px;border-radius:18px;margin:10px 0;opacity:0}
+.crow.g{background:#e7f6ee}.crow.r{background:#fde6e4}
+.crow .s{font-size:44px}
+.big{font-size:64px;font-weight:900;text-align:center;line-height:1.35}
+/* caption */
+#cap{position:absolute;left:0;right:0;top:1590px;text-align:center;font-size:120px;font-weight:900;color:#fff;
+  -webkit-text-stroke:10px #1b1b1b;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35);opacity:0}
+#hypo{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:30px;font-weight:800;color:#f1efe9}
+#brand{position:absolute;top:120px;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:4px;color:#1e2a2f;direction:ltr}
+#brand span{color:#F28C28}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(214,60,49,.5));opacity:0}
+#outro{position:absolute;inset:0;background:#0e0e11;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.logo{font-family:Montserrat;font-weight:800;font-size:84px;letter-spacing:6px;color:#F4F1EA;direction:ltr}.logo span{color:#F28C28}
+</style>
+</head>
+<body>
