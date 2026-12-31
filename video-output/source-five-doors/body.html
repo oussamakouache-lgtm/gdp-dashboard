@@ -1,0 +1,263 @@
+<style>
+.card .big.sm{font-size:52px}
+.fix{display:flex;align-items:center;gap:30px;margin-top:10px}
+.door{width:150px;height:210px;border-radius:14px 14px 0 0;position:relative;flex:none;transition:none;border:6px solid #1e2a2f}
+.door .n{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:#fff;border:5px solid #1e2a2f;font-family:Montserrat;font-weight:800;font-size:36px;line-height:54px;text-align:center;color:#1e2a2f}
+.door .knob{position:absolute;left:18px;top:110px;width:18px;height:18px;border-radius:50%;background:#F4D37A}
+.door .ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;color:#fff;opacity:0}
+.ftxt{font-size:50px;font-weight:900;color:#1e2a2f;line-height:1.35}
+.ftxt small{display:block;font-size:36px;color:#6b6b6b;font-weight:800}
+.ill{margin-top:22px;text-align:center}
+.minidoors{display:flex;gap:22px;justify-content:center;margin-top:26px}
+.md{width:92px;height:130px;background:#d63c31;border:5px solid #1e2a2f;border-radius:10px 10px 0 0;color:#fff;font-family:Montserrat;font-weight:800;font-size:44px;display:flex;align-items:center;justify-content:center;opacity:0}
+.bars{display:flex;gap:70px;justify-content:center;align-items:flex-end;height:330px;margin-top:40px;margin-bottom:60px}
+.bar{width:180px;border-radius:18px 18px 0 0;position:relative}
+.bar span{position:absolute;top:-70px;left:0;right:0;text-align:center;font-family:Montserrat;font-weight:800;font-size:56px}
+.bar b{position:absolute;bottom:-56px;left:0;right:0;text-align:center;font-size:32px;color:#555}
+.phone{width:600px;height:560px;border:10px solid #1e2a2f;border-radius:48px;background:#fff;margin:0 auto;position:relative;overflow:hidden}
+.chat{position:absolute;left:24px;right:24px;border-radius:18px;padding:10px 16px;font-size:34px;font-weight:800;opacity:0}
+.nums{display:flex;gap:18px;justify-content:center;margin-top:26px}
+.nums div{width:96px;height:96px;border-radius:50%;background:#d63c31;color:#fff;font-family:Montserrat;font-weight:800;font-size:50px;display:flex;align-items:center;justify-content:center;opacity:0;border:5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+</style>
+<div id="sky"></div>
+<div class="cloud" style="top:150px;left:60px;width:220px" id="cl1"></div>
+<div class="cloud" style="top:560px;left:700px;width:260px" id="cl2"></div>
+<div class="cloud" style="top:820px;left:120px;width:180px" id="cl3"></div>
+<svg id="city" viewBox="0 0 1080 220" preserveAspectRatio="none"><path fill="#b7bdc0" d="M0 220V120h70V80h60v40h50V60h90v60h40V90h70v30h60V40h80v80h50V70h70v50h60V100h90v20h60V60h80v60h50V90h40v130z"/></svg>
+<div id="ground"></div>
+
+<div id="world">
+ <svg id="place" style="position:absolute;left:0;top:760px;width:1080px;height:740px" viewBox="0 0 1080 740">
+  <!-- building shell (cut-away) -->
+  <rect x="60" y="150" width="960" height="590" fill="#fbf6ec" stroke="#2e6f7e" stroke-width="10"/>
+  <rect x="40" y="112" width="1000" height="42" rx="8" fill="#2e6f7e"/>
+  <rect x="420" y="50" width="240" height="64" rx="16" fill="#2fa866"/><text x="540" y="96" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="42" fill="#fff">محلك</text>
+  <rect x="65" y="690" width="950" height="50" fill="#d9b483"/><rect x="65" y="688" width="950" height="6" fill="#b88f5c"/>
+  <!-- entrance on the left wall -->
+  <rect x="55" y="470" width="20" height="220" fill="#bfe0ec"/>
+  <!-- lamps -->
+  <g fill="#1e2a2f"><rect x="248" y="155" width="4" height="26"/><path d="M230 181h40l-8 14h-24z"/><rect x="538" y="155" width="4" height="26"/><path d="M520 181h40l-8 14h-24z"/><rect x="828" y="155" width="4" height="26"/><path d="M810 181h40l-8 14h-24z"/></g>
+  <!-- shelves -->
+  <g id="shelves"></g>
+  <!-- doors -->
+  <g id="doors"></g>
+  <!-- counter + cashier -->
+  <g id="cashier" transform="translate(930,0)"></g>
+  <rect x="830" y="590" width="180" height="100" rx="8" fill="#2fa866"/><rect x="824" y="580" width="192" height="16" rx="6" fill="#1e7a4c"/>
+  <rect x="870" y="548" width="44" height="32" rx="4" fill="#1e2a2f"/><rect x="876" y="553" width="32" height="20" fill="#7fd3ff"/>
+  <g id="sign" opacity="0"><rect x="780" y="300" width="230" height="82" rx="12" fill="#d63c31" stroke="#fff" stroke-width="5"/><text x="895" y="334" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="28" fill="#fff">لا يُرد</text><text x="895" y="368" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="28" fill="#fff">ولا يُستبدل</text></g>
+  <!-- staff with phone -->
+  <g id="staff"></g>
+  <!-- customers -->
+  <g id="cust"></g>
+  <g id="bubbles"></g>
+ </svg>
+
+ <div id="boards">
+  <div class="sb gold" id="b1" style="width:310px"><div class="lb">دخلوا</div><div class="v"><span class="num" id="v1">0</span></div></div>
+  <div class="sb" id="b2" style="width:310px"><div class="lb">اشتروا</div><div class="v"><span class="num" id="v2">10</span><span class="ar up">🛍️</span></div></div>
+  <div class="sb red" id="b3" style="width:340px"><div class="lb" id="l3">خرجوا فارغين</div><div class="v"><span class="num" id="v3">90</span></div></div>
+ </div>
+ <div class="tagtop" id="tg"><span id="tgt">اليوم</span></div>
+ <div class="pill p-red" id="p1" style="top:520px"><span class="num">90</span> خرجوا بأيدٍ فارغة!</div>
+ <div class="pill p-dark" id="p2" style="top:520px">📢 تدفع إعلاناً… ليخرج <span class="num">90</span> غيرهم</div>
+ <div class="pill p-white" id="p3" style="top:520px">تعال نتتبّعهم 👣</div>
+ <div class="pill p-white" id="p4" style="top:520px"><span class="num">40</span> يتفرّجون فقط · لا بأس</div>
+ <div class="pill p-green" id="p5" style="top:520px"><span class="num">60</span> جاؤوا ليشتروا!</div>
+ <div class="pill p-red" id="d1" style="top:520px">الباب ① لا يوجد سعر</div>
+ <div class="pill p-white" id="d1b" style="top:620px">استحوا أن يسألوا</div>
+ <div class="pill p-red" id="d2" style="top:520px">الباب ② لا أحد يجيب</div>
+ <div class="pill p-red" id="d3" style="top:520px">الباب ③ المقاس غير متوفر</div>
+ <div class="pill p-white" id="d3b" style="top:620px">ولم يخبرهم أحد متى يصل</div>
+ <div class="pill p-red" id="d4" style="top:520px">الباب ④ الطابور طويل</div>
+ <div class="pill p-red" id="d5" style="top:520px">الباب ⑤ لا يُرد ولا يُستبدل</div>
+ <div class="pill p-dark" id="p6" style="top:520px">⚠️ وهذه العبارة ممنوعة أصلاً</div>
+ <div class="pill p-red" id="p7" style="top:520px">وصل <span class="num">10</span> من <span class="num">100</span></div>
+</div>
+
+<!-- phase 2 -->
+<div class="card" id="c1">
+ <div class="big sm" style="color:#555">لا ينقصك زبائن...</div>
+ <div class="big" id="r1" style="color:#d63c31;opacity:0">عندك 5 أبواب مفتوحة</div>
+ <div class="minidoors" id="md"><div class="md">1</div><div class="md">2</div><div class="md">3</div><div class="md">4</div><div class="md">5</div></div>
+</div>
+<div class="card" id="k1"><div class="ttl" style="color:#2fa866">أغلِقها 🔒</div>
+ <div class="fix"><div class="door" id="dk1" style="background:#d63c31"><div class="n">1</div><div class="knob"></div><div class="ok">✓</div></div>
+ <div class="ftxt">سعر واضح<br>على كل غرض<small>لا أحد يستحي أن يسأل</small></div></div>
+ <div class="ill" id="i1" style="opacity:0"><span style="display:inline-block;background:#fff;border:4px solid #1e2a2f;border-radius:14px;padding:6px 22px;font-family:Montserrat;font-weight:800;font-size:54px;transform:rotate(-6deg)">🏷️ $49</span></div>
+</div>
+<div class="card" id="k2"><div class="ttl" style="color:#2fa866">أغلِقها 🔒</div>
+ <div class="fix"><div class="door" id="dk2" style="background:#d63c31"><div class="n">2</div><div class="knob"></div><div class="ok">✓</div></div>
+ <div class="ftxt">سلام من أول<br>ما يدخل الزبون<small>والجوال في الجيب</small></div></div>
+ <div class="ill" id="i2" style="opacity:0;font-size:110px">👋</div>
+</div>
+<div class="card" id="k3"><div class="ttl" style="color:#2fa866">أغلِقها 🔒</div>
+ <div class="fix"><div class="door" id="dk3" style="background:#d63c31"><div class="n">3</div><div class="knob"></div><div class="ok">✓</div></div>
+ <div class="ftxt">دفتر لكل طلب<br>لم تجده<small>مقاس · لون · موديل</small></div></div>
+ <div class="ill" id="i3" style="opacity:0"><span class="pill p-green" style="position:static;transform:none;display:inline-block;font-size:46px"><img src="img3d/package.png" style="width:60px;vertical-align:middle"> هذه بضاعتك القادمة</span></div>
+</div>
+<div class="card" id="k4"><div class="ttl" style="color:#2fa866">أغلِقها 🔒</div>
+ <div class="fix"><div class="door" id="dk4" style="background:#d63c31"><div class="n">4</div><div class="knob"></div><div class="ok">✓</div></div>
+ <div class="ftxt">وقت الزحمة<br>كاشير ثانٍ<small>الطابور يقصر للنصف</small></div></div>
+ <div class="ill" id="i4" style="opacity:0"><img src="img3d/businessperson.png" style="width:120px"><img src="img3d/businessperson.png" style="width:120px"></div>
+</div>
+<div class="card" id="k5"><div class="ttl" style="color:#2fa866">أغلِقها 🔒</div>
+ <div class="fix"><div class="door" id="dk5" style="background:#d63c31"><div class="n">5</div><div class="knob"></div><div class="ok">✓</div></div>
+ <div class="ftxt">بدّل اللوحة<small>الثقة تبيع أكثر من التخفيض</small></div></div>
+ <div class="ill" style="display:flex;gap:24px;justify-content:center;align-items:center">
+  <div id="s5a" style="background:#d63c31;color:#fff;font-size:36px;font-weight:900;padding:10px 20px;border-radius:14px;position:relative">لا يُرد ولا يُستبدل<div id="x5" style="position:absolute;inset:-6px;opacity:0;font-size:90px;line-height:90px;text-align:center;color:#1e2a2f">✗</div></div>
+  <div style="font-size:50px">←</div>
+  <div id="s5b" style="background:#2fa866;color:#fff;font-size:36px;font-weight:900;padding:10px 20px;border-radius:14px;opacity:0">ما ناسبك؟ رجّعه</div>
+ </div>
+</div>
+<div class="card" id="c6"><div class="ttl">لا تحتاج أن تُرجعهم كلهم</div>
+ <div class="crow g" id="r6"><span>اثنان فقط من كل باب</span><span class="num up">2 × 5</span></div>
+ <div class="bars"><div class="bar" style="height:110px;background:#b8c2c6"><span style="color:#555">10</span><b>قبل</b></div><div class="bar" id="bar2" style="height:0px;background:#2fa866"><span style="color:#2fa866" id="bv2">10</span><b>بعد</b></div></div>
+</div>
+<div class="card yellow" id="c7"><div class="big" style="color:#2fa866;font-size:76px">مبيعاتك ×2</div>
+ <div class="big sm" id="r7" style="opacity:0;color:#1e2a2f">بلا دولار واحد إعلانات</div>
+</div>
+<div class="card" id="c8"><div class="ttl">جرّبها غداً</div>
+ <div class="crow g" id="r8"><span>🚶 عُدّ من يدخل</span><span class="num" style="color:#555">||||</span></div>
+ <div class="crow g" id="r9"><span>🛍️ وعُدّ من يشتري</span><span class="num up">✓</span></div>
+ <div class="crow r" id="r10"><span>ومن يخرج فارغاً اسأله:</span><span class="s"></span></div>
+ <div style="text-align:center;margin-top:12px"><span class="pill p-dark" id="p8" style="position:static;transform:none;display:inline-block;font-size:48px">ماذا ينقصك؟</span></div>
+</div>
+<div class="card" id="c9"><div class="ttl">متجر إلكتروني؟ نفس الأبواب</div>
+ <div class="phone">
+  <div style="background:#f3f3f3;margin:22px;border-radius:20px;height:150px;display:flex;align-items:center;justify-content:center"><img src="img3d/package.png" style="width:110px"></div>
+  <div class="chat" id="ch1" style="top:200px;background:#fde6e4;color:#d63c31">🚚 التوصيل: <span class="num">$12</span> <small style="font-size:22px">(في الخطوة الأخيرة!)</small></div>
+  <div class="chat" id="ch2" style="top:330px;background:#e9f1ff;color:#1e2a2f">💬 هل المقاس متوفر؟</div>
+  <div class="chat" id="ch3" style="top:420px;background:transparent;color:#999;text-align:left">لا رد… ⏳</div>
+ </div>
+</div>
+<div class="card yellow" id="c10"><div class="ttl" style="color:#9a7b35">وأنت كزبون…</div>
+ <div class="big sm" id="r11" style="color:#1e2a2f;opacity:0">أيّ باب يُخرجك<br>دون أن تشتري؟</div>
+ <div class="nums" id="nums"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+ <div style="text-align:center;margin-top:24px"><span class="pill p-dark" id="p9" style="position:static;transform:none;display:inline-block;font-size:48px">اكتب رقمه 👇</span></div>
+</div>
+
+<div id="cap"></div>
+<div id="hypo">حالة افتراضية للتوضيح</div>
+<div id="brand">KOUACHE <span>GROUP</span></div>
+<div id="flash"></div>
+<div id="outro"><div style="font-size:52px;font-weight:900;color:#D9AE5B;margin-bottom:50px;text-align:center;line-height:1.5">زبائنك موجودون…<br>أغلق الأبواب.</div><div class="logo">KOUACHE <span>GROUP</span></div><div style="font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:8px;color:#D9AE5B;margin-top:30px;direction:ltr">BUSINESS • STRATEGY • GROWTH</div></div>
+
+<script>
+const VEND=99.8, TOTAL=window.TOTAL=VEND+5;
+const WORDS=__WORDS__;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), E=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, lerp=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id);
+function show(id,t,a,b,pop){const el=$(id);const p=E(t,a,a+0.35),q=b?1-E(t,b-0.3,b):1;el.style.opacity=eo(p)*q;
+  const base=el.classList.contains('pill')&&el.style.position!=='static'?'translateX(-50%) ':'';el.style.transform=base+(pop?`scale(${p<1?1.4-0.4*eo(p):1})`:`translateY(${(1-eo(p))*24}px)`);}
+// ---------- build scene ----------
+const DX=[150,310,470,630,790];
+let dh='';DX.forEach((x,i)=>{dh+=`<g id="dr${i}"><rect x="${x-55}" y="400" width="110" height="290" fill="#3a2a22"/><rect id="dp${i}" x="${x-55}" y="400" width="110" height="290" fill="#d63c31" stroke="#9e2a22" stroke-width="5"/><circle cx="${x+35}" cy="550" r="8" fill="#F4D37A"/>
+ <g id="dn${i}"><circle cx="${x}" cy="370" r="24" fill="#fff" stroke="#1e2a2f" stroke-width="4"/><text x="${x}" y="383" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#1e2a2f">${i+1}</text></g></g>`;});
+$('doors').innerHTML=dh;
+// shelves with products + price tags
+const pc=['#2fa866','#2f6fd0','#d63c31','#8e5cc9','#F28C28','#d6a21e','#2fa8a8','#c94f8a'];let sh='';
+[200,280].forEach((y,r)=>{sh+=`<rect x="100" y="${y+52}" width="660" height="10" rx="4" fill="#b88f5c"/>`;
+ for(let j=0;j<11;j++){const x=118+j*58,c=pc[(j+r*3)%8];
+  sh+= (j%3==0)?`<rect x="${x}" y="${y+14}" width="34" height="38" rx="8" fill="${c}"/>`:(j%3==1?`<circle cx="${x+17}" cy="${y+34}" r="18" fill="${c}"/>`:`<path d="M${x} ${y+52}l8-36h18l8 36z" fill="${c}"/>`);
+  sh+=`<g class="pt"><rect x="${x+2}" y="${y+64}" width="30" height="18" rx="3" fill="#fff" stroke="#1e2a2f" stroke-width="2"/><text class="ptt" x="${x+17}" y="${y+78}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#d63c31"></text></g>`;}});
+sh+=`<rect id="gap" x="640" y="214" width="110" height="40" rx="6" fill="none" stroke="#d63c31" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>`;
+$('shelves').innerHTML=sh;
+// person factory
+function person(id,body,hair,extra=''){return `<g id="${id}" opacity="0"><g class="lg"><rect class="l1" x="-13" y="-26" width="11" height="28" rx="5" fill="#33404a"/><rect class="l2" x="2" y="-26" width="11" height="28" rx="5" fill="#33404a"/></g>
+ <rect x="-21" y="-82" width="42" height="60" rx="16" fill="${body}"/><circle cx="0" cy="-100" r="18" fill="#f1c9a5"/><path d="M-18 -104a18 18 0 0 1 36 0q-18 -8 -36 0z" fill="${hair}"/>
+ <circle cx="-6" cy="-100" r="2.4" fill="#1e2a2f"/><circle cx="6" cy="-100" r="2.4" fill="#1e2a2f"/>${extra}</g>`;}
+const bodies=['#e5534b','#2f6fd0','#2fa866','#F28C28','#8e5cc9','#d6a21e','#2fa8a8','#c94f8a','#ffffff','#5a6b7b'];
+const hairs=['#2b1d14','#3b2a20','#111','#6b4a2b','#d9d2c5'];
+let ch='';for(let i=0;i<20;i++){ch+=person('p'+i,bodies[(i*7)%10],hairs[i%5],
+ `<rect class="bag" x="16" y="-56" width="24" height="28" rx="4" fill="#2fa866" stroke="#1e7a4c" stroke-width="2" opacity="0"/><rect class="box" x="-14" y="-74" width="28" height="22" rx="3" fill="#F4D37A" stroke="#b88f5c" stroke-width="2" opacity="0"/>`);}
+$('cust').innerHTML=ch;
+$('staff').innerHTML=person('st','#1e7a4c','#111',`<rect id="phone" x="10" y="-92" width="14" height="22" rx="3" fill="#1e2a2f"/><rect id="glow" x="12" y="-90" width="10" height="16" fill="#7fd3ff" opacity="0"/>`);
+$('cashier').innerHTML=person('cs','#1e7a4c','#2b1d14');
+// bubbles
+$('bubbles').innerHTML=`<g id="bq" opacity="0"><rect x="330" y="215" width="190" height="96" rx="24" fill="#fff" stroke="#d63c31" stroke-width="6"/><path d="M400 309l14 26 14-26z" fill="#d63c31"/><text x="425" y="285" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="62" fill="#d63c31">$ ?</text></g><g id="bm" opacity="0"></g>`;
+// ---------- choreography ----------
+// slot positions on the floor
+const slot=i=>{const row=i%2;return {x:115+Math.floor(i/2)*66+(row?33:0), y:row?676:692, s:row?0.9:1};};
+// role: browsers 0-7, door groups, buyers 18-19
+const roles={};for(let i=0;i<8;i++)roles[i]={k:'out'};
+[[8,9,10],[11,12],[13,14],[15,16],[17]].forEach((g,d)=>g.forEach(i=>roles[i]={k:'door',d}));
+roles[18]={k:'buy',cx:770};roles[19]={k:'buy',cx:720};
+const DT=[25.6,29.4,33.8,39.3,45.1]; // exit start per door
+function track(i,t){ // returns {x,y,s,o,walk}
+  const sl=slot(i), t0=0.2+i*0.09, r=roles[i];
+  let x=lerp(-40,sl.x,eio(E(t,t0,t0+1.6))), y=sl.y, s=sl.s, o=E(t,t0,t0+0.2), walk=(t>t0&&t<t0+1.6);
+  if(r.k==='buy'){const a=2.5,b=3.4; if(t>a){x=lerp(sl.x,r.cx,eio(E(t,a,b)));y=lerp(sl.y,692,E(t,a,b));s=1;walk=t<b;}}
+  if(r.k==='out'){const a=14.4+(i%8)*0.12,b=a+1.8; if(t>a){x=lerp(sl.x,-60,eio(E(t,a,b)));walk=t<b;o*=1-E(t,b-0.2,b);}}
+  if(r.k==='door'){let a=DT[r.d]+(i%3)*0.25;
+    if(r.d===3){const qa=37.8; if(t>qa){x=lerp(sl.x,700+(i-15)*50,eio(E(t,qa,qa+1)));walk=t<qa+1;} if(t>a){x=lerp(700+(i-15)*50,DX[3],eio(E(t,a,a+1)));walk=t<a+1;}}
+    else if(r.d===4){const qa=41.5; if(t>qa){x=lerp(sl.x,760,eio(E(t,qa,qa+1)));y=692;s=1;walk=t<qa+1;} if(t>a){x=lerp(760,DX[4],eio(E(t,a,a+0.9)));walk=t<a+0.9;}}
+    else if(t>a){x=lerp(sl.x,DX[r.d],eio(E(t,a,a+1)));walk=t<a+1;}
+    if(t>a+0.9){const f=E(t,a+0.9,a+1.3); y=lerp(y,640,f); s*=1-0.3*f; o*=1-f;}
+  }
+  return {x,y,s,o,walk};
+}
+let px=[];
+window.render=function(t){
+  ['cl1','cl2','cl3'].forEach((c,i)=>$(c).style.transform=`translateX(${Math.sin(t*0.1+i)*60}px)`);
+  const cam=eo(E(t,50.0,51.0));
+  $('world').style.transform=`scale(${1-0.55*cam}) translateY(${cam*60}px)`;
+  // customers
+  for(let i=0;i<20;i++){const g=$('p'+i),p=track(i,t);
+    const bob=p.walk?Math.abs(Math.sin(t*12+i))*4:Math.sin(t*2+i)*0.8;
+    g.setAttribute('transform',`translate(${p.x},${p.y-bob}) scale(${p.s*1.45})`); g.setAttribute('opacity',p.o);
+    const sw=p.walk?Math.sin(t*12+i)*22:0; g.querySelector('.l1').setAttribute('transform',`rotate(${sw} -7 -26)`); g.querySelector('.l2').setAttribute('transform',`rotate(${-sw} 7 -26)`);
+    const r=roles[i]; g.querySelector('.bag').setAttribute('opacity',r.k==='buy'?E(t,3.4,3.6):0);
+    g.querySelector('.box').setAttribute('opacity',(r.k==='door'&&r.d===3)?E(t,36.4,36.7)*(1-E(t,39.0,39.3)):0);
+  }
+  // staff + cashier
+  const sx=lerp(-40,560,eio(E(t,0.0,1.2)));
+  $('st').setAttribute('transform',`translate(560,692) scale(1.45)`); $('st').setAttribute('opacity',1);
+  $('cs').setAttribute('transform','translate(0,596) scale(1.45)'); $('cs').setAttribute('opacity',1);
+  $('glow').setAttribute('opacity',(t>28.4&&t<30.4)?0.6+0.4*Math.sin(t*14):0);
+  // doors: number pops when active, door panel opens while people exit
+  DX.forEach((x,d)=>{const on=E(t,12.6+d*0.15,12.9+d*0.15); const act=[[20.2,26.6],[26.6,30.2],[30.2,35.0],[35.0,40.2],[40.2,46.0]][d];
+    const live=t>=act[0]&&t<act[1]; const sc=(0.6+0.4*on)*(live?1.25+0.05*Math.sin(t*8):1);
+    $('dn'+d).setAttribute('transform',`translate(${x},370) scale(${sc}) translate(${-x},-370)`); $('dn'+d).setAttribute('opacity',on);
+    const op=E(t,DT[d]+0.5,DT[d]+0.8)*(1-E(t,DT[d]+1.6,DT[d]+2.0)); const p=$('dp'+d); p.setAttribute('width',110-80*op);
+    p.setAttribute('stroke',live?'#F4D37A':'#9e2a22'); p.setAttribute('stroke-width',live?9:5);});
+  // price tags: ? at door 1
+  const q=t>23.4&&t<27; document.querySelectorAll('.ptt').forEach(e=>e.textContent=q?'؟':'');
+  document.querySelectorAll('.pt').forEach(e=>e.setAttribute('transform',q?`translate(0,${Math.sin(t*10)*1.5})`:''));
+  $('bq').setAttribute('opacity',(t>23.4&&t<26.4)?1:0);$('bq').setAttribute('transform',`translate(0,${Math.sin(t*5)*5})`);
+  $('gap').setAttribute('opacity',(t>31.6&&t<35)?0.5+0.5*Math.sin(t*8):0);
+  $('sign').setAttribute('opacity',E(t,43.2,43.5)); $('sign').setAttribute('transform',`translate(895,341) scale(${t<43.5?lerp(1.5,1,eo(E(t,43.2,43.5))):1}) translate(-895,-341)`);
+  // boards
+  show('b1',t,0.2,50.0); show('b2',t,2.6,50.0); show('b3',t,4.4,50.0); $('boards').style.opacity=1-cam;
+  ['b1','b2','b3'].forEach(b=>$(b).style.display=+$(b).style.opacity>0?'block':'none');
+  $('v1').textContent=Math.round(100*E(t,0.2,2.4));
+  if(t<17.0){$('l3').textContent='خرجوا فارغين';$('v3').textContent='90';$('b3').className='sb red';}
+  else{$('l3').textContent='باقٍ يريد الشراء';const v=t<25.8?60:t<29.6?45:t<34.0?35:t<39.6?27:t<45.3?15:10;$('v3').textContent=v;$('b3').className='sb '+(v<60?'red':'');}
+  $('tgt').textContent=t<11.2?'اليوم':'تتبّع الزبائن'; show('tg',t,0,50.0);
+  // pills
+  show('p1',t,4.4,6.4,true); show('p2',t,6.6,11.2); show('p3',t,11.2,13.6); show('p4',t,13.8,17.0); show('p5',t,18.4,20.2,true);
+  show('d1',t,20.4,26.5,true); show('d1b',t,24.4,26.5); show('d2',t,26.7,30.1,true); show('d3',t,30.3,34.9,true); show('d3b',t,32.8,34.9);
+  show('d4',t,35.1,40.1,true); show('d5',t,40.3,45.8,true); show('p6',t,45.9,47.5,true); show('p7',t,47.6,50.0,true);
+  // phase 2
+  show('c1',t,50.1,54.1); show('r1',t,51.9,0,true); document.querySelectorAll('.md').forEach((m,i)=>{const p=E(t,52.4+i*0.15,52.7+i*0.15);m.style.opacity=p;m.style.transform=`scale(${p<1?1.4-0.4*eo(p):1})`;});
+  const K=[[54.2,57.9,54.8],[58.0,60.5,58.4],[60.6,65.1,61.0],[65.2,67.3,65.6],[67.4,70.9,67.8]];
+  K.forEach(([a,b,c],i)=>{show('k'+(i+1),t,a,b); const p=E(t,c+0.6,c+1.0); const d=$('dk'+(i+1)); d.style.background=p>0.5?'#2fa866':'#d63c31'; d.style.transform=`perspective(400px) rotateY(${Math.sin(p*Math.PI)*70}deg)`; d.querySelector('.ok').style.opacity=E(t,c+0.8,c+1.0);});
+  show('i1',t,55.8,0,true); show('i2',t,58.2,0,true); show('i3',t,63.6,0,true); show('i4',t,66.2,0,true);
+  $('x5').style.opacity=E(t,67.8,68.1); show('s5b',t,68.8,0,true);
+  show('c6',t,71.0,78.1); show('r6',t,72.8); const g2=eo(E(t,75.2,77.2)); $('bar2').style.height=(110+110*g2)+'px'; $('bv2').textContent=Math.round(10+10*g2);
+  show('c7',t,78.2,81.0); show('r7',t,79.6,0,true);
+  show('c8',t,81.1,87.8); show('r8',t,82.3); show('r9',t,83.8); show('r10',t,84.9); show('p8',t,86.7,0,true);
+  show('c9',t,87.9,94.2); show('ch1',t,90.5,0,true); show('ch2',t,92.3); show('ch3',t,93.2);
+  show('c10',t,94.3,VEND); show('r11',t,95.5); document.querySelectorAll('#nums div').forEach((m,i)=>{const p=E(t,96.6+i*0.12,96.9+i*0.12);m.style.opacity=p;m.style.transform=`scale(${p<1?1.4-0.4*eo(p):1})`;}); show('p9',t,97.7,0,true);
+  // caption
+  const cap=$('cap'), w=WORDS.find(x=>t>=x[0]&&t<x[1]+0.08);
+  if(w&&t<VEND){ if(cap.dataset.w!==String(w[0])){cap.dataset.w=String(w[0]);cap.textContent=w[2].replace(/[.،…:؟?!«»]+/g,'');}
+    const p=E(t,w[0],w[0]+0.1);cap.style.opacity=1;cap.style.transform=`scale(${0.85+0.15*eo(p)})`;} else cap.style.opacity=0;
+  $('hypo').style.opacity=1-E(t,5,5.5);
+  const fl=[5.4,26.0,45.2,47.6].reduce((m,f)=>Math.max(m,t>=f?Math.exp(-(t-f)*3):0),0); $('flash').style.opacity=fl;
+  $('outro').style.opacity=E(t,VEND,VEND+0.6);
+};
+render(0);
+</script>
+</body>
+</html>
